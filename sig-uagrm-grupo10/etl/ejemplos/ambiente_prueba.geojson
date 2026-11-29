@@ -1,0 +1,9 @@
+{
+  "type": "FeatureCollection",
+  "name": "DATOS SINTETICOS: NO REPRESENTAN OFICINAS NI SITIOS REALES",
+  "features": [
+    {"type":"Feature","properties":{"CODIGO":"PRUEBA-01","NOMBRE":"PRUEBA SINTÉTICA 1","TIPO":"OFICINA","PRUEBA":true},"geometry":{"type":"Point","coordinates":[0,0]}},
+    {"type":"Feature","properties":{"CODIGO":"PRUEBA-02","NOMBRE":"PRUEBA SINTÉTICA 2","TIPO":"OFICINA","PRUEBA":true},"geometry":{"type":"Point","coordinates":[0.0001,0]}},
+    {"type":"Feature","properties":{"CODIGO":"PRUEBA-03","NOMBRE":"PRUEBA SINTÉTICA 3","TIPO":"OFICINA","PRUEBA":true},"geometry":{"type":"Point","coordinates":[0,0.0001]}}
+  ]
+}

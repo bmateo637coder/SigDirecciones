@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+__pycache__/
+*.py[cod]
+*.local
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+.wrangler/
+.supabase/
+salidas/
+web/test-results/
+web/playwright-report/

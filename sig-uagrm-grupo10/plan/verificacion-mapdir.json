@@ -1,0 +1,63 @@
+{
+  "fecha": "2026-11-28",
+  "proyecto": "MapDir",
+  "referencia": "iaapvrahorlttfczchlk",
+  "migraciones_aplicadas": 6,
+  "seed_aplicado": true,
+  "conteos": {
+    "grupo": 22,
+    "unidad": 116,
+    "sede": 3,
+    "edificio": 193,
+    "area": 39,
+    "via": 690,
+    "ambiente": 0,
+    "punto_interes": 1
+  },
+  "registro_publico_deshabilitado": true,
+  "escrituras_suspendidas_hasta_cerrar_registro": false,
+  "supabase_real_conectado": true,
+  "auth_usuario_y_storage_escritura_probados": true,
+  "carga": {
+    "leidos": 1057,
+    "insertados": 1042,
+    "actualizados": 0,
+    "sin_cambios": 0,
+    "rechazados": 15
+  },
+  "usuarios_auth": 0,
+  "rpc_ruta_http": 200,
+  "tablas_rls": 14,
+  "anon_sin_escritura": true,
+  "bucket_fotos_configurado": true,
+  "extensiones": {
+    "postgis": "3.3.7",
+    "pgrouting": "3.4.1",
+    "unaccent": "1.1"
+  },
+  "pruebas_datos": 51,
+  "lint": true,
+  "typescript": true,
+  "build": true,
+  "pages_local_con_supabase": {
+    "startTime": "2026-11-28T19:02:49.513Z",
+    "duration": 209487.86800000002,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "url_publica": "https://sig-uagrm-grupo10.pages.dev/",
+  "url_despliegue": "https://f24f032a.sig-uagrm-grupo10.pages.dev/",
+  "publicacion_actualizada": true,
+  "commit_codigo": "c45fec5",
+  "pages_publico_con_supabase": {
+    "startTime": "2026-11-28T19:07:16.911Z",
+    "duration": 70935.351,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "evidencia_administracion": "verificacion-admin-real.json"
+}

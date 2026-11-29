@@ -1,0 +1,32 @@
+# Credenciales locales: nunca compartirlas por Git.
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+.pgpass
+pgpass.conf
+
+# Dependencias, compilaciones, herramientas y resultados regenerables.
+node_modules/
+dist/
+# La versión anterior conserva su entrega publicada como respaldo histórico.
+!uagrm-mapa/dist/
+!uagrm-mapa/dist/**
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.wrangler/
+.supabase/
+salidas/
+outputs/
+test-results/
+playwright-report/
+.pytest_cache/
+.DS_Store
+Thumbs.db
+
+# Se conservan los repositorios locales anteriores, sin anidarlos en GitHub.
+**/.git/

@@ -1,0 +1,19 @@
+CAPAS BASE UAGRM (OpenStreetMap) - SIG INF442-SA
+Sistema de coordenadas: GCS_WGS_1984 (EPSG:4326). Codificación UTF-8 (.cpg).
+Campos con los nombres de la plantilla del modelo común (máx. 10 caracteres).
+
+sede.shp                 3 polígonos: CU (Ciudad Universitaria), CAMPUS, VALLECITO
+edificio.shp             193 polígonos. Los módulos con número en su nombre tienen código M+número (M236);
+                         el resto, <SEDE>-E### provisional. USO, PISOS, ASCENSOR: completar en campo.
+area.shp                 39 polígonos: PARQUEO, CANCHA_FUTBOL, CANCHA_MULTIPLE, PLAZA, AREA_VERDE.
+via.shp                  705 tramos, ya cortados en cada cruce (para la red de rutas).
+                         TIPO: SENDERO / VIA_INTERNA / PASILLO_TECHADO. Gradas con ACCESIBLE = N.
+ambiente_referencia.shp  17 puntos de referencia (bibliotecas, comedor, guardería, Canal 11...). Sin CODIGO.
+punto_interes.shp        1 entrada.
+
+AREA_M2 y LONG_M se calcularon en UTM 20S, solo como referencia (la base las recalcula).
+OSM_ID guarda el identificador original de OpenStreetMap.
+GRUPO y VERIFICADO quedan vacíos: los llena cada grupo con lo que levante y verifique.
+
+Licencia: datos © colaboradores de OpenStreetMap, ODbL (openstreetmap.org/copyright).
+Hay que poner ese crédito en el plano y en la app.

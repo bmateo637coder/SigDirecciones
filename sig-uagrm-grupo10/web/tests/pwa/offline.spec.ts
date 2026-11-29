@@ -1,0 +1,25 @@
+import { test, expect } from '@playwright/test'
+
+test('producción: manifiesto, todas las capas sin red y caché exclusivamente pública', async ({ page, context }) => {
+  await page.goto('/')
+  await expect(page.getByLabel('Sede universitaria')).toHaveValue('CU')
+  const manifest = await (await page.request.get('/manifest.webmanifest')).json()
+  expect(manifest.name).toBe('Mapa UAGRM — Direcciones de carrera')
+  expect(manifest.icons.map((i: { sizes: string }) => i.sizes)).toEqual(['192x192', '512x512'])
+  await page.evaluate(async () => { await navigator.serviceWorker.ready })
+  // Espera el control efectivo y la precarga antes de cortar la conexión.
+  await page.reload()
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller))
+  await context.setOffline(true)
+  await page.reload()
+  await expect(page.getByLabel('Sede universitaria')).toHaveValue('CU')
+  await expect(page.getByText('Sin conexión.', { exact: false })).toBeVisible()
+  await page.getByLabel('Sede universitaria').selectOption('VALLECITO')
+  await expect(page.getByLabel('Mapa de El Vallecito')).toBeVisible()
+  await page.getByRole('button', { name: 'Directorio', exact: true }).click()
+  await expect(page.getByRole('article')).toHaveCount(98)
+  const urls = await page.evaluate(async () => (await Promise.all((await caches.keys()).map(async k => (await (await caches.open(k)).keys()).map(r => r.url)))).flat())
+  expect(urls.some(u => u.includes('campus.json'))).toBe(true)
+  expect(urls.every(u => new URL(u).origin === 'http://127.0.0.1:4173' && !/\/auth\/|\/rest\/|\/storage\/|tile\.openstreetmap/.test(u))).toBe(true)
+  await page.screenshot({ path: '../salidas/web/fase5-pwa-offline.png', fullPage: true })
+})

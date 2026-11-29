@@ -1,0 +1,495 @@
+{
+  "origen": "ubicacion_direcciones.csv entregado, referencia textual sin coordenadas",
+  "ubicaciones": [
+    {
+      "unidad": "FAICHI-CP",
+      "ubicacion": "San Ignacio de Velasco",
+      "pendiente": false
+    },
+    {
+      "unidad": "FAICHI-AGP",
+      "ubicacion": "San Ignacio de Velasco",
+      "pendiente": false
+    },
+    {
+      "unidad": "FAICHI-ZOO",
+      "ubicacion": "San Ignacio de Velasco",
+      "pendiente": true
+    },
+    {
+      "unidad": "FINI-ADM",
+      "ubicacion": "Yapacaní",
+      "pendiente": false
+    },
+    {
+      "unidad": "FINI-EDU",
+      "ubicacion": "Yapacaní",
+      "pendiente": false
+    },
+    {
+      "unidad": "FINI-CP",
+      "ubicacion": "Yapacaní",
+      "pendiente": false
+    },
+    {
+      "unidad": "FINI-DER",
+      "ubicacion": "Yapacaní",
+      "pendiente": false
+    },
+    {
+      "unidad": "FINI-ENF",
+      "ubicacion": "Yapacaní",
+      "pendiente": false
+    },
+    {
+      "unidad": "FINI-AGP",
+      "ubicacion": "Yapacaní",
+      "pendiente": true
+    },
+    {
+      "unidad": "FINI-COMR",
+      "ubicacion": "Yapacaní",
+      "pendiente": false
+    },
+    {
+      "unidad": "FINI-FIN",
+      "ubicacion": "Yapacaní",
+      "pendiente": false
+    },
+    {
+      "unidad": "FINI-IND",
+      "ubicacion": "Yapacaní",
+      "pendiente": false
+    },
+    {
+      "unidad": "FINI-SIS",
+      "ubicacion": "Yapacaní",
+      "pendiente": false
+    },
+    {
+      "unidad": "FINI-MVZ",
+      "ubicacion": "Yapacaní",
+      "pendiente": false
+    },
+    {
+      "unidad": "FIVC-CP",
+      "ubicacion": "Vallegrande",
+      "pendiente": true
+    },
+    {
+      "unidad": "FIVC-AGP",
+      "ubicacion": "Vallegrande",
+      "pendiente": false
+    },
+    {
+      "unidad": "FIVC-SIS",
+      "ubicacion": "Vallegrande",
+      "pendiente": true
+    },
+    {
+      "unidad": "FICH-ADM",
+      "ubicacion": "Camiri",
+      "pendiente": false
+    },
+    {
+      "unidad": "FICH-EDU",
+      "ubicacion": "Camiri",
+      "pendiente": false
+    },
+    {
+      "unidad": "FICH-CP",
+      "ubicacion": "Camiri",
+      "pendiente": false
+    },
+    {
+      "unidad": "FICH-DER",
+      "ubicacion": "Camiri",
+      "pendiente": false
+    },
+    {
+      "unidad": "FICH-ENF",
+      "ubicacion": "Camiri",
+      "pendiente": false
+    },
+    {
+      "unidad": "FICH-IND",
+      "ubicacion": "Camiri",
+      "pendiente": false
+    },
+    {
+      "unidad": "FICH-INF",
+      "ubicacion": "Camiri",
+      "pendiente": true
+    },
+    {
+      "unidad": "FICH-PGN",
+      "ubicacion": "Camiri",
+      "pendiente": false
+    },
+    {
+      "unidad": "FICH-AGP",
+      "ubicacion": "Camiri",
+      "pendiente": false
+    },
+    {
+      "unidad": "FICH-SIS",
+      "ubicacion": "Camiri",
+      "pendiente": false
+    },
+    {
+      "unidad": "FICH-MSA",
+      "ubicacion": "Camiri",
+      "pendiente": false
+    },
+    {
+      "unidad": "FICH-ODO",
+      "ubicacion": "Camiri",
+      "pendiente": false
+    },
+    {
+      "unidad": "FINE-EDU",
+      "ubicacion": "San Julián",
+      "pendiente": true
+    },
+    {
+      "unidad": "FINE-CP",
+      "ubicacion": "San Julián",
+      "pendiente": true
+    },
+    {
+      "unidad": "FINE-DER",
+      "ubicacion": "San Julián",
+      "pendiente": true
+    },
+    {
+      "unidad": "FINE-ENF",
+      "ubicacion": "San Julián",
+      "pendiente": false
+    },
+    {
+      "unidad": "FINE-AGI",
+      "ubicacion": "San Julián",
+      "pendiente": true
+    },
+    {
+      "unidad": "FINE-AGP",
+      "ubicacion": "San Julián",
+      "pendiente": false
+    },
+    {
+      "unidad": "FINOR-EDU",
+      "ubicacion": "Montero",
+      "pendiente": true
+    },
+    {
+      "unidad": "FINOR-CP",
+      "ubicacion": "Montero",
+      "pendiente": false
+    },
+    {
+      "unidad": "FINOR-DER",
+      "ubicacion": "Montero",
+      "pendiente": false
+    },
+    {
+      "unidad": "FINOR-ENF",
+      "ubicacion": "Montero",
+      "pendiente": false
+    },
+    {
+      "unidad": "FINOR-COMR",
+      "ubicacion": "Montero",
+      "pendiente": false
+    },
+    {
+      "unidad": "FINOR-IND",
+      "ubicacion": "Montero",
+      "pendiente": false
+    },
+    {
+      "unidad": "FINOR-PET",
+      "ubicacion": "Montero",
+      "pendiente": false
+    },
+    {
+      "unidad": "FINOR-SIS",
+      "ubicacion": "Montero",
+      "pendiente": false
+    },
+    {
+      "unidad": "FINOR-MED",
+      "ubicacion": "Montero",
+      "pendiente": false
+    },
+    {
+      "unidad": "FINOR-MVZ",
+      "ubicacion": "Montero",
+      "pendiente": false
+    },
+    {
+      "unidad": "FP-CC",
+      "ubicacion": "M212 · CU",
+      "pendiente": false
+    },
+    {
+      "unidad": "FP-EI",
+      "ubicacion": "M222 · CU",
+      "pendiente": true
+    },
+    {
+      "unidad": "FP-ELN",
+      "ubicacion": "Por levantar",
+      "pendiente": true
+    },
+    {
+      "unidad": "FP-AGM",
+      "ubicacion": "M219 · CU",
+      "pendiente": false
+    },
+    {
+      "unidad": "FP-MAT",
+      "ubicacion": "M202 · CU",
+      "pendiente": false
+    },
+    {
+      "unidad": "FP-MET",
+      "ubicacion": "M212 · CU",
+      "pendiente": false
+    },
+    {
+      "unidad": "FP-OFI",
+      "ubicacion": "Por levantar",
+      "pendiente": false
+    },
+    {
+      "unidad": "FP-MG",
+      "ubicacion": "Por levantar",
+      "pendiente": true
+    },
+    {
+      "unidad": "FCA-BIO",
+      "ubicacion": "VALLECITO",
+      "pendiente": false
+    },
+    {
+      "unidad": "FCA-CAMB",
+      "ubicacion": "VALLECITO",
+      "pendiente": false
+    },
+    {
+      "unidad": "FCA-AGR",
+      "ubicacion": "VALLECITO",
+      "pendiente": false
+    },
+    {
+      "unidad": "FCA-AGRC",
+      "ubicacion": "Montero",
+      "pendiente": false
+    },
+    {
+      "unidad": "FCA-FOR",
+      "ubicacion": "VALLECITO",
+      "pendiente": false
+    },
+    {
+      "unidad": "FCCASCGF-CP",
+      "ubicacion": "M213 · CU",
+      "pendiente": false
+    },
+    {
+      "unidad": "FCCASCGF-ICG",
+      "ubicacion": "M214 · CU",
+      "pendiente": false
+    },
+    {
+      "unidad": "FCEE-ADM",
+      "ubicacion": "M255 · CU",
+      "pendiente": false
+    },
+    {
+      "unidad": "FCEE-CI",
+      "ubicacion": "M233 · CU",
+      "pendiente": false
+    },
+    {
+      "unidad": "FCEE-ECO",
+      "ubicacion": "M256 · CU",
+      "pendiente": false
+    },
+    {
+      "unidad": "FCEE-COMR",
+      "ubicacion": "M264 · CU",
+      "pendiente": false
+    },
+    {
+      "unidad": "FCEE-FIN",
+      "ubicacion": "Por levantar",
+      "pendiente": false
+    },
+    {
+      "unidad": "FCET-AMB",
+      "ubicacion": "M244 · CU",
+      "pendiente": false
+    },
+    {
+      "unidad": "FCET-CIV",
+      "ubicacion": "M244 · CU",
+      "pendiente": false
+    },
+    {
+      "unidad": "FCET-ELM",
+      "ubicacion": "M244 · CU",
+      "pendiente": false
+    },
+    {
+      "unidad": "FCET-IND",
+      "ubicacion": "M251 · CU",
+      "pendiente": false
+    },
+    {
+      "unidad": "FCET-PET",
+      "ubicacion": "M244 · CU",
+      "pendiente": false
+    },
+    {
+      "unidad": "FCET-QUI",
+      "ubicacion": "M224 · CU",
+      "pendiente": false
+    },
+    {
+      "unidad": "FCET-ALI",
+      "ubicacion": "M244 · CU",
+      "pendiente": false
+    },
+    {
+      "unidad": "FCET-CPR",
+      "ubicacion": "M244 · CU",
+      "pendiente": false
+    },
+    {
+      "unidad": "FCFB-BIOQ",
+      "ubicacion": "M280 · CU",
+      "pendiente": false
+    },
+    {
+      "unidad": "FCFB-FAR",
+      "ubicacion": "M280 · CU",
+      "pendiente": false
+    },
+    {
+      "unidad": "FCJPSRRII-CPAP",
+      "ubicacion": "M283 · CU",
+      "pendiente": false
+    },
+    {
+      "unidad": "FCJPSRRII-DER",
+      "ubicacion": "M185 · CAMPUS",
+      "pendiente": false
+    },
+    {
+      "unidad": "FCJPSRRII-RRII",
+      "ubicacion": "M283 · CU",
+      "pendiente": false
+    },
+    {
+      "unidad": "FCJPSRRII-TS",
+      "ubicacion": "M283 · CU",
+      "pendiente": false
+    },
+    {
+      "unidad": "FCV-MVZ",
+      "ubicacion": "M228 · CU",
+      "pendiente": false
+    },
+    {
+      "unidad": "FCSH-ENF",
+      "ubicacion": "M244 · CU",
+      "pendiente": false
+    },
+    {
+      "unidad": "FCSH-MED",
+      "ubicacion": "M282 · CU",
+      "pendiente": false
+    },
+    {
+      "unidad": "FCSH-ODO",
+      "ubicacion": "M281 · CU",
+      "pendiente": true
+    },
+    {
+      "unidad": "FCHDA-ARQ",
+      "ubicacion": "Av. San Martín / calle Seoane (por levantar)",
+      "pendiente": false
+    },
+    {
+      "unidad": "FCHDA-ART",
+      "ubicacion": "Av. San Martín / calle Seoane (por levantar)",
+      "pendiente": false
+    },
+    {
+      "unidad": "FCHDA-DI",
+      "ubicacion": "Av. San Martín / calle Seoane (por levantar)",
+      "pendiente": false
+    },
+    {
+      "unidad": "FCHDA-PT",
+      "ubicacion": "Av. San Martín / calle Seoane (por levantar)",
+      "pendiente": false
+    },
+    {
+      "unidad": "FH-CAF",
+      "ubicacion": "Por levantar",
+      "pendiente": false
+    },
+    {
+      "unidad": "FH-COM",
+      "ubicacion": "M254 · CU",
+      "pendiente": false
+    },
+    {
+      "unidad": "FH-EDU",
+      "ubicacion": "Por levantar",
+      "pendiente": false
+    },
+    {
+      "unidad": "FH-TUR",
+      "ubicacion": "M151 · CU",
+      "pendiente": false
+    },
+    {
+      "unidad": "FH-LMFH",
+      "ubicacion": "M284 · CU",
+      "pendiente": false
+    },
+    {
+      "unidad": "FH-PSI",
+      "ubicacion": "M145 · CU",
+      "pendiente": true
+    },
+    {
+      "unidad": "FH-SOC",
+      "ubicacion": "M263 · CU",
+      "pendiente": false
+    },
+    {
+      "unidad": "FICCT-INF",
+      "ubicacion": "M236 · CU",
+      "pendiente": false
+    },
+    {
+      "unidad": "FICCT-RED",
+      "ubicacion": "M236 · CU",
+      "pendiente": false
+    },
+    {
+      "unidad": "FICCT-ROB",
+      "ubicacion": "M236 · CU",
+      "pendiente": false
+    },
+    {
+      "unidad": "FICCT-SIS",
+      "ubicacion": "M236 · CU",
+      "pendiente": false
+    }
+  ]
+}

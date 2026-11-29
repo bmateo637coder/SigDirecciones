@@ -1,0 +1,5 @@
+geopandas==1.2.0
+pyogrio==0.13.0
+psycopg[binary]==3.3.9
+python-dotenv==1.2.3
+pyshp==3.1.9

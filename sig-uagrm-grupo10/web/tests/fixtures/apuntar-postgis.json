@@ -1,0 +1,635 @@
+{
+  "origen": "PostGIS real; fixtures PRUEBA revertidos; nunca public/",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1962107,
+          -17.7744588
+        ]
+      },
+      "properties": {
+        "id": 1,
+        "lat": -17.7744588,
+        "lon": -63.1962107,
+        "capa": "punto_interes",
+        "nota": null,
+        "piso": 0,
+        "sede": "CU",
+        "tipo": "ENTRADA",
+        "color": "#24292F",
+        "fotos": [],
+        "icono": "door-open",
+        "codigo": "CU-ENT01",
+        "nombre": null,
+        "sede_id": 2,
+        "edificio": null,
+        "grupo_id": 10,
+        "accesible": null,
+        "categoria": "acceso",
+        "creado_en": "2026-11-27T20:07:07.179764-04:00",
+        "edificio_id": null,
+        "extintor_kg": null,
+        "sede_nombre": "Ciudad Universitaria",
+        "tipo_nombre": "Entrada",
+        "tipo_punto_id": 1,
+        "verificado_en": null,
+        "actualizado_en": "2026-11-27T20:07:07.179789-04:00",
+        "extintor_vence": null,
+        "edificio_nombre": null,
+        "extintor_agente": null,
+        "llegada_sin_escaleras": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1962107,
+          -17.773374572
+        ]
+      },
+      "properties": {
+        "id": 5,
+        "lat": -17.77337457195473,
+        "lon": -63.1962107,
+        "capa": "punto_interes",
+        "nota": null,
+        "piso": null,
+        "sede": "CU",
+        "tipo": "ENTRADA",
+        "color": "#24292F",
+        "fotos": [],
+        "icono": "door-open",
+        "codigo": "PRUEBA-FUERA",
+        "nombre": "PRUEBA-FUERA",
+        "sede_id": 2,
+        "edificio": null,
+        "grupo_id": 10,
+        "accesible": null,
+        "categoria": "acceso",
+        "creado_en": "2026-11-27T20:07:07.22073-04:00",
+        "edificio_id": null,
+        "extintor_kg": null,
+        "sede_nombre": "Ciudad Universitaria",
+        "tipo_nombre": "Entrada",
+        "tipo_punto_id": 1,
+        "verificado_en": null,
+        "actualizado_en": "2026-11-27T20:07:07.220732-04:00",
+        "extintor_vence": null,
+        "edificio_nombre": null,
+        "extintor_agente": null,
+        "llegada_sin_escaleras": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.196197535,
+          -17.774097611
+        ]
+      },
+      "properties": {
+        "id": 2,
+        "lat": -17.774097610825255,
+        "lon": -63.19619753522384,
+        "capa": "punto_interes",
+        "nota": null,
+        "piso": null,
+        "sede": "CU",
+        "tipo": "ENTRADA",
+        "color": "#24292F",
+        "fotos": [],
+        "icono": "door-open",
+        "codigo": "PRUEBA-NORTE",
+        "nombre": "PRUEBA-NORTE",
+        "sede_id": 2,
+        "edificio": null,
+        "grupo_id": 10,
+        "accesible": null,
+        "categoria": "acceso",
+        "creado_en": "2026-11-27T20:07:07.206427-04:00",
+        "edificio_id": null,
+        "extintor_kg": null,
+        "sede_nombre": "Ciudad Universitaria",
+        "tipo_nombre": "Entrada",
+        "tipo_punto_id": 1,
+        "verificado_en": null,
+        "actualizado_en": "2026-11-27T20:07:07.206445-04:00",
+        "extintor_vence": null,
+        "edificio_nombre": null,
+        "extintor_agente": null,
+        "llegada_sin_escaleras": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.196260015,
+          -17.773918749
+        ]
+      },
+      "properties": {
+        "id": 3,
+        "lat": -17.77391874889366,
+        "lon": -63.196260015239986,
+        "capa": "punto_interes",
+        "nota": null,
+        "piso": null,
+        "sede": "CU",
+        "tipo": "ENTRADA",
+        "color": "#24292F",
+        "fotos": [],
+        "icono": "door-open",
+        "codigo": "PRUEBA-OESTE",
+        "nombre": "PRUEBA-OESTE",
+        "sede_id": 2,
+        "edificio": null,
+        "grupo_id": 10,
+        "accesible": null,
+        "categoria": "acceso",
+        "creado_en": "2026-11-27T20:07:07.209086-04:00",
+        "edificio_id": null,
+        "extintor_kg": null,
+        "sede_nombre": "Ciudad Universitaria",
+        "tipo_nombre": "Entrada",
+        "tipo_punto_id": 1,
+        "verificado_en": null,
+        "actualizado_en": "2026-11-27T20:07:07.209087-04:00",
+        "extintor_vence": null,
+        "edificio_nombre": null,
+        "extintor_agente": null,
+        "llegada_sin_escaleras": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1962107,
+          -17.774639505
+        ]
+      },
+      "properties": {
+        "id": 4,
+        "lat": -17.77463950466256,
+        "lon": -63.1962107,
+        "capa": "punto_interes",
+        "nota": null,
+        "piso": null,
+        "sede": "CU",
+        "tipo": "ENTRADA",
+        "color": "#24292F",
+        "fotos": [],
+        "icono": "door-open",
+        "codigo": "PRUEBA-SUR",
+        "nombre": "PRUEBA-SUR",
+        "sede_id": 2,
+        "edificio": null,
+        "grupo_id": 10,
+        "accesible": null,
+        "categoria": "acceso",
+        "creado_en": "2026-11-27T20:07:07.211459-04:00",
+        "edificio_id": null,
+        "extintor_kg": null,
+        "sede_nombre": "Ciudad Universitaria",
+        "tipo_nombre": "Entrada",
+        "tipo_punto_id": 1,
+        "verificado_en": null,
+        "actualizado_en": "2026-11-27T20:07:07.211461-04:00",
+        "extintor_vence": null,
+        "edificio_nombre": null,
+        "extintor_agente": null,
+        "llegada_sin_escaleras": null
+      }
+    }
+  ],
+  "casos": [
+    {
+      "nombre": "Cruce norte",
+      "posicion": {
+        "lon": -63.1962107,
+        "lat": -17.7744588,
+        "precision": 5
+      },
+      "rumbo": 359,
+      "apertura": 30,
+      "radio": 80,
+      "resultado": [
+        {
+          "id": 1,
+          "capa": "punto_interes",
+          "tipo": "ENTRADA",
+          "color": "#24292F",
+          "icono": "door-open",
+          "codigo": "CU-ENT01",
+          "nombre": "Entrada",
+          "geojson": {
+            "type": "Point",
+            "coordinates": [
+              -63.1962107,
+              -17.7744588
+            ]
+          },
+          "categoria": "acceso",
+          "distancia_m": 0,
+          "azimut_grados": 0,
+          "rumbo_relativo": 0
+        },
+        {
+          "id": 2,
+          "capa": "punto_interes",
+          "tipo": "ENTRADA",
+          "color": "#24292F",
+          "icono": "door-open",
+          "codigo": "PRUEBA-NORTE",
+          "nombre": "PRUEBA-NORTE",
+          "geojson": {
+            "type": "Point",
+            "coordinates": [
+              -63.196197535,
+              -17.774097611
+            ]
+          },
+          "categoria": "acceso",
+          "distancia_m": 40,
+          "azimut_grados": 1.9999999992041066,
+          "rumbo_relativo": 2.999999999204078
+        },
+        {
+          "id": 3,
+          "capa": "punto_interes",
+          "tipo": "ENTRADA",
+          "color": "#24292F",
+          "icono": "door-open",
+          "codigo": "PRUEBA-OESTE",
+          "nombre": "PRUEBA-OESTE",
+          "geojson": {
+            "type": "Point",
+            "coordinates": [
+              -63.196260015,
+              -17.773918749
+            ]
+          },
+          "categoria": "acceso",
+          "distancia_m": 60,
+          "azimut_grados": 355.0000000015975,
+          "rumbo_relativo": -3.9999999984024726
+        }
+      ]
+    },
+    {
+      "nombre": "Sur",
+      "posicion": {
+        "lon": -63.1962107,
+        "lat": -17.7744588,
+        "precision": 5
+      },
+      "rumbo": 180,
+      "apertura": 30,
+      "radio": 80,
+      "resultado": [
+        {
+          "id": 1,
+          "capa": "punto_interes",
+          "tipo": "ENTRADA",
+          "color": "#24292F",
+          "icono": "door-open",
+          "codigo": "CU-ENT01",
+          "nombre": "Entrada",
+          "geojson": {
+            "type": "Point",
+            "coordinates": [
+              -63.1962107,
+              -17.7744588
+            ]
+          },
+          "categoria": "acceso",
+          "distancia_m": 0,
+          "azimut_grados": 0,
+          "rumbo_relativo": 0
+        },
+        {
+          "id": 4,
+          "capa": "punto_interes",
+          "tipo": "ENTRADA",
+          "color": "#24292F",
+          "icono": "door-open",
+          "codigo": "PRUEBA-SUR",
+          "nombre": "PRUEBA-SUR",
+          "geojson": {
+            "type": "Point",
+            "coordinates": [
+              -63.1962107,
+              -17.774639505
+            ]
+          },
+          "categoria": "acceso",
+          "distancia_m": 20,
+          "azimut_grados": 180,
+          "rumbo_relativo": 0
+        }
+      ]
+    },
+    {
+      "nombre": "Sin brújula",
+      "posicion": {
+        "lon": -63.1962107,
+        "lat": -17.7744588,
+        "precision": 5
+      },
+      "rumbo": null,
+      "apertura": 30,
+      "radio": 80,
+      "resultado": [
+        {
+          "id": 1,
+          "capa": "punto_interes",
+          "tipo": "ENTRADA",
+          "color": "#24292F",
+          "icono": "door-open",
+          "codigo": "CU-ENT01",
+          "nombre": "Entrada",
+          "geojson": {
+            "type": "Point",
+            "coordinates": [
+              -63.1962107,
+              -17.7744588
+            ]
+          },
+          "categoria": "acceso",
+          "distancia_m": 0,
+          "azimut_grados": 0,
+          "rumbo_relativo": null
+        },
+        {
+          "id": 4,
+          "capa": "punto_interes",
+          "tipo": "ENTRADA",
+          "color": "#24292F",
+          "icono": "door-open",
+          "codigo": "PRUEBA-SUR",
+          "nombre": "PRUEBA-SUR",
+          "geojson": {
+            "type": "Point",
+            "coordinates": [
+              -63.1962107,
+              -17.774639505
+            ]
+          },
+          "categoria": "acceso",
+          "distancia_m": 20,
+          "azimut_grados": 180,
+          "rumbo_relativo": null
+        },
+        {
+          "id": 2,
+          "capa": "punto_interes",
+          "tipo": "ENTRADA",
+          "color": "#24292F",
+          "icono": "door-open",
+          "codigo": "PRUEBA-NORTE",
+          "nombre": "PRUEBA-NORTE",
+          "geojson": {
+            "type": "Point",
+            "coordinates": [
+              -63.196197535,
+              -17.774097611
+            ]
+          },
+          "categoria": "acceso",
+          "distancia_m": 40,
+          "azimut_grados": 1.9999999992041066,
+          "rumbo_relativo": null
+        },
+        {
+          "id": 3,
+          "capa": "punto_interes",
+          "tipo": "ENTRADA",
+          "color": "#24292F",
+          "icono": "door-open",
+          "codigo": "PRUEBA-OESTE",
+          "nombre": "PRUEBA-OESTE",
+          "geojson": {
+            "type": "Point",
+            "coordinates": [
+              -63.196260015,
+              -17.773918749
+            ]
+          },
+          "categoria": "acceso",
+          "distancia_m": 60,
+          "azimut_grados": 355.0000000015975,
+          "rumbo_relativo": null
+        }
+      ]
+    },
+    {
+      "nombre": "Radio cero",
+      "posicion": {
+        "lon": -63.1962107,
+        "lat": -17.7744588,
+        "precision": 5
+      },
+      "rumbo": null,
+      "apertura": 30,
+      "radio": 0,
+      "resultado": [
+        {
+          "id": 1,
+          "capa": "punto_interes",
+          "tipo": "ENTRADA",
+          "color": "#24292F",
+          "icono": "door-open",
+          "codigo": "CU-ENT01",
+          "nombre": "Entrada",
+          "geojson": {
+            "type": "Point",
+            "coordinates": [
+              -63.1962107,
+              -17.7744588
+            ]
+          },
+          "categoria": "acceso",
+          "distancia_m": 0,
+          "azimut_grados": 0,
+          "rumbo_relativo": null
+        }
+      ]
+    },
+    {
+      "nombre": "Rumbo negativo",
+      "posicion": {
+        "lon": -63.1962107,
+        "lat": -17.7744588,
+        "precision": 5
+      },
+      "rumbo": -1,
+      "apertura": 30,
+      "radio": 80,
+      "resultado": [
+        {
+          "id": 1,
+          "capa": "punto_interes",
+          "tipo": "ENTRADA",
+          "color": "#24292F",
+          "icono": "door-open",
+          "codigo": "CU-ENT01",
+          "nombre": "Entrada",
+          "geojson": {
+            "type": "Point",
+            "coordinates": [
+              -63.1962107,
+              -17.7744588
+            ]
+          },
+          "categoria": "acceso",
+          "distancia_m": 0,
+          "azimut_grados": 0,
+          "rumbo_relativo": 0
+        },
+        {
+          "id": 2,
+          "capa": "punto_interes",
+          "tipo": "ENTRADA",
+          "color": "#24292F",
+          "icono": "door-open",
+          "codigo": "PRUEBA-NORTE",
+          "nombre": "PRUEBA-NORTE",
+          "geojson": {
+            "type": "Point",
+            "coordinates": [
+              -63.196197535,
+              -17.774097611
+            ]
+          },
+          "categoria": "acceso",
+          "distancia_m": 40,
+          "azimut_grados": 1.9999999992041066,
+          "rumbo_relativo": 2.999999999204107
+        },
+        {
+          "id": 3,
+          "capa": "punto_interes",
+          "tipo": "ENTRADA",
+          "color": "#24292F",
+          "icono": "door-open",
+          "codigo": "PRUEBA-OESTE",
+          "nombre": "PRUEBA-OESTE",
+          "geojson": {
+            "type": "Point",
+            "coordinates": [
+              -63.196260015,
+              -17.773918749
+            ]
+          },
+          "categoria": "acceso",
+          "distancia_m": 60,
+          "azimut_grados": 355.0000000015975,
+          "rumbo_relativo": -3.9999999984024655
+        }
+      ]
+    },
+    {
+      "nombre": "Vuelta completa",
+      "posicion": {
+        "lon": -63.1962107,
+        "lat": -17.7744588,
+        "precision": 5
+      },
+      "rumbo": 0,
+      "apertura": 360,
+      "radio": 80,
+      "resultado": [
+        {
+          "id": 1,
+          "capa": "punto_interes",
+          "tipo": "ENTRADA",
+          "color": "#24292F",
+          "icono": "door-open",
+          "codigo": "CU-ENT01",
+          "nombre": "Entrada",
+          "geojson": {
+            "type": "Point",
+            "coordinates": [
+              -63.1962107,
+              -17.7744588
+            ]
+          },
+          "categoria": "acceso",
+          "distancia_m": 0,
+          "azimut_grados": 0,
+          "rumbo_relativo": 0
+        },
+        {
+          "id": 4,
+          "capa": "punto_interes",
+          "tipo": "ENTRADA",
+          "color": "#24292F",
+          "icono": "door-open",
+          "codigo": "PRUEBA-SUR",
+          "nombre": "PRUEBA-SUR",
+          "geojson": {
+            "type": "Point",
+            "coordinates": [
+              -63.1962107,
+              -17.774639505
+            ]
+          },
+          "categoria": "acceso",
+          "distancia_m": 20,
+          "azimut_grados": 180,
+          "rumbo_relativo": 180
+        },
+        {
+          "id": 2,
+          "capa": "punto_interes",
+          "tipo": "ENTRADA",
+          "color": "#24292F",
+          "icono": "door-open",
+          "codigo": "PRUEBA-NORTE",
+          "nombre": "PRUEBA-NORTE",
+          "geojson": {
+            "type": "Point",
+            "coordinates": [
+              -63.196197535,
+              -17.774097611
+            ]
+          },
+          "categoria": "acceso",
+          "distancia_m": 40,
+          "azimut_grados": 1.9999999992041066,
+          "rumbo_relativo": 1.9999999992041066
+        },
+        {
+          "id": 3,
+          "capa": "punto_interes",
+          "tipo": "ENTRADA",
+          "color": "#24292F",
+          "icono": "door-open",
+          "codigo": "PRUEBA-OESTE",
+          "nombre": "PRUEBA-OESTE",
+          "geojson": {
+            "type": "Point",
+            "coordinates": [
+              -63.196260015,
+              -17.773918749
+            ]
+          },
+          "categoria": "acceso",
+          "distancia_m": 60,
+          "azimut_grados": 355.0000000015975,
+          "rumbo_relativo": -4.999999998402454
+        }
+      ]
+    }
+  ]
+}

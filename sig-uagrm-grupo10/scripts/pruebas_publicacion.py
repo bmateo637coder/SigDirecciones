@@ -1,0 +1,68 @@
+"""Pruebas del límite de publicación; no usan el build ni datos reales."""
+import base64
+import contextlib
+import io
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+import zipfile
+
+import preparar_publicacion as publicacion
+
+
+class Publicacion(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.dist = self.root / 'dist'
+        self.dist.mkdir()
+        for archivo in ['index.html', 'manifest.webmanifest', 'sw.js', '_headers', 'icon-192.png', 'icon-512.png', 'datos/ubicaciones.json']:
+            path = self.dist / archivo
+            path.parent.mkdir(exist_ok=True)
+            path.write_text('{}', encoding='utf8')
+        (self.dist / 'datos/campus.json').write_text(json.dumps({'features': [], 'unidades': [{'tipo': 'carrera'}] * 98}), encoding='utf8')
+        self.addCleanup(patch.stopall)
+        patch.object(publicacion, 'DIST', self.dist).start()
+        patch.object(publicacion, 'SALIDA', self.root / 'salida').start()
+
+    def preparar(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            return publicacion.preparar()
+
+    def test_zip_contiene_solo_raiz_compilada_y_huellas(self):
+        evidencia = self.preparar()
+        with zipfile.ZipFile(self.root / 'salida/sig-uagrm-grupo10.zip') as zip_file:
+            self.assertIn('index.html', zip_file.namelist())
+            self.assertNotIn('dist/index.html', zip_file.namelist())
+            self.assertEqual(len(zip_file.namelist()), len(evidencia['archivos']))
+
+    def test_rechaza_archivo_inesperado_y_env(self):
+        for nombre in ['.env', 'credenciales.txt', 'datos/datos_privados.json']:
+            with self.subTest(nombre=nombre):
+                path = self.dist / nombre
+                path.write_text('no publicar', encoding='utf8')
+                with self.assertRaisesRegex(RuntimeError, 'no previsto'):
+                    self.preparar()
+                path.unlink()
+
+    def test_rechaza_secret_y_service_role_sin_revelar_su_valor(self):
+        payload = base64.urlsafe_b64encode(json.dumps({'role': 'service_role'}).encode()).decode().rstrip('=')
+        for valor in ['sb_secret_' + 'x' * 24, f'eyJhbGciOiJIUzI1NiJ9.{payload}.firma_sintetica']:
+            with self.subTest(tipo=valor[:8]):
+                (self.dist / 'sw.js').write_text(valor, encoding='utf8')
+                with self.assertRaises(RuntimeError) as error:
+                    self.preparar()
+                self.assertNotIn(valor, str(error.exception))
+                self.assertFalse((self.root / 'salida/sig-uagrm-grupo10.zip').exists())
+
+    def test_rechaza_geometrias_sinteticas_en_copia_publica(self):
+        (self.dist / 'datos/campus.json').write_text(json.dumps({'features': [{'properties': {'codigo': 'PRUEBA-OFICINA'}}], 'unidades': [{'tipo': 'carrera'}] * 98}), encoding='utf8')
+        with self.assertRaisesRegex(RuntimeError, 'puntos de prueba'):
+            self.preparar()
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)

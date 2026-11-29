@@ -1,0 +1,951 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.19429856592533,
+          -17.775324935719695
+        ]
+      },
+      "properties": {
+        "CODIGO": "FP-CC",
+        "NOMBRE": "Construcciones Civiles",
+        "FACULTAD": "FP",
+        "ORIGEN": "Mapa publicado en portal oficial UAGRM",
+        "NIVEL": "MAPA DE LA CARRERA",
+        "ESTADO": "REFERENCIA CARTOGRAFICA; OFICINA SIN VALIDAR EN CAMPO",
+        "FUENTE": "https://www.uagrm.edu.bo/carreras/fp-ccc",
+        "MAPA_URL": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d474.91852576197334!2d-63.19429856592533!3d-17.775324935719695!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0xa773a8bd615d3089!2sUAGRM+FACULTAD+POLIT%C3%89CNICA!5e0!3m2!1ses!2sbo!4v1556810484631!5m2!1ses!2sbo",
+        "FECHA": "2026-11-27",
+        "NOTA": "Coordenadas del encuadre del mapa oficial; no equivalen a un levantamiento de la puerta de la oficina."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.19429856592533,
+          -17.775324935719695
+        ]
+      },
+      "properties": {
+        "CODIGO": "FP-EI",
+        "NOMBRE": "Electricidad Industrial",
+        "FACULTAD": "FP",
+        "ORIGEN": "Mapa publicado en portal oficial UAGRM",
+        "NIVEL": "MAPA DE LA CARRERA",
+        "ESTADO": "REFERENCIA CARTOGRAFICA; OFICINA SIN VALIDAR EN CAMPO",
+        "FUENTE": "https://www.uagrm.edu.bo/carreras/fp-cei",
+        "MAPA_URL": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d474.91852576197334!2d-63.19429856592533!3d-17.775324935719695!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0xa773a8bd615d3089!2sUAGRM+FACULTAD+POLIT%C3%89CNICA!5e0!3m2!1ses!2sbo!4v1556810484631!5m2!1ses!2sbo",
+        "FECHA": "2026-11-27",
+        "NOTA": "Coordenadas del encuadre del mapa oficial; no equivalen a un levantamiento de la puerta de la oficina."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.19429856592533,
+          -17.775324935719695
+        ]
+      },
+      "properties": {
+        "CODIGO": "FP-ELN",
+        "NOMBRE": "Electrónica",
+        "FACULTAD": "FP",
+        "ORIGEN": "Mapa publicado en portal oficial UAGRM",
+        "NIVEL": "REFERENCIA COMPARTIDA DE FACULTAD",
+        "ESTADO": "REFERENCIA CARTOGRAFICA; OFICINA SIN VALIDAR EN CAMPO",
+        "FUENTE": "https://www.uagrm.edu.bo/carreras/fp-ccc",
+        "MAPA_URL": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d474.91852576197334!2d-63.19429856592533!3d-17.775324935719695!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0xa773a8bd615d3089!2sUAGRM+FACULTAD+POLIT%C3%89CNICA!5e0!3m2!1ses!2sbo!4v1556810484631!5m2!1ses!2sbo",
+        "FECHA": "2026-11-27",
+        "NOTA": "Coordenadas del encuadre del mapa oficial; no equivalen a un levantamiento de la puerta de la oficina."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.19429856592533,
+          -17.775324935719695
+        ]
+      },
+      "properties": {
+        "CODIGO": "FP-AGM",
+        "NOMBRE": "Ingeniería en Agrimensura",
+        "FACULTAD": "FP",
+        "ORIGEN": "Mapa publicado en portal oficial UAGRM",
+        "NIVEL": "MAPA DE LA CARRERA",
+        "ESTADO": "REFERENCIA CARTOGRAFICA; OFICINA SIN VALIDAR EN CAMPO",
+        "FUENTE": "https://www.uagrm.edu.bo/carreras/fp-cia",
+        "MAPA_URL": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d474.91852576197334!2d-63.19429856592533!3d-17.775324935719695!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0xa773a8bd615d3089!2sUAGRM+FACULTAD+POLIT%C3%89CNICA!5e0!3m2!1ses!2sbo!4v1556810484631!5m2!1ses!2sbo",
+        "FECHA": "2026-11-27",
+        "NOTA": "Coordenadas del encuadre del mapa oficial; no equivalen a un levantamiento de la puerta de la oficina."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.193894533420426,
+          -17.775871837667555
+        ]
+      },
+      "properties": {
+        "CODIGO": "FP-MAT",
+        "NOMBRE": "Ingeniería en Materiales",
+        "FACULTAD": "FP",
+        "ORIGEN": "Mapa publicado en portal oficial UAGRM",
+        "NIVEL": "MAPA DE LA CARRERA",
+        "ESTADO": "REFERENCIA CARTOGRAFICA; OFICINA SIN VALIDAR EN CAMPO",
+        "FUENTE": "https://www.uagrm.edu.bo/carreras/fp-cima",
+        "MAPA_URL": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d671.634164845318!2d-63.193894533420426!3d-17.775871837667555!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93f1e7fd728b619b%3A0xa773a8bd615d3089!2sUAGRM+FACULTAD+POLIT%C3%89CNICA!5e0!3m2!1ses!2sbo!4v1556824445324!5m2!1ses!2sbo",
+        "FECHA": "2026-11-27",
+        "NOTA": "Coordenadas del encuadre del mapa oficial; no equivalen a un levantamiento de la puerta de la oficina."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.193894533420426,
+          -17.775871837667555
+        ]
+      },
+      "properties": {
+        "CODIGO": "FP-MET",
+        "NOMBRE": "Ingeniería en Metalurgia",
+        "FACULTAD": "FP",
+        "ORIGEN": "Mapa publicado en portal oficial UAGRM",
+        "NIVEL": "MAPA DE LA CARRERA",
+        "ESTADO": "REFERENCIA CARTOGRAFICA; OFICINA SIN VALIDAR EN CAMPO",
+        "FUENTE": "https://www.uagrm.edu.bo/carreras/fp-cime",
+        "MAPA_URL": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d671.634164845318!2d-63.193894533420426!3d-17.775871837667555!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93f1e7fd728b619b%3A0xa773a8bd615d3089!2sUAGRM+FACULTAD+POLIT%C3%89CNICA!5e0!3m2!1ses!2sbo!4v1556824445324!5m2!1ses!2sbo",
+        "FECHA": "2026-11-27",
+        "NOTA": "Coordenadas del encuadre del mapa oficial; no equivalen a un levantamiento de la puerta de la oficina."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.19429856592533,
+          -17.775324935719695
+        ]
+      },
+      "properties": {
+        "CODIGO": "FP-OFI",
+        "NOMBRE": "Licenciatura en Ofimática",
+        "FACULTAD": "FP",
+        "ORIGEN": "Mapa publicado en portal oficial UAGRM",
+        "NIVEL": "REFERENCIA COMPARTIDA DE FACULTAD",
+        "ESTADO": "REFERENCIA CARTOGRAFICA; OFICINA SIN VALIDAR EN CAMPO",
+        "FUENTE": "https://www.uagrm.edu.bo/carreras/fp-ccc",
+        "MAPA_URL": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d474.91852576197334!2d-63.19429856592533!3d-17.775324935719695!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0xa773a8bd615d3089!2sUAGRM+FACULTAD+POLIT%C3%89CNICA!5e0!3m2!1ses!2sbo!4v1556810484631!5m2!1ses!2sbo",
+        "FECHA": "2026-11-27",
+        "NOTA": "Coordenadas del encuadre del mapa oficial; no equivalen a un levantamiento de la puerta de la oficina."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.19429856592533,
+          -17.775324935719695
+        ]
+      },
+      "properties": {
+        "CODIGO": "FP-MG",
+        "NOMBRE": "Mecánica General",
+        "FACULTAD": "FP",
+        "ORIGEN": "Mapa publicado en portal oficial UAGRM",
+        "NIVEL": "MAPA DE LA CARRERA",
+        "ESTADO": "REFERENCIA CARTOGRAFICA; OFICINA SIN VALIDAR EN CAMPO",
+        "FUENTE": "https://www.uagrm.edu.bo/carreras/fp-cmg",
+        "MAPA_URL": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d474.91852576197334!2d-63.19429856592533!3d-17.775324935719695!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0xa773a8bd615d3089!2sUAGRM+FACULTAD+POLIT%C3%89CNICA!5e0!3m2!1ses!2sbo!4v1556810484631!5m2!1ses!2sbo",
+        "FECHA": "2026-11-27",
+        "NOTA": "Coordenadas del encuadre del mapa oficial; no equivalen a un levantamiento de la puerta de la oficina."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.194058747603016,
+          -17.776393781306517
+        ]
+      },
+      "properties": {
+        "CODIGO": "FCCASCGF-CP",
+        "NOMBRE": "Contaduría Pública",
+        "FACULTAD": "FCCASCGF",
+        "ORIGEN": "Mapa publicado en portal oficial UAGRM",
+        "NIVEL": "MAPA DE LA CARRERA",
+        "ESTADO": "REFERENCIA CARTOGRAFICA; OFICINA SIN VALIDAR EN CAMPO",
+        "FUENTE": "https://www.uagrm.edu.bo/carreras/fccascgf-cp",
+        "MAPA_URL": "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d474.91568539862465!2d-63.194058747603016!3d-17.776393781306517!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93f1e7fd7ead8dcb%3A0x30f4b6d4ddb85614!2sFacultad+De+Contaduria+Publica!5e0!3m2!1ses-419!2sbo!4v1530657015909",
+        "FECHA": "2026-11-27",
+        "NOTA": "Coordenadas del encuadre del mapa oficial; no equivalen a un levantamiento de la puerta de la oficina."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.194058747603016,
+          -17.776393781306517
+        ]
+      },
+      "properties": {
+        "CODIGO": "FCCASCGF-ICG",
+        "NOMBRE": "Información y Control de Gestión",
+        "FACULTAD": "FCCASCGF",
+        "ORIGEN": "Mapa publicado en portal oficial UAGRM",
+        "NIVEL": "MAPA DE LA CARRERA",
+        "ESTADO": "REFERENCIA CARTOGRAFICA; OFICINA SIN VALIDAR EN CAMPO",
+        "FUENTE": "https://www.uagrm.edu.bo/carreras/fccascgf-icg",
+        "MAPA_URL": "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d474.91568539862465!2d-63.194058747603016!3d-17.776393781306517!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93f1e7fd7ead8dcb%3A0x30f4b6d4ddb85614!2sFacultad+De+Contaduria+Publica!5e0!3m2!1ses-419!2sbo!4v1530657015909",
+        "FECHA": "2026-11-27",
+        "NOTA": "Coordenadas del encuadre del mapa oficial; no equivalen a un levantamiento de la puerta de la oficina."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.19665738900368,
+          -17.77613119943356
+        ]
+      },
+      "properties": {
+        "CODIGO": "FCEE-ADM",
+        "NOMBRE": "Administración de Empresas",
+        "FACULTAD": "FCEE",
+        "ORIGEN": "Mapa publicado en portal oficial UAGRM",
+        "NIVEL": "MAPA DE LA CARRERA",
+        "ESTADO": "REFERENCIA CARTOGRAFICA; OFICINA SIN VALIDAR EN CAMPO",
+        "FUENTE": "https://www.uagrm.edu.bo/carreras/fcee-administracion",
+        "MAPA_URL": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d474.91638320222256!2d-63.19665738900368!3d-17.77613119943356!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93f1e7fdef0aca05%3A0x8bf598291ff97ec8!2sModulo+255-Administraci%C3%B3n+de+Empresas+UAGRM!5e0!3m2!1ses!2sbo!4v1556637672955!5m2!1ses!2sbo",
+        "FECHA": "2026-11-27",
+        "NOTA": "Coordenadas del encuadre del mapa oficial; no equivalen a un levantamiento de la puerta de la oficina."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.19762588472203,
+          -17.775492779521027
+        ]
+      },
+      "properties": {
+        "CODIGO": "FCEE-CI",
+        "NOMBRE": "Comercio Internacional",
+        "FACULTAD": "FCEE",
+        "ORIGEN": "Mapa publicado en portal oficial UAGRM",
+        "NIVEL": "REFERENCIA DE FACULTAD",
+        "ESTADO": "REFERENCIA CARTOGRAFICA; OFICINA SIN VALIDAR EN CAMPO",
+        "FUENTE": "https://www.uagrm.edu.bo/facultades/fcee",
+        "MAPA_URL": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3799.3446379419165!2d-63.19762588472203!3d-17.775492779521027!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93f1e7fdbdf80099%3A0x4e89c4ffe062dc6b!2sFacultad+de+Ciencias+Economicas%2C+Administrativas+y+Financieras!5e0!3m2!1ses!2sbo!4v1556921005307!5m2!1ses!2sbo",
+        "FECHA": "2026-11-27",
+        "NOTA": "Coordenadas del encuadre del mapa oficial; no equivalen a un levantamiento de la puerta de la oficina."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.19637192574862,
+          -17.776384143773644
+        ]
+      },
+      "properties": {
+        "CODIGO": "FCEE-ECO",
+        "NOMBRE": "Economía",
+        "FACULTAD": "FCEE",
+        "ORIGEN": "Mapa publicado en portal oficial UAGRM",
+        "NIVEL": "MAPA DE LA CARRERA",
+        "ESTADO": "REFERENCIA CARTOGRAFICA; OFICINA SIN VALIDAR EN CAMPO",
+        "FUENTE": "https://www.uagrm.edu.bo/carreras/fcee-economia",
+        "MAPA_URL": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d237.45785550513045!2d-63.19637192574862!3d-17.776384143773644!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93f1e71caae3d6fd%3A0xa0a95ef979779843!2zTcOzZHVsbyAyNTYgRWNvbm9tw61h!5e0!3m2!1ses-419!2sbo!4v1761659335299!5m2!1ses-419!2sbo",
+        "FECHA": "2026-11-27",
+        "NOTA": "Coordenadas del encuadre del mapa oficial; no equivalen a un levantamiento de la puerta de la oficina."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.19744227077438,
+          -17.776469122166795
+        ]
+      },
+      "properties": {
+        "CODIGO": "FCEE-COMR",
+        "NOMBRE": "Ingeniería Comercial",
+        "FACULTAD": "FCEE",
+        "ORIGEN": "Mapa publicado en portal oficial UAGRM",
+        "NIVEL": "MAPA DE LA CARRERA",
+        "ESTADO": "REFERENCIA CARTOGRAFICA; OFICINA SIN VALIDAR EN CAMPO",
+        "FUENTE": "https://www.uagrm.edu.bo/carreras/fcee-comercial",
+        "MAPA_URL": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d949.8309703613293!2d-63.19744227077438!3d-17.776469122166795!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93f1e7f6c8258a05%3A0x673089d0326bcadc!2sIngenier%C3%ADa+Comercial+-+Universidad+Aut%C3%B3noma+Gabriel+Ren%C3%A9+Moreno!5e0!3m2!1ses!2sbo!4v1556638807300!5m2!1ses!2sbo",
+        "FECHA": "2026-11-27",
+        "NOTA": "Coordenadas del encuadre del mapa oficial; no equivalen a un levantamiento de la puerta de la oficina."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.19762588472203,
+          -17.775492779521027
+        ]
+      },
+      "properties": {
+        "CODIGO": "FCEE-FIN",
+        "NOMBRE": "Ingeniería Financiera",
+        "FACULTAD": "FCEE",
+        "ORIGEN": "Mapa publicado en portal oficial UAGRM",
+        "NIVEL": "REFERENCIA DE FACULTAD",
+        "ESTADO": "REFERENCIA CARTOGRAFICA; OFICINA SIN VALIDAR EN CAMPO",
+        "FUENTE": "https://www.uagrm.edu.bo/facultades/fcee",
+        "MAPA_URL": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3799.3446379419165!2d-63.19762588472203!3d-17.775492779521027!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93f1e7fdbdf80099%3A0x4e89c4ffe062dc6b!2sFacultad+de+Ciencias+Economicas%2C+Administrativas+y+Financieras!5e0!3m2!1ses!2sbo!4v1556921005307!5m2!1ses!2sbo",
+        "FECHA": "2026-11-27",
+        "NOTA": "Coordenadas del encuadre del mapa oficial; no equivalen a un levantamiento de la puerta de la oficina."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1979009847221,
+          -17.77547797952058
+        ]
+      },
+      "properties": {
+        "CODIGO": "FCET-AMB",
+        "NOMBRE": "Ingeniería Ambiental",
+        "FACULTAD": "FCET",
+        "ORIGEN": "Mapa publicado en portal oficial UAGRM",
+        "NIVEL": "MAPA DE LA CARRERA",
+        "ESTADO": "REFERENCIA CARTOGRAFICA; OFICINA SIN VALIDAR EN CAMPO",
+        "FUENTE": "https://www.uagrm.edu.bo/carreras/fcet-ciam",
+        "MAPA_URL": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3799.3449525731303!2d-63.1979009847221!3d-17.77547797952058!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93f1e7fdeaaaaaab%3A0x404bc9b4e3f2511b!2sFacultad+de+Ciencias+Exactas+y+Tecnologica+UAGRM!5e0!3m2!1ses!2sbo!4v1556806514192!5m2!1ses!2sbo",
+        "FECHA": "2026-11-27",
+        "NOTA": "Coordenadas del encuadre del mapa oficial; no equivalen a un levantamiento de la puerta de la oficina."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.195816617001114,
+          -17.775729761663253
+        ]
+      },
+      "properties": {
+        "CODIGO": "FCET-CIV",
+        "NOMBRE": "Ingeniería Civil",
+        "FACULTAD": "FCET",
+        "ORIGEN": "Mapa publicado en portal oficial UAGRM",
+        "NIVEL": "MAPA DE LA CARRERA",
+        "ESTADO": "REFERENCIA CARTOGRAFICA; OFICINA SIN VALIDAR EN CAMPO",
+        "FUENTE": "https://www.uagrm.edu.bo/carreras/fcet-cic",
+        "MAPA_URL": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d564.7752105694337!2d-63.195816617001114!3d-17.775729761663253!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x404bc9b4e3f2511b!2sFacultad+de+Ciencias+Exactas+y+Tecnologica+UAGRM!5e0!3m2!1ses!2sbo!4v1556804052314!5m2!1ses!2sbo",
+        "FECHA": "2026-11-27",
+        "NOTA": "Coordenadas del encuadre del mapa oficial; no equivalen a un levantamiento de la puerta de la oficina."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.195816617001114,
+          -17.775729761663253
+        ]
+      },
+      "properties": {
+        "CODIGO": "FCET-ELM",
+        "NOMBRE": "Ingeniería Electromecánica",
+        "FACULTAD": "FCET",
+        "ORIGEN": "Mapa publicado en portal oficial UAGRM",
+        "NIVEL": "MAPA DE LA CARRERA",
+        "ESTADO": "REFERENCIA CARTOGRAFICA; OFICINA SIN VALIDAR EN CAMPO",
+        "FUENTE": "https://www.uagrm.edu.bo/carreras/fcet-cie",
+        "MAPA_URL": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d564.7752105694337!2d-63.195816617001114!3d-17.775729761663253!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x404bc9b4e3f2511b!2sFacultad+de+Ciencias+Exactas+y+Tecnologica+UAGRM!5e0!3m2!1ses!2sbo!4v1556804052314!5m2!1ses!2sbo",
+        "FECHA": "2026-11-27",
+        "NOTA": "Coordenadas del encuadre del mapa oficial; no equivalen a un levantamiento de la puerta de la oficina."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.19449010073434,
+          -17.775266141249016
+        ]
+      },
+      "properties": {
+        "CODIGO": "FCET-IND",
+        "NOMBRE": "Ingeniería Industrial",
+        "FACULTAD": "FCET",
+        "ORIGEN": "Mapa publicado en portal oficial UAGRM",
+        "NIVEL": "MAPA DE LA CARRERA",
+        "ESTADO": "REFERENCIA CARTOGRAFICA; OFICINA SIN VALIDAR EN CAMPO",
+        "FUENTE": "https://www.uagrm.edu.bo/carreras/fcet-cii",
+        "MAPA_URL": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d237.45934099916195!2d-63.19449010073434!3d-17.775266141249016!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93f1e746aab9a9e9%3A0x3d45e16984880412!2sModulo%20224!5e0!3m2!1ses!2sbo!4v1639430570644!5m2!1ses!2sbo",
+        "FECHA": "2026-11-27",
+        "NOTA": "Coordenadas del encuadre del mapa oficial; no equivalen a un levantamiento de la puerta de la oficina."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1979009847221,
+          -17.77547797952058
+        ]
+      },
+      "properties": {
+        "CODIGO": "FCET-PET",
+        "NOMBRE": "Ingeniería Petrolera",
+        "FACULTAD": "FCET",
+        "ORIGEN": "Mapa publicado en portal oficial UAGRM",
+        "NIVEL": "MAPA DE LA CARRERA",
+        "ESTADO": "REFERENCIA CARTOGRAFICA; OFICINA SIN VALIDAR EN CAMPO",
+        "FUENTE": "https://www.uagrm.edu.bo/carreras/fcet-cip",
+        "MAPA_URL": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3799.3449525731303!2d-63.1979009847221!3d-17.77547797952058!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93f1e7fdeaaaaaab%3A0x404bc9b4e3f2511b!2sFacultad+de+Ciencias+Exactas+y+Tecnologica+UAGRM!5e0!3m2!1ses!2sbo!4v1556806514192!5m2!1ses!2sbo",
+        "FECHA": "2026-11-27",
+        "NOTA": "Coordenadas del encuadre del mapa oficial; no equivalen a un levantamiento de la puerta de la oficina."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1979009847221,
+          -17.77547797952058
+        ]
+      },
+      "properties": {
+        "CODIGO": "FCET-QUI",
+        "NOMBRE": "Ingeniería Química",
+        "FACULTAD": "FCET",
+        "ORIGEN": "Mapa publicado en portal oficial UAGRM",
+        "NIVEL": "MAPA DE LA CARRERA",
+        "ESTADO": "REFERENCIA CARTOGRAFICA; OFICINA SIN VALIDAR EN CAMPO",
+        "FUENTE": "https://www.uagrm.edu.bo/carreras/fcet-ciq",
+        "MAPA_URL": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3799.3449525731303!2d-63.1979009847221!3d-17.77547797952058!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93f1e7fdeaaaaaab%3A0x404bc9b4e3f2511b!2sFacultad+de+Ciencias+Exactas+y+Tecnologica+UAGRM!5e0!3m2!1ses!2sbo!4v1556806514192!5m2!1ses!2sbo",
+        "FECHA": "2026-11-27",
+        "NOTA": "Coordenadas del encuadre del mapa oficial; no equivalen a un levantamiento de la puerta de la oficina."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1979009847221,
+          -17.77547797952058
+        ]
+      },
+      "properties": {
+        "CODIGO": "FCET-ALI",
+        "NOMBRE": "Ingeniería de Alimentos",
+        "FACULTAD": "FCET",
+        "ORIGEN": "Mapa publicado en portal oficial UAGRM",
+        "NIVEL": "MAPA DE LA CARRERA",
+        "ESTADO": "REFERENCIA CARTOGRAFICA; OFICINA SIN VALIDAR EN CAMPO",
+        "FUENTE": "https://www.uagrm.edu.bo/carreras/fcet-cial",
+        "MAPA_URL": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3799.3449525731303!2d-63.1979009847221!3d-17.77547797952058!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93f1e7fdeaaaaaab%3A0x404bc9b4e3f2511b!2sFacultad+de+Ciencias+Exactas+y+Tecnologica+UAGRM!5e0!3m2!1ses!2sbo!4v1556806514192!5m2!1ses!2sbo",
+        "FECHA": "2026-11-27",
+        "NOTA": "Coordenadas del encuadre del mapa oficial; no equivalen a un levantamiento de la puerta de la oficina."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1979009847221,
+          -17.77547797952058
+        ]
+      },
+      "properties": {
+        "CODIGO": "FCET-CPR",
+        "NOMBRE": "Ingeniería de Control de Procesos",
+        "FACULTAD": "FCET",
+        "ORIGEN": "Mapa publicado en portal oficial UAGRM",
+        "NIVEL": "MAPA DE LA CARRERA",
+        "ESTADO": "REFERENCIA CARTOGRAFICA; OFICINA SIN VALIDAR EN CAMPO",
+        "FUENTE": "https://www.uagrm.edu.bo/carreras/fcet-cicp",
+        "MAPA_URL": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3799.3449525731303!2d-63.1979009847221!3d-17.77547797952058!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93f1e7fdeaaaaaab%3A0x404bc9b4e3f2511b!2sFacultad+de+Ciencias+Exactas+y+Tecnologica+UAGRM!5e0!3m2!1ses!2sbo!4v1556806514192!5m2!1ses!2sbo",
+        "FECHA": "2026-11-27",
+        "NOTA": "Coordenadas del encuadre del mapa oficial; no equivalen a un levantamiento de la puerta de la oficina."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.19986283341199,
+          -17.775185461546606
+        ]
+      },
+      "properties": {
+        "CODIGO": "FCFB-BIOQ",
+        "NOMBRE": "Bioquímica",
+        "FACULTAD": "FCFB",
+        "ORIGEN": "Mapa publicado en portal oficial UAGRM",
+        "NIVEL": "MAPA DE LA CARRERA",
+        "ESTADO": "REFERENCIA CARTOGRAFICA; OFICINA SIN VALIDAR EN CAMPO",
+        "FUENTE": "https://www.uagrm.edu.bo/carreras/fcfb-cb",
+        "MAPA_URL": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4518.215445091328!2d-63.19986283341199!3d-17.775185461546606!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93f1e7fe7b3fc4c9%3A0x857e06e5298508c3!2sModulo%20280%20Bioquimica!5e0!3m2!1ses-419!2sbo!4v1674770038798!5m2!1ses-419!2sbo",
+        "FECHA": "2026-11-27",
+        "NOTA": "Coordenadas del encuadre del mapa oficial; no equivalen a un levantamiento de la puerta de la oficina."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.197867230263455,
+          -17.774658616776353
+        ]
+      },
+      "properties": {
+        "CODIGO": "FCFB-FAR",
+        "NOMBRE": "Farmacia",
+        "FACULTAD": "FCFB",
+        "ORIGEN": "Mapa publicado en portal oficial UAGRM",
+        "NIVEL": "MAPA DE LA CARRERA",
+        "ESTADO": "REFERENCIA CARTOGRAFICA; OFICINA SIN VALIDAR EN CAMPO",
+        "FUENTE": "https://www.uagrm.edu.bo/carreras/fcfb-cf",
+        "MAPA_URL": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d237.46014818123027!2d-63.197867230263455!3d-17.774658616776353!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93f1e7fe7ddf2861%3A0xf578500730662fe3!2sFacultad%20de%20Ciencias%20Farmace%C3%BAticas%20y%20Bioqu%C3%ADmicas!5e0!3m2!1ses!2sbo!4v1762798588077!5m2!1ses!2sbo",
+        "FECHA": "2026-11-27",
+        "NOTA": "Coordenadas del encuadre del mapa oficial; no equivalen a un levantamiento de la puerta de la oficina."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.19836236725494,
+          -17.776061545018436
+        ]
+      },
+      "properties": {
+        "CODIGO": "FCJPSRRII-CPAP",
+        "NOMBRE": "Ciencia Política y Administración Pública",
+        "FACULTAD": "FCJPSRRII",
+        "ORIGEN": "Mapa publicado en portal oficial UAGRM",
+        "NIVEL": "MAPA DE LA CARRERA",
+        "ESTADO": "REFERENCIA CARTOGRAFICA; OFICINA SIN VALIDAR EN CAMPO",
+        "FUENTE": "https://www.uagrm.edu.bo/carreras/fcjpsrrii-ccpap",
+        "MAPA_URL": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d237.4582841525532!2d-63.19836236725494!3d-17.776061545018436!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93f1e7fe135a16b1%3A0xc8a36f54e3f83d48!2sFacultad+De+Ciencias+Jur%C3%ADdicas%2C+Politicas%2C+Sociales+Y+RR.II.!5e0!3m2!1ses!2sbo!4v1556631225556!5m2!1ses!2sbo",
+        "FECHA": "2026-11-27",
+        "NOTA": "Coordenadas del encuadre del mapa oficial; no equivalen a un levantamiento de la puerta de la oficina."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.19840505555921,
+          -17.775846214755276
+        ]
+      },
+      "properties": {
+        "CODIGO": "FCJPSRRII-RRII",
+        "NOMBRE": "Relaciones Internacionales",
+        "FACULTAD": "FCJPSRRII",
+        "ORIGEN": "Mapa publicado en portal oficial UAGRM",
+        "NIVEL": "MAPA DE LA CARRERA",
+        "ESTADO": "REFERENCIA CARTOGRAFICA; OFICINA SIN VALIDAR EN CAMPO",
+        "FUENTE": "https://www.uagrm.edu.bo/carreras/fcjpsrrii-cri",
+        "MAPA_URL": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d474.91714052932866!2d-63.19840505555921!3d-17.775846214755276!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0xc8a36f54e3f83d48!2sFacultad+De+Ciencias+Jur%C3%ADdicas%2C+Politicas%2C+Sociales+Y+RR.II.!5e0!3m2!1ses!2sbo!4v1556634294989!5m2!1ses!2sbo",
+        "FECHA": "2026-11-27",
+        "NOTA": "Coordenadas del encuadre del mapa oficial; no equivalen a un levantamiento de la puerta de la oficina."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.19840505555921,
+          -17.775846214755276
+        ]
+      },
+      "properties": {
+        "CODIGO": "FCJPSRRII-TS",
+        "NOMBRE": "Trabajo Social",
+        "FACULTAD": "FCJPSRRII",
+        "ORIGEN": "Mapa publicado en portal oficial UAGRM",
+        "NIVEL": "MAPA DE LA CARRERA",
+        "ESTADO": "REFERENCIA CARTOGRAFICA; OFICINA SIN VALIDAR EN CAMPO",
+        "FUENTE": "https://www.uagrm.edu.bo/carreras/fcjpsrrii-cts",
+        "MAPA_URL": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d474.91714052932866!2d-63.19840505555921!3d-17.775846214755276!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0xc8a36f54e3f83d48!2sFacultad+De+Ciencias+Jur%C3%ADdicas%2C+Politicas%2C+Sociales+Y+RR.II.!5e0!3m2!1ses!2sbo!4v1556634294989!5m2!1ses!2sbo",
+        "FECHA": "2026-11-27",
+        "NOTA": "Coordenadas del encuadre del mapa oficial; no equivalen a un levantamiento de la puerta de la oficina."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.19736662566585,
+          -17.7768055831783
+        ]
+      },
+      "properties": {
+        "CODIGO": "FCV-MVZ",
+        "NOMBRE": "Medicina Veterinaria y Zootecnia",
+        "FACULTAD": "FCV",
+        "ORIGEN": "Mapa publicado en portal oficial UAGRM",
+        "NIVEL": "MAPA DE LA CARRERA",
+        "ESTADO": "REFERENCIA CARTOGRAFICA; OFICINA SIN VALIDAR EN CAMPO",
+        "FUENTE": "https://www.uagrm.edu.bo/carreras/fcv-mvz",
+        "MAPA_URL": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3799.316728217475!2d-63.19736662566585!3d-17.7768055831783!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93f1e8077d85a37b%3A0xc53b76211a02b48b!2sFacultad%20de%20Ciencias%20Veterinarias!5e0!3m2!1ses!2sbo!4v1713811852266!5m2!1ses!2sbo",
+        "FECHA": "2026-11-27",
+        "NOTA": "Coordenadas del encuadre del mapa oficial; no equivalen a un levantamiento de la puerta de la oficina."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.19796367002728,
+          -17.775084905434635
+        ]
+      },
+      "properties": {
+        "CODIGO": "FCSH-ENF",
+        "NOMBRE": "Enfermería",
+        "FACULTAD": "FCSH",
+        "ORIGEN": "Mapa publicado en portal oficial UAGRM",
+        "NIVEL": "REFERENCIA DE FACULTAD",
+        "ESTADO": "REFERENCIA CARTOGRAFICA; OFICINA SIN VALIDAR EN CAMPO",
+        "FUENTE": "https://www.uagrm.edu.bo/facultades/fcsh",
+        "MAPA_URL": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1129.5544968053505!2d-63.19796367002728!3d-17.775084905434635!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93f1e7fe64a31fbf%3A0xeb7797ce202677e6!2sFacultad+De+Ciencias+de+la+Salud+Humana+UAGRM!5e0!3m2!1ses!2sbo!4v1556575171098!5m2!1ses!2sbo",
+        "FECHA": "2026-11-27",
+        "NOTA": "Coordenadas del encuadre del mapa oficial; no equivalen a un levantamiento de la puerta de la oficina."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.198024559620464,
+          -17.775230834653406
+        ]
+      },
+      "properties": {
+        "CODIGO": "FCSH-MED",
+        "NOMBRE": "Medicina",
+        "FACULTAD": "FCSH",
+        "ORIGEN": "Mapa publicado en portal oficial UAGRM",
+        "NIVEL": "MAPA DE LA CARRERA",
+        "ESTADO": "REFERENCIA CARTOGRAFICA; OFICINA SIN VALIDAR EN CAMPO",
+        "FUENTE": "https://www.uagrm.edu.bo/carreras/fcsh-cm",
+        "MAPA_URL": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d282.3883936263963!2d-63.198024559620464!3d-17.775230834653406!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x3ca5eafae074467d!2sCarrera+de+Medicina+UAGRM!5e0!3m2!1ses!2sbo!4v1556888832057!5m2!1ses!2sbo",
+        "FECHA": "2026-11-27",
+        "NOTA": "Coordenadas del encuadre del mapa oficial; no equivalen a un levantamiento de la puerta de la oficina."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.197768365122705,
+          -17.775201171642152
+        ]
+      },
+      "properties": {
+        "CODIGO": "FCSH-ODO",
+        "NOMBRE": "Odontología",
+        "FACULTAD": "FCSH",
+        "ORIGEN": "Mapa publicado en portal oficial UAGRM",
+        "NIVEL": "MAPA DE LA CARRERA",
+        "ESTADO": "REFERENCIA CARTOGRAFICA; OFICINA SIN VALIDAR EN CAMPO",
+        "FUENTE": "https://www.uagrm.edu.bo/carreras/fcsh-co",
+        "MAPA_URL": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d237.4594273217358!2d-63.197768365122705!3d-17.775201171642152!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93f1e7fe7a1135d3%3A0x796606b739372d5b!2sFacultad+De+Medicina!5e0!3m2!1ses!2sbo!4v1556891108627!5m2!1ses!2sbo",
+        "FECHA": "2026-11-27",
+        "NOTA": "Coordenadas del encuadre del mapa oficial; no equivalen a un levantamiento de la puerta de la oficina."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.198938384722,
+          -17.774746179500177
+        ]
+      },
+      "properties": {
+        "CODIGO": "FH-CAF",
+        "NOMBRE": "Actividad Física",
+        "FACULTAD": "FH",
+        "ORIGEN": "Mapa publicado en portal oficial UAGRM",
+        "NIVEL": "MAPA DE LA CARRERA",
+        "ESTADO": "REFERENCIA CARTOGRAFICA; OFICINA SIN VALIDAR EN CAMPO",
+        "FUENTE": "https://www.uagrm.edu.bo/carreras/fh-caf",
+        "MAPA_URL": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3799.3605094948966!2d-63.198938384722!3d-17.774746179500177!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93f1e7fdd19f4973%3A0x328638c4e674e51f!2sCarrera+actividad+F%C3%ADsica+U.A.G.R.M.!5e0!3m2!1ses!2sbo!4v1556830278965!5m2!1ses!2sbo",
+        "FECHA": "2026-11-27",
+        "NOTA": "Coordenadas del encuadre del mapa oficial; no equivalen a un levantamiento de la puerta de la oficina."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.19698725028414,
+          -17.774718233657854
+        ]
+      },
+      "properties": {
+        "CODIGO": "FH-COM",
+        "NOMBRE": "Ciencias de la Comunicación",
+        "FACULTAD": "FH",
+        "ORIGEN": "Mapa publicado en portal oficial UAGRM",
+        "NIVEL": "MAPA DE LA CARRERA",
+        "ESTADO": "REFERENCIA CARTOGRAFICA; OFICINA SIN VALIDAR EN CAMPO",
+        "FUENTE": "https://www.uagrm.edu.bo/carreras/fh-ccc",
+        "MAPA_URL": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d237.46006897296434!2d-63.19698725028414!3d-17.774718233657854!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93f1e7fdd1d90bd1%3A0x60ddb7b184d6cda8!2sModulo+254+-+Facultad+de+Humanidades+UAGRM!5e0!3m2!1ses!2sbo!4v1556826465950!5m2!1ses!2sbo",
+        "FECHA": "2026-11-27",
+        "NOTA": "Coordenadas del encuadre del mapa oficial; no equivalen a un levantamiento de la puerta de la oficina."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.197063556127645,
+          -17.775205538880424
+        ]
+      },
+      "properties": {
+        "CODIGO": "FH-EDU",
+        "NOMBRE": "Ciencias de la Educación",
+        "FACULTAD": "FH",
+        "ORIGEN": "Mapa publicado en portal oficial UAGRM",
+        "NIVEL": "REFERENCIA DE FACULTAD",
+        "ESTADO": "REFERENCIA CARTOGRAFICA; OFICINA SIN VALIDAR EN CAMPO",
+        "FUENTE": "https://www.uagrm.edu.bo/facultades/fh",
+        "MAPA_URL": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1129.5537343800934!2d-63.197063556127645!3d-17.775205538880424!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93f1e7fdd1d90bd1%3A0x60ddb7b184d6cda8!2sModulo+254+-+Facultad+de+Humanidades+UAGRM!5e0!3m2!1ses!2sbo!4v1556571148760!5m2!1ses!2sbo",
+        "FECHA": "2026-11-27",
+        "NOTA": "Coordenadas del encuadre del mapa oficial; no equivalen a un levantamiento de la puerta de la oficina."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.197063556127645,
+          -17.775205538880424
+        ]
+      },
+      "properties": {
+        "CODIGO": "FH-TUR",
+        "NOMBRE": "Gestión del Turismo",
+        "FACULTAD": "FH",
+        "ORIGEN": "Mapa publicado en portal oficial UAGRM",
+        "NIVEL": "REFERENCIA DE FACULTAD",
+        "ESTADO": "REFERENCIA CARTOGRAFICA; OFICINA SIN VALIDAR EN CAMPO",
+        "FUENTE": "https://www.uagrm.edu.bo/facultades/fh",
+        "MAPA_URL": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1129.5537343800934!2d-63.197063556127645!3d-17.775205538880424!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93f1e7fdd1d90bd1%3A0x60ddb7b184d6cda8!2sModulo+254+-+Facultad+de+Humanidades+UAGRM!5e0!3m2!1ses!2sbo!4v1556571148760!5m2!1ses!2sbo",
+        "FECHA": "2026-11-27",
+        "NOTA": "Coordenadas del encuadre del mapa oficial; no equivalen a un levantamiento de la puerta de la oficina."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.198305000000005,
+          -17.776363000000003
+        ]
+      },
+      "properties": {
+        "CODIGO": "FH-LMFH",
+        "NOMBRE": "Lenguas Modernas y Filología Hispánica",
+        "FACULTAD": "FH",
+        "ORIGEN": "Mapa publicado en portal oficial UAGRM",
+        "NIVEL": "MAPA DE LA CARRERA",
+        "ESTADO": "REFERENCIA CARTOGRAFICA; OFICINA SIN VALIDAR EN CAMPO",
+        "FUENTE": "https://www.uagrm.edu.bo/carreras/fh-clmfh",
+        "MAPA_URL": "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3799.326137596454!2d-63.198305000000005!3d-17.776363000000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTfCsDQ2JzM0LjkiUyA2M8KwMTEnNTMuOSJX!5e0!3m2!1ses!2sbo!4v1697835542595!5m2!1ses!2sbo",
+        "FECHA": "2026-11-27",
+        "NOTA": "Coordenadas del encuadre del mapa oficial; no equivalen a un levantamiento de la puerta de la oficina."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.197063556127645,
+          -17.775205538880424
+        ]
+      },
+      "properties": {
+        "CODIGO": "FH-PSI",
+        "NOMBRE": "Psicología",
+        "FACULTAD": "FH",
+        "ORIGEN": "Mapa publicado en portal oficial UAGRM",
+        "NIVEL": "REFERENCIA DE FACULTAD",
+        "ESTADO": "REFERENCIA CARTOGRAFICA; OFICINA SIN VALIDAR EN CAMPO",
+        "FUENTE": "https://www.uagrm.edu.bo/facultades/fh",
+        "MAPA_URL": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1129.5537343800934!2d-63.197063556127645!3d-17.775205538880424!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93f1e7fdd1d90bd1%3A0x60ddb7b184d6cda8!2sModulo+254+-+Facultad+de+Humanidades+UAGRM!5e0!3m2!1ses!2sbo!4v1556571148760!5m2!1ses!2sbo",
+        "FECHA": "2026-11-27",
+        "NOTA": "Coordenadas del encuadre del mapa oficial; no equivalen a un levantamiento de la puerta de la oficina."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.19740887079045,
+          -17.774968422156082
+        ]
+      },
+      "properties": {
+        "CODIGO": "FH-SOC",
+        "NOMBRE": "Sociología",
+        "FACULTAD": "FH",
+        "ORIGEN": "Mapa publicado en portal oficial UAGRM",
+        "NIVEL": "MAPA DE LA CARRERA",
+        "ESTADO": "REFERENCIA CARTOGRAFICA; OFICINA SIN VALIDAR EN CAMPO",
+        "FUENTE": "https://www.uagrm.edu.bo/carreras/fh-cs",
+        "MAPA_URL": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d949.8389462574497!2d-63.19740887079045!3d-17.774968422156082!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93f1e7ab91e2fefb%3A0xacb3a1546c77032c!2sModulo+263+Facultad+de+Humanidades+UAGRM!5e0!3m2!1ses!2sbo!4v1556827794524!5m2!1ses!2sbo",
+        "FECHA": "2026-11-27",
+        "NOTA": "Coordenadas del encuadre del mapa oficial; no equivalen a un levantamiento de la puerta de la oficina."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.19629484192793,
+          -17.77636609968694
+        ]
+      },
+      "properties": {
+        "CODIGO": "FICCT-INF",
+        "NOMBRE": "Ingeniería Informática",
+        "FACULTAD": "FICCT",
+        "ORIGEN": "Mapa publicado en portal oficial UAGRM",
+        "NIVEL": "MAPA DE LA CARRERA",
+        "ESTADO": "REFERENCIA CARTOGRAFICA; OFICINA SIN VALIDAR EN CAMPO",
+        "FUENTE": "https://www.uagrm.edu.bo/carreras/ficct-cii",
+        "MAPA_URL": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1899.6630358487366!2d-63.19629484192793!3d-17.77636609968694!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x6cfc18bd4e945fb!2sFacultad+de+Ingenier%C3%ADa+en+Ciencias+de+la+Computaci%C3%B3n+y+Telecomunicaciones+-+236!5e0!3m2!1ses!2sbo!4v1556833375149!5m2!1ses!2sbo",
+        "FECHA": "2026-11-27",
+        "NOTA": "Coordenadas del encuadre del mapa oficial; no equivalen a un levantamiento de la puerta de la oficina."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1955916790359,
+          -17.77628084072959
+        ]
+      },
+      "properties": {
+        "CODIGO": "FICCT-RED",
+        "NOMBRE": "Ingeniería en Redes y Telecomunicaciones",
+        "FACULTAD": "FICCT",
+        "ORIGEN": "Mapa publicado en portal oficial UAGRM",
+        "NIVEL": "MAPA DE LA CARRERA",
+        "ESTADO": "REFERENCIA CARTOGRAFICA; OFICINA SIN VALIDAR EN CAMPO",
+        "FUENTE": "https://www.uagrm.edu.bo/carreras/ficct-cirt",
+        "MAPA_URL": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1343.2652554658905!2d-63.1955916790359!3d-17.77628084072959!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x6cfc18bd4e945fb!2sFacultad+de+Ingenier%C3%ADa+en+Ciencias+de+la+Computaci%C3%B3n+y+Telecomunicaciones+-+236!5e0!3m2!1ses!2sbo!4v1556833924311!5m2!1ses!2sbo",
+        "FECHA": "2026-11-27",
+        "NOTA": "Coordenadas del encuadre del mapa oficial; no equivalen a un levantamiento de la puerta de la oficina."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.19540932164045,
+          -17.776285696169115
+        ]
+      },
+      "properties": {
+        "CODIGO": "FICCT-ROB",
+        "NOMBRE": "Ingeniería en Robótica",
+        "FACULTAD": "FICCT",
+        "ORIGEN": "Mapa publicado en portal oficial UAGRM",
+        "NIVEL": "REFERENCIA DE FACULTAD",
+        "ESTADO": "REFERENCIA CARTOGRAFICA; OFICINA SIN VALIDAR EN CAMPO",
+        "FUENTE": "https://www.uagrm.edu.bo/facultades/ficct",
+        "MAPA_URL": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d949.831945265807!2d-63.19540932164045!3d-17.776285696169115!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93f1e7fd85853af1%3A0x6cfc18bd4e945fb!2sFacultad+de+Ingenier%C3%ADa+en+Ciencias+de+la+Computaci%C3%B3n+y+Telecomunicaciones+-+236!5e0!3m2!1ses!2sbo!4v1556571725423!5m2!1ses!2sbo",
+        "FECHA": "2026-11-27",
+        "NOTA": "Coordenadas del encuadre del mapa oficial; no equivalen a un levantamiento de la puerta de la oficina."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.196294841902535,
+          -17.776371214062273
+        ]
+      },
+      "properties": {
+        "CODIGO": "FICCT-SIS",
+        "NOMBRE": "Ingeniería en Sistemas",
+        "FACULTAD": "FICCT",
+        "ORIGEN": "Mapa publicado en portal oficial UAGRM",
+        "NIVEL": "MAPA DE LA CARRERA",
+        "ESTADO": "REFERENCIA CARTOGRAFICA; OFICINA SIN VALIDAR EN CAMPO",
+        "FUENTE": "https://www.uagrm.edu.bo/carreras/ficct-cis",
+        "MAPA_URL": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1899.662981483215!2d-63.196294841902535!3d-17.776371214062273!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x6cfc18bd4e945fb!2sFacultad+de+Ingenier%C3%ADa+en+Ciencias+de+la+Computaci%C3%B3n+y+Telecomunicaciones+-+236!5e0!3m2!1ses!2sbo!4v1556833221570!5m2!1ses!2sbo",
+        "FECHA": "2026-11-27",
+        "NOTA": "Coordenadas del encuadre del mapa oficial; no equivalen a un levantamiento de la puerta de la oficina."
+      }
+    }
+  ]
+}

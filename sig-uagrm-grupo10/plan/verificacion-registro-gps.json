@@ -1,0 +1,67 @@
+{
+  "fecha": "2026-11-29",
+  "registro_oficina_rol_authenticated": true,
+  "vinculo_carrera_y_sede": true,
+  "verificacion_no_automatica": true,
+  "rechazo_fuera_sede": true,
+  "transaccion_revertida_sin_oficina_de_prueba": true,
+  "pruebas_datos": 56,
+  "lint": true,
+  "typescript": true,
+  "visor_local": {
+    "startTime": "2026-11-29T13:56:39.183Z",
+    "duration": 118943.87299999999,
+    "expected": 13,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "administracion_controlada": {
+    "startTime": "2026-11-29T13:51:43.172Z",
+    "duration": 58387.641,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "registro_con_cancelacion_gps": {
+    "startTime": "2026-11-29T13:59:54.796Z",
+    "duration": 30678.989999999998,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "originales_sha256_verificados": 40,
+  "build": true,
+  "build_incluye_cancelacion_gps": true,
+  "url_publica": "https://sig-uagrm-grupo10.pages.dev/",
+  "url_despliegue": "https://02176fdc.sig-uagrm-grupo10.pages.dev/",
+  "publicado": true,
+  "commit_frontend": "5b07904",
+  "pages_https": {
+    "startTime": "2026-11-29T14:03:19.034Z",
+    "duration": 37964.373,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "administracion_real_publicada": {
+    "proyecto": "MapDir",
+    "fecha_utc": "2026-11-29T14:04:01.000Z",
+    "sitio": "https://sig-uagrm-grupo10.pages.dev/",
+    "auth_real": true,
+    "anon_y_grupo9_protegidos": true,
+    "guardado_grupo10": true,
+    "storage_subida_ficha_lectura": true,
+    "formulario_gps_y_rechazo_externo_sin_escritura": true,
+    "navegador_login_calidad_logout": true,
+    "limpieza_foto_y_archivo": true
+  },
+  "paquete": {
+    "archivos": 23,
+    "bytes": 1396140,
+    "zip_sha256": "2d7b96d34d8ea28bdf27b32cf2004cb6ead4c9aa85c4552b16aa19f7bd13247b"
+  }
+}

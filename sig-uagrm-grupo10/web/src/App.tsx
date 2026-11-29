@@ -1,0 +1,147 @@
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { BookOpen, Building2, ChevronDown, Layers3, Map, MapPin, PanelLeftClose, PanelLeftOpen, RefreshCw, Route, X } from 'lucide-react'
+import { cargarDatos, cargarCopia, remoto, usaRemoto } from './datos'
+import { capas, titulos, type Capa, type Datos, type Lugar, type Resultado } from './modelo'
+import { Icono } from './Icono'
+import Ficha from './Ficha'
+import Buscador from './Buscador'
+import { useRutas, type LadoRuta } from './useRutas'
+import type { Mirada } from './PanelApuntar'
+import Pwa from './Pwa'
+
+const Mapa = lazy(() => import('./Mapa'))
+const Directorio = lazy(() => import('./PaginaDirectorio'))
+const Rutas = lazy(() => import('./PanelRutas'))
+const Apuntar = lazy(() => import('./PanelApuntar'))
+const Admin = lazy(() => import('./PaginaAdmin'))
+const iniciales = new Set<Capa>(capas)
+
+function Contenido({ datos, recargar, onDatos }: { datos: Datos; recargar: () => void; onDatos: (d: Datos) => void }) {
+  const conectado = usaRemoto(datos)
+  const [vista, setVista] = useState<'mapa' | 'directorio' | 'admin'>('mapa')
+  const [panelTipo, setPanelTipo] = useState<'explorar' | 'rutas' | 'apuntar'>('explorar')
+  const [mirada, setMirada] = useState<Mirada | null>(null)
+  const rutas = useRutas(datos)
+  const limpiarRuta = rutas.limpiar
+  const [sede, setSede] = useState('CU')
+  const [visibles, setVisibles] = useState(iniciales)
+  const [categorias, setCategorias] = useState(() => new Set(datos.leyenda.filter(l => l.capa === 'ambiente').map(l => l.categoria)))
+  const [seleccionado, setSeleccionado] = useState<Lugar | null>(null)
+  const [enfocar, setEnfocar] = useState(0)
+  const [panel, setPanel] = useState(false)
+  const [anuncio, setAnuncio] = useState('')
+  const panelButton = useRef<HTMLButtonElement>(null)
+  const sedes = datos.features.filter(f => f.properties.capa === 'sede')
+  const presentes = useMemo(() => datos.features.filter(f => f.properties.sede === sede), [datos, sede])
+  const counts = useMemo(() => Object.fromEntries(capas.map(c => [c, presentes.filter(f => f.properties.capa === c).length])) as Record<Capa, number>, [presentes])
+  const catalogos = datos.leyenda.filter(l => presentes.some(f => f.properties.capa === l.capa && f.properties.tipo === l.tipo))
+  const categoriasAmbiente = [...new Set(datos.leyenda.filter(l => l.capa === 'ambiente').map(l => l.categoria))]
+  const seleccionar = useCallback((lugar: Lugar) => {
+    const actual = datos.features.find(f => f.properties.id === lugar.id && f.properties.capa === lugar.capa)?.properties || lugar
+    setVista('mapa')
+    setSeleccionado({ ...actual })
+    if (actual.sede && actual.sede !== sede) { limpiarRuta(); setSede(actual.sede) }
+    if (actual.capa !== 'unidad') setVisibles(previous => new Set([...previous, actual.capa as Capa]))
+    if (actual.categoria && actual.capa === 'ambiente') setCategorias(previous => new Set([...previous, actual.categoria!]))
+    setPanel(false)
+  }, [datos, sede, limpiarRuta])
+  const elegir = (r: Resultado) => {
+    const feature = datos.features.find(f => f.properties.capa === r.capa && f.properties.id === r.id)
+    const unidad = datos.unidades.find(u => r.capa === 'unidad' && u.id === r.id)
+    const lugar = feature?.properties || unidad
+    if (lugar) { seleccionar(lugar); setAnuncio(`Seleccionado: ${r.texto_resultado}`) }
+    else setAnuncio('El resultado cambió desde la última carga. Actualiza los datos para abrir su ficha.')
+  }
+  const toggle = (capa: Capa) => setVisibles(previous => {
+    const next = new Set(previous)
+    if (next.has(capa)) next.delete(capa); else next.add(capa)
+    return next
+  })
+  const abrirRutas = () => { setVista('mapa'); setPanelTipo('rutas'); setPanel(true); setSeleccionado(null) }
+  const elegirMapa = (lado: LadoRuta) => { rutas.editar({ eligiendo: lado }); setSeleccionado(null); setPanel(false) }
+  const comoLlegar = async () => {
+    const feature = datos.features.find(f => f.properties.id === seleccionado?.id && f.properties.capa === seleccionado?.capa)
+    if (!feature) return
+    const { extremoLugar } = await import('./rutas')
+    const punto = extremoLugar(feature)
+    if (punto) { rutas.establecer('destino', punto); abrirRutas() }
+  }
+  return <div className="aplicacion">
+    <header className="cabecera">
+      <a className="marca" href="/" aria-label="Mapa UAGRM, inicio"><span className="marca-simbolo"><Map size={25} strokeWidth={1.6} /></span><span><strong>UAGRM<span className="marca-separador"> / </span><span className="marca-mapa">Mapa</span></strong><small>Direcciones de carrera · Grupo 10</small></span></a>
+      <nav className="navegacion" aria-label="Secciones"><button aria-current={vista === 'mapa' && panelTipo === 'explorar' ? 'page' : undefined} onClick={() => { setVista('mapa'); setPanelTipo('explorar'); setPanel(false); if (rutas.estado.eligiendo) rutas.editar({ eligiendo: null }) }}><Map size={17} />Mapa</button><button aria-current={vista === 'directorio' ? 'page' : undefined} onClick={() => { setVista('directorio'); setPanelTipo('explorar'); setPanel(false); setSeleccionado(null); if (rutas.estado.eligiendo) rutas.editar({ eligiendo: null }) }}><BookOpen size={17} />Directorio</button><button aria-current={vista === 'mapa' && panelTipo === 'rutas' ? 'page' : undefined} onClick={abrirRutas}><Route size={17} />Rutas</button><button aria-current={vista === 'mapa' && panelTipo === 'apuntar' ? 'page' : undefined} onClick={() => { setVista('mapa'); setPanelTipo('apuntar'); setPanel(true); setSeleccionado(null); rutas.editar({ eligiendo: null }) }}>Apuntar</button><button aria-current={vista === 'admin' ? 'page' : undefined} onClick={() => { setVista('admin'); setPanelTipo('explorar'); setPanel(false); setSeleccionado(null); rutas.editar({ eligiendo: null }) }}>Administrar</button></nav>
+      <span className="cabecera-lugar"><MapPin size={15} />Santa Cruz, Bolivia</span>
+      <span className="etiqueta-proyecto">Proyecto SIG <span>2026</span></span>
+    </header>
+    <Pwa />
+    {remoto && datos.meta.origen.startsWith('Copia') && <p className="estado-pwa" role="status">{datos.meta.origen} · {datos.meta.generado_en}. Solo lectura; rutas y búsqueda locales. <button onClick={recargar}>Reconectar a Supabase</button></p>}
+    {vista === 'admin' && <Suspense fallback={<main className="cargando">Cargando administración…</main>}><Admin datos={datos} onDatos={onDatos} /></Suspense>}
+    {vista === 'directorio' && <Suspense fallback={<main className="cargando" role="status">Cargando directorio…</main>}><Directorio datos={datos} verMapa={seleccionar} /></Suspense>}
+    <main className="espacio-mapa" id="contenido" hidden={vista !== 'mapa'}>
+      <button ref={panelButton} className="boton-panel" onClick={() => { setPanel(!panel); setSeleccionado(null) }} aria-expanded={panel} aria-controls="panel-capas">
+        {panel ? <PanelLeftClose size={19} /> : <PanelLeftOpen size={19} />}{panelTipo === 'rutas' ? 'Planificar ruta' : panelTipo === 'apuntar' ? 'Apuntar con el celular' : 'Explorar mapa'}
+      </button>
+      <aside key={panelTipo} className={`panel-explorar ${panel ? 'abierto' : ''}`} id="panel-capas" aria-label={panelTipo === 'rutas' ? 'Planificar recorrido' : 'Explorar el mapa'}>
+        {panelTipo === 'apuntar' && vista === 'mapa' ? <Suspense fallback={<p>Cargando sensores…</p>}><Apuntar datos={datos} ver={seleccionar} cambiar={setMirada} /></Suspense> : panelTipo === 'rutas' ? <Suspense fallback={<p role="status">Preparando rutas…</p>}><Rutas datos={datos} control={rutas} elegirMapa={elegirMapa} ubicar={e => { if (e.sede) setSede(e.sede) }} verPunto={seleccionar} /></Suspense> : <>
+        <div className="panel-intro"><span className="eyebrow">Universidad Autónoma Gabriel René Moreno</span><h1>Encuentra tu lugar<br />en la UAGRM<span>.</span></h1><p>Explora las sedes y conoce sus espacios.</p></div>
+        <Buscador datos={datos} elegir={elegir} />
+        <div className="selector-sede"><label htmlFor="sede">Sede universitaria</label><div className="select-wrap"><MapPin size={18} /><select id="sede" value={sede} onChange={e => { limpiarRuta(); setSede(e.target.value); setSeleccionado(null); setAnuncio(`Sede seleccionada: ${e.target.selectedOptions[0].text}`) }}>{sedes.map(s => <option key={s.properties.codigo} value={s.properties.codigo}>{s.properties.nombre}</option>)}</select><ChevronDown size={17} /></div></div>
+        <div className="separador" />
+        <section className="capas"><div className="titulo-seccion"><h2><Layers3 size={18} />Capas del mapa</h2><button className="texto-boton" onClick={() => setVisibles(new Set(visibles.size ? [] : capas))}>{visibles.size ? 'Ocultar todas' : 'Mostrar todas'}</button></div>
+          {capas.map(c => <label className="control-capa" key={c}><input type="checkbox" checked={visibles.has(c)} onChange={() => toggle(c)} /><span>{titulos[c]}</span><span className="contador">{counts[c]}</span></label>)}
+          {counts.ambiente > 0 && <details className="categorias"><summary>Categorías de ambientes</summary>{categoriasAmbiente.map(c => <label className="control-capa" key={c}><input type="checkbox" checked={categorias.has(c)} onChange={() => setCategorias(previous => { const n = new Set(previous); if (n.has(c)) n.delete(c); else n.add(c); return n })} /><span>{c.replaceAll('_', ' ')}</span></label>)}</details>}
+        </section>
+        <details className="leyenda" open><summary>Leyenda de esta sede</summary><div className="leyenda-items">
+          {visibles.has('sede') && <div className="leyenda-item"><span className="muestra-sede" />Límite de sede</div>}
+          {visibles.has('edificio') && <div className="leyenda-item"><span className="muestra-edificio" />Edificio</div>}
+          {catalogos.filter(l => visibles.has(l.capa) && (l.capa !== 'ambiente' || categorias.has(l.categoria))).map(l => <div key={`${l.capa}:${l.tipo}`} className="leyenda-item"><span style={{ color: l.color }}><Icono nombre={l.icono} size={16} /></span>{l.nombre}</div>)}
+          {visibles.size === 0 && <p className="texto-suave">Activa una capa para ver su leyenda.</p>}
+        </div></details>
+        <div className="nota-levantamiento"><span className="nota-icono"><MapPin size={19} /></span><div><strong>Oficinas por levantar</strong><p>Las {datos.unidades.filter(u => u.tipo === 'carrera').length} carreras están disponibles en la búsqueda. Sus oficinas aparecerán a medida que se levanten sus ubicaciones.</p></div></div>
+        <div className="fuente-datos"><span><span className="punto" />{conectado ? 'Conectado a Supabase' : 'Vista local · datos validados'}</span><button className="icon-button" onClick={recargar} aria-label="Actualizar datos"><RefreshCw size={16} /></button></div>
+        </>}
+      </aside>
+      <div className="mapa-espacio"><Suspense fallback={<div className="cargando" role="status">Preparando el mapa…</div>}><Mapa datos={datos} sede={sede} visibles={visibles} categorias={categorias} seleccionado={seleccionado} enfocar={enfocar} onSelect={seleccionar}
+        mirada={mirada} ruta={rutas.estado.resultado} origen={rutas.estado.origen} destino={rutas.estado.destino} eligiendo={rutas.estado.eligiendo} onElegirPunto={(lon, lat) => {
+          const lado = rutas.estado.eligiendo
+          if (lado) { rutas.establecer(lado, { lon, lat, nombre: `${lado === 'origen' ? 'Origen' : 'Destino'} elegido en el mapa`, sede }); setPanel(true); setAnuncio(`${lado} seleccionado en el mapa`) }
+        }} /></Suspense>
+        {rutas.estado.eligiendo && <div className="instruccion-mapa" role="status">Selecciona el {rutas.estado.eligiendo} con un clic en el mapa.<button className="icon-button" aria-label="Cancelar selección de punto" onClick={() => { rutas.editar({ eligiendo: null }); setPanel(true) }}><X size={18} /></button></div>}
+        <button className="centrar-sede" onClick={() => { setSeleccionado(null); setEnfocar(n => n + 1); setAnuncio('Mapa centrado en la sede') }}><MapPin size={17} />Centrar sede</button>
+        <div className="resumen-mapa"><span><Building2 size={17} /><strong>{counts.edificio}</strong> edificios</span><span><Layers3 size={17} /><strong>{counts.area}</strong> espacios</span><span className="resumen-detalle">Selecciona un lugar para ver su ficha</span></div>
+      </div>
+      {seleccionado && <Ficha key={`${seleccionado.capa}:${seleccionado.id}`} lugar={seleccionado} cerrar={() => {
+        setSeleccionado(null)
+        if (window.matchMedia('(max-width: 760px)').matches) panelButton.current?.focus()
+        else document.getElementById('buscar')?.focus()
+      }} reenfocar={() => setEnfocar(n => n + 1)} comoLlegar={() => void comoLlegar()} />}
+      <p className="sr-only" role="status">{anuncio}</p>
+    </main>
+    <footer className="pie"><span>SIG UAGRM · INF442-SA</span><span>{conectado ? 'Lectura pública de la base' : 'Copia local · 15 vías pendientes de revisión cartográfica'}</span></footer>
+  </div>
+}
+
+export default function App() {
+  const [datos, setDatos] = useState<Datos | null>(null)
+  const [error, setError] = useState('')
+  const [revision, setRevision] = useState(0)
+  useEffect(() => {
+    const controller = new AbortController()
+    const limite = setTimeout(() => {
+      setError('La carga está tardando demasiado. Revisa la conexión y vuelve a intentar.' + (remoto ? ' También puedes abrir la copia pública de lectura.' : ''))
+      controller.abort()
+    }, 20000)
+    cargarDatos(controller.signal).then(data => {
+      if (!controller.signal.aborted) {
+        if (!data.features.some(f => f.properties.capa === 'sede' && f.properties.codigo === 'CU')) throw new Error('La base no contiene la sede CU. Carga las sedes antes de abrir el mapa.')
+        setDatos(data)
+      }
+    }).catch(e => { if (!controller.signal.aborted) setError(e instanceof Error ? e.message : 'No se pudieron cargar los datos.') }).finally(() => clearTimeout(limite))
+    return () => { clearTimeout(limite); controller.abort() }
+  }, [revision])
+  const recargar = () => { setDatos(null); setError(''); setRevision(n => n + 1) }
+  const abrirCopia = async () => { try { setDatos(await cargarCopia()); setError('') } catch (e) { setError(e instanceof Error ? e.message : 'No hay copia disponible.') } }
+  if (error) return <main className="pantalla-estado"><MapPin size={42} /><h1>No pudimos abrir el mapa</h1><p role="alert">{error}</p><button className="boton-principal" onClick={recargar}>Volver a intentar</button>{remoto && <button className="boton-secundario" onClick={() => void abrirCopia()}>Abrir copia pública de lectura</button>}</main>
+  if (!datos) return <main className="pantalla-estado" aria-busy="true"><div className="spinner" /><h1>Cargando el mapa de la UAGRM</h1><p>Preparando sedes y capas universitarias…</p></main>
+  return <Contenido datos={datos} recargar={recargar} onDatos={setDatos} />
+}

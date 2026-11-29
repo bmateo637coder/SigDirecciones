@@ -1,0 +1,1733 @@
+{
+  "origen": "public.ruta() con PostGIS/pgRouting local, base temporal; puntos PRUEBA solo en fixtures",
+  "casos": [
+    {
+      "nombre": "CU: recorrido real",
+      "origen": {
+        "lon": -63.1934375,
+        "lat": -17.7776491,
+        "nombre": "Origen de prueba"
+      },
+      "destino": {
+        "lon": -63.1941185,
+        "lat": -17.775816,
+        "nombre": "Destino de prueba"
+      },
+      "soloAccesible": false,
+      "radio": 15,
+      "extra_features": [],
+      "vias_accesibles_prueba": [],
+      "resultado": {
+        "geojson": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              -63.1934375,
+              -17.7776491
+            ],
+            [
+              -63.1934375,
+              -17.7776491
+            ],
+            [
+              -63.1935563,
+              -17.7776074
+            ],
+            [
+              -63.1936806,
+              -17.7775947
+            ],
+            [
+              -63.1938156,
+              -17.7775472
+            ],
+            [
+              -63.1942612,
+              -17.7773957
+            ],
+            [
+              -63.1942508,
+              -17.7773658
+            ],
+            [
+              -63.1945572,
+              -17.777266
+            ],
+            [
+              -63.1946078,
+              -17.777269
+            ],
+            [
+              -63.1947291,
+              -17.7772287
+            ],
+            [
+              -63.1949499,
+              -17.77716
+            ],
+            [
+              -63.1953606,
+              -17.7770445
+            ],
+            [
+              -63.195388,
+              -17.7768259
+            ],
+            [
+              -63.1952794,
+              -17.7763614
+            ],
+            [
+              -63.1952128,
+              -17.7760599
+            ],
+            [
+              -63.1951823,
+              -17.7759787
+            ],
+            [
+              -63.1951318,
+              -17.7759376
+            ],
+            [
+              -63.1952259,
+              -17.7759335
+            ],
+            [
+              -63.1952197,
+              -17.7758806
+            ],
+            [
+              -63.1952311,
+              -17.7757808
+            ],
+            [
+              -63.1952589,
+              -17.7757205
+            ],
+            [
+              -63.1952253,
+              -17.775722
+            ],
+            [
+              -63.1951975,
+              -17.7757318
+            ],
+            [
+              -63.1945692,
+              -17.7757832
+            ],
+            [
+              -63.1943428,
+              -17.7757993
+            ],
+            [
+              -63.1941185,
+              -17.775816
+            ],
+            [
+              -63.1941185,
+              -17.775816
+            ]
+          ]
+        },
+        "longitud_m": 502.4,
+        "advertencias": {
+          "nota": "Las conexiones entre las coordenadas y los nodos son aproximadas; no verifican accesos a edificios.",
+          "solo_accesible": false,
+          "conexion_origen_m": 0.0,
+          "conexion_destino_m": 0.0,
+          "accesibilidad_desconocida_excluida": false
+        },
+        "puntos_interes": [],
+        "tiempo_segundos": 418.7
+      }
+    },
+    {
+      "nombre": "CU: regreso",
+      "origen": {
+        "lon": -63.1941185,
+        "lat": -17.775816,
+        "nombre": "Origen de prueba"
+      },
+      "destino": {
+        "lon": -63.1934375,
+        "lat": -17.7776491,
+        "nombre": "Destino de prueba"
+      },
+      "soloAccesible": false,
+      "radio": 15,
+      "extra_features": [],
+      "vias_accesibles_prueba": [],
+      "resultado": {
+        "geojson": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              -63.1941185,
+              -17.775816
+            ],
+            [
+              -63.1941185,
+              -17.775816
+            ],
+            [
+              -63.1943428,
+              -17.7757993
+            ],
+            [
+              -63.1945692,
+              -17.7757832
+            ],
+            [
+              -63.1951975,
+              -17.7757318
+            ],
+            [
+              -63.1952253,
+              -17.775722
+            ],
+            [
+              -63.1952589,
+              -17.7757205
+            ],
+            [
+              -63.1952311,
+              -17.7757808
+            ],
+            [
+              -63.1952197,
+              -17.7758806
+            ],
+            [
+              -63.1952259,
+              -17.7759335
+            ],
+            [
+              -63.1951318,
+              -17.7759376
+            ],
+            [
+              -63.1951823,
+              -17.7759787
+            ],
+            [
+              -63.1952128,
+              -17.7760599
+            ],
+            [
+              -63.1952794,
+              -17.7763614
+            ],
+            [
+              -63.195388,
+              -17.7768259
+            ],
+            [
+              -63.1953606,
+              -17.7770445
+            ],
+            [
+              -63.1949499,
+              -17.77716
+            ],
+            [
+              -63.1947291,
+              -17.7772287
+            ],
+            [
+              -63.1946078,
+              -17.777269
+            ],
+            [
+              -63.1945572,
+              -17.777266
+            ],
+            [
+              -63.1942508,
+              -17.7773658
+            ],
+            [
+              -63.1942612,
+              -17.7773957
+            ],
+            [
+              -63.1938156,
+              -17.7775472
+            ],
+            [
+              -63.1936806,
+              -17.7775947
+            ],
+            [
+              -63.1935563,
+              -17.7776074
+            ],
+            [
+              -63.1934375,
+              -17.7776491
+            ],
+            [
+              -63.1934375,
+              -17.7776491
+            ]
+          ]
+        },
+        "longitud_m": 502.4,
+        "advertencias": {
+          "nota": "Las conexiones entre las coordenadas y los nodos son aproximadas; no verifican accesos a edificios.",
+          "solo_accesible": false,
+          "conexion_origen_m": 0.0,
+          "conexion_destino_m": 0.0,
+          "accesibilidad_desconocida_excluida": false
+        },
+        "puntos_interes": [],
+        "tiempo_segundos": 418.7
+      }
+    },
+    {
+      "nombre": "Campus: recorrido real",
+      "origen": {
+        "lon": -63.1930735,
+        "lat": -17.7780878,
+        "nombre": "Origen de prueba"
+      },
+      "destino": {
+        "lon": -63.1907905,
+        "lat": -17.7774531,
+        "nombre": "Destino de prueba"
+      },
+      "soloAccesible": false,
+      "radio": 15,
+      "extra_features": [],
+      "vias_accesibles_prueba": [],
+      "resultado": {
+        "geojson": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              -63.1930735,
+              -17.7780878
+            ],
+            [
+              -63.1930735,
+              -17.7780878
+            ],
+            [
+              -63.1930746,
+              -17.7780875
+            ],
+            [
+              -63.1930738,
+              -17.7780971
+            ],
+            [
+              -63.1930266,
+              -17.7781129
+            ],
+            [
+              -63.192987,
+              -17.7781361
+            ],
+            [
+              -63.1929402,
+              -17.7781661
+            ],
+            [
+              -63.1928772,
+              -17.7782125
+            ],
+            [
+              -63.1928396,
+              -17.7782464
+            ],
+            [
+              -63.1927835,
+              -17.7782913
+            ],
+            [
+              -63.1927461,
+              -17.7782295
+            ],
+            [
+              -63.1926841,
+              -17.7781656
+            ],
+            [
+              -63.1926046,
+              -17.7781141
+            ],
+            [
+              -63.1926389,
+              -17.7780143
+            ],
+            [
+              -63.1926473,
+              -17.7779946
+            ],
+            [
+              -63.1925836,
+              -17.7778113
+            ],
+            [
+              -63.1924532,
+              -17.7778207
+            ],
+            [
+              -63.1923658,
+              -17.7777478
+            ],
+            [
+              -63.192076,
+              -17.7776915
+            ],
+            [
+              -63.1920508,
+              -17.7776182
+            ],
+            [
+              -63.1920278,
+              -17.7775368
+            ],
+            [
+              -63.1920119,
+              -17.7775015
+            ],
+            [
+              -63.192002,
+              -17.7774818
+            ],
+            [
+              -63.1919848,
+              -17.7774552
+            ],
+            [
+              -63.1919785,
+              -17.7774369
+            ],
+            [
+              -63.1918333,
+              -17.7774279
+            ],
+            [
+              -63.1917733,
+              -17.7774173
+            ],
+            [
+              -63.1916068,
+              -17.7773745
+            ],
+            [
+              -63.1915677,
+              -17.7773731
+            ],
+            [
+              -63.1912381,
+              -17.7773218
+            ],
+            [
+              -63.1909697,
+              -17.7772835
+            ],
+            [
+              -63.1909317,
+              -17.7772817
+            ],
+            [
+              -63.1909099,
+              -17.7773717
+            ],
+            [
+              -63.1907905,
+              -17.7774531
+            ],
+            [
+              -63.1907905,
+              -17.7774531
+            ]
+          ]
+        },
+        "longitud_m": 328.1,
+        "advertencias": {
+          "nota": "Las conexiones entre las coordenadas y los nodos son aproximadas; no verifican accesos a edificios.",
+          "solo_accesible": false,
+          "conexion_origen_m": 0.0,
+          "conexion_destino_m": 0.0,
+          "accesibilidad_desconocida_excluida": false
+        },
+        "puntos_interes": [],
+        "tiempo_segundos": 273.4
+      }
+    },
+    {
+      "nombre": "Vallecito: recorrido real",
+      "origen": {
+        "lon": -63.1477514,
+        "lat": -17.6998653,
+        "nombre": "Origen de prueba"
+      },
+      "destino": {
+        "lon": -63.1477457,
+        "lat": -17.6971337,
+        "nombre": "Destino de prueba"
+      },
+      "soloAccesible": false,
+      "radio": 15,
+      "extra_features": [],
+      "vias_accesibles_prueba": [],
+      "resultado": {
+        "geojson": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              -63.1477514,
+              -17.6998653
+            ],
+            [
+              -63.1477514,
+              -17.6998653
+            ],
+            [
+              -63.1476945,
+              -17.699686
+            ],
+            [
+              -63.1476274,
+              -17.6996648
+            ],
+            [
+              -63.1474768,
+              -17.6996616
+            ],
+            [
+              -63.1473341,
+              -17.6995922
+            ],
+            [
+              -63.1472674,
+              -17.6995199
+            ],
+            [
+              -63.1472401,
+              -17.6994072
+            ],
+            [
+              -63.1472006,
+              -17.6993002
+            ],
+            [
+              -63.1471096,
+              -17.699199
+            ],
+            [
+              -63.146988,
+              -17.6991353
+            ],
+            [
+              -63.146874,
+              -17.6990337
+            ],
+            [
+              -63.1468031,
+              -17.6989215
+            ],
+            [
+              -63.1467258,
+              -17.6987628
+            ],
+            [
+              -63.1466546,
+              -17.6986275
+            ],
+            [
+              -63.1453696,
+              -17.6985259
+            ],
+            [
+              -63.1452653,
+              -17.6985108
+            ],
+            [
+              -63.1451903,
+              -17.6984461
+            ],
+            [
+              -63.1452866,
+              -17.6979436
+            ],
+            [
+              -63.1458125,
+              -17.6979629
+            ],
+            [
+              -63.1460295,
+              -17.6979096
+            ],
+            [
+              -63.1461813,
+              -17.6978894
+            ],
+            [
+              -63.1464286,
+              -17.6978909
+            ],
+            [
+              -63.1464717,
+              -17.6978788
+            ],
+            [
+              -63.1465004,
+              -17.6978545
+            ],
+            [
+              -63.1467774,
+              -17.6959442
+            ],
+            [
+              -63.1468361,
+              -17.6959338
+            ],
+            [
+              -63.1477457,
+              -17.6971337
+            ],
+            [
+              -63.1477457,
+              -17.6971337
+            ]
+          ]
+        },
+        "longitud_m": 924.0,
+        "advertencias": {
+          "nota": "Las conexiones entre las coordenadas y los nodos son aproximadas; no verifican accesos a edificios.",
+          "solo_accesible": false,
+          "conexion_origen_m": 0.0,
+          "conexion_destino_m": 0.0,
+          "accesibilidad_desconocida_excluida": false
+        },
+        "puntos_interes": [],
+        "tiempo_segundos": 770.0
+      }
+    },
+    {
+      "nombre": "Origen y destino en el mismo nodo",
+      "origen": {
+        "lon": -63.1934375,
+        "lat": -17.7776491,
+        "nombre": "Origen de prueba"
+      },
+      "destino": {
+        "lon": -63.1934375,
+        "lat": -17.7776491,
+        "nombre": "Destino de prueba"
+      },
+      "soloAccesible": false,
+      "radio": 15,
+      "extra_features": [],
+      "vias_accesibles_prueba": [],
+      "resultado": {
+        "geojson": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              -63.1934375,
+              -17.7776491
+            ],
+            [
+              -63.1934375,
+              -17.7776491
+            ],
+            [
+              -63.1934375,
+              -17.7776491
+            ]
+          ]
+        },
+        "longitud_m": 0.0,
+        "advertencias": {
+          "nota": "Las conexiones entre las coordenadas y los nodos son aproximadas; no verifican accesos a edificios.",
+          "solo_accesible": false,
+          "conexion_origen_m": 0.0,
+          "conexion_destino_m": 0.0,
+          "accesibilidad_desconocida_excluida": false
+        },
+        "puntos_interes": [],
+        "tiempo_segundos": 0.0
+      }
+    },
+    {
+      "nombre": "Conexión aproximada de 7 metros",
+      "origen": {
+        "lon": -63.19343750000001,
+        "lat": -17.777585853387897,
+        "nombre": "Origen de prueba"
+      },
+      "destino": {
+        "lon": -63.1941185,
+        "lat": -17.775816,
+        "nombre": "Destino de prueba"
+      },
+      "soloAccesible": false,
+      "radio": 15,
+      "extra_features": [],
+      "vias_accesibles_prueba": [],
+      "resultado": {
+        "geojson": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              -63.1934375,
+              -17.777585853
+            ],
+            [
+              -63.1934266,
+              -17.7776104
+            ],
+            [
+              -63.193563,
+              -17.7775347
+            ],
+            [
+              -63.1936725,
+              -17.7775306
+            ],
+            [
+              -63.1937225,
+              -17.7775159
+            ],
+            [
+              -63.1938054,
+              -17.7775159
+            ],
+            [
+              -63.1938295,
+              -17.7775161
+            ],
+            [
+              -63.1941795,
+              -17.7773973
+            ],
+            [
+              -63.1942508,
+              -17.7773658
+            ],
+            [
+              -63.1945572,
+              -17.777266
+            ],
+            [
+              -63.1946078,
+              -17.777269
+            ],
+            [
+              -63.1947291,
+              -17.7772287
+            ],
+            [
+              -63.1949499,
+              -17.77716
+            ],
+            [
+              -63.1953606,
+              -17.7770445
+            ],
+            [
+              -63.195388,
+              -17.7768259
+            ],
+            [
+              -63.1952794,
+              -17.7763614
+            ],
+            [
+              -63.1952128,
+              -17.7760599
+            ],
+            [
+              -63.1951823,
+              -17.7759787
+            ],
+            [
+              -63.1951318,
+              -17.7759376
+            ],
+            [
+              -63.1952259,
+              -17.7759335
+            ],
+            [
+              -63.1952197,
+              -17.7758806
+            ],
+            [
+              -63.1952311,
+              -17.7757808
+            ],
+            [
+              -63.1952589,
+              -17.7757205
+            ],
+            [
+              -63.1952253,
+              -17.775722
+            ],
+            [
+              -63.1951975,
+              -17.7757318
+            ],
+            [
+              -63.1945692,
+              -17.7757832
+            ],
+            [
+              -63.1943428,
+              -17.7757993
+            ],
+            [
+              -63.1941185,
+              -17.775816
+            ],
+            [
+              -63.1941185,
+              -17.775816
+            ]
+          ]
+        },
+        "longitud_m": 502.7,
+        "advertencias": {
+          "nota": "Las conexiones entre las coordenadas y los nodos son aproximadas; no verifican accesos a edificios.",
+          "solo_accesible": false,
+          "conexion_origen_m": 3.0,
+          "conexion_destino_m": 0.0,
+          "accesibilidad_desconocida_excluida": false
+        },
+        "puntos_interes": [],
+        "tiempo_segundos": 418.9
+      }
+    },
+    {
+      "nombre": "Vía con vértices intermedios",
+      "origen": {
+        "lon": -63.1915778,
+        "lat": -17.7758225,
+        "nombre": "Origen de prueba"
+      },
+      "destino": {
+        "lon": -63.1919782,
+        "lat": -17.7755109,
+        "nombre": "Destino de prueba"
+      },
+      "soloAccesible": false,
+      "radio": 15,
+      "extra_features": [],
+      "vias_accesibles_prueba": [],
+      "resultado": {
+        "geojson": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              -63.1915778,
+              -17.7758225
+            ],
+            [
+              -63.1915778,
+              -17.7758225
+            ],
+            [
+              -63.1916808,
+              -17.7756147
+            ],
+            [
+              -63.1919782,
+              -17.7755109
+            ],
+            [
+              -63.1919782,
+              -17.7755109
+            ]
+          ]
+        },
+        "longitud_m": 59.0,
+        "advertencias": {
+          "nota": "Las conexiones entre las coordenadas y los nodos son aproximadas; no verifican accesos a edificios.",
+          "solo_accesible": false,
+          "conexion_origen_m": 0.0,
+          "conexion_destino_m": 0.0,
+          "accesibilidad_desconocida_excluida": false
+        },
+        "puntos_interes": [],
+        "tiempo_segundos": 49.2
+      }
+    },
+    {
+      "nombre": "Vía con vértices en sentido inverso",
+      "origen": {
+        "lon": -63.1919782,
+        "lat": -17.7755109,
+        "nombre": "Origen de prueba"
+      },
+      "destino": {
+        "lon": -63.1915778,
+        "lat": -17.7758225,
+        "nombre": "Destino de prueba"
+      },
+      "soloAccesible": false,
+      "radio": 15,
+      "extra_features": [],
+      "vias_accesibles_prueba": [],
+      "resultado": {
+        "geojson": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              -63.1919782,
+              -17.7755109
+            ],
+            [
+              -63.1919782,
+              -17.7755109
+            ],
+            [
+              -63.1916808,
+              -17.7756147
+            ],
+            [
+              -63.1915778,
+              -17.7758225
+            ],
+            [
+              -63.1915778,
+              -17.7758225
+            ]
+          ]
+        },
+        "longitud_m": 59.0,
+        "advertencias": {
+          "nota": "Las conexiones entre las coordenadas y los nodos son aproximadas; no verifican accesos a edificios.",
+          "solo_accesible": false,
+          "conexion_origen_m": 0.0,
+          "conexion_destino_m": 0.0,
+          "accesibilidad_desconocida_excluida": false
+        },
+        "puntos_interes": [],
+        "tiempo_segundos": 49.2
+      }
+    },
+    {
+      "nombre": "Accesibilidad confirmada solo en fixture revertido",
+      "origen": {
+        "lon": -63.1930735,
+        "lat": -17.7780878,
+        "nombre": "Origen de prueba"
+      },
+      "destino": {
+        "lon": -63.1930746,
+        "lat": -17.7780875,
+        "nombre": "Destino de prueba"
+      },
+      "soloAccesible": true,
+      "radio": 15,
+      "extra_features": [],
+      "vias_accesibles_prueba": [
+        "CAMPUS-V001"
+      ],
+      "resultado": {
+        "geojson": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              -63.1930735,
+              -17.7780878
+            ],
+            [
+              -63.1930735,
+              -17.7780878
+            ],
+            [
+              -63.1930746,
+              -17.7780875
+            ],
+            [
+              -63.1930746,
+              -17.7780875
+            ]
+          ]
+        },
+        "longitud_m": 0.1,
+        "advertencias": {
+          "nota": "Las conexiones entre las coordenadas y los nodos son aproximadas; no verifican accesos a edificios.",
+          "solo_accesible": true,
+          "conexion_origen_m": 0.0,
+          "conexion_destino_m": 0.0,
+          "accesibilidad_desconocida_excluida": true
+        },
+        "puntos_interes": [],
+        "tiempo_segundos": 0.1
+      }
+    },
+    {
+      "nombre": "Accesibilidad desconocida excluida",
+      "origen": {
+        "lon": -63.1930735,
+        "lat": -17.7780878,
+        "nombre": "Origen de prueba"
+      },
+      "destino": {
+        "lon": -63.1930746,
+        "lat": -17.7780875,
+        "nombre": "Destino de prueba"
+      },
+      "soloAccesible": true,
+      "radio": 15,
+      "extra_features": [],
+      "vias_accesibles_prueba": [],
+      "error": "No hay una ruta accesible confirmada hasta el nodo más cercano al origen o destino."
+    },
+    {
+      "nombre": "Sedes sin conexión",
+      "origen": {
+        "lon": -63.1934375,
+        "lat": -17.7776491,
+        "nombre": "Origen de prueba"
+      },
+      "destino": {
+        "lon": -63.1930735,
+        "lat": -17.7780878,
+        "nombre": "Destino de prueba"
+      },
+      "soloAccesible": false,
+      "radio": 15,
+      "extra_features": [],
+      "vias_accesibles_prueba": [],
+      "error": "No hay una ruta que conecte el origen y el destino por la red disponible."
+    },
+    {
+      "nombre": "Coordenada fuera de la red",
+      "origen": {
+        "lon": 0,
+        "lat": 0,
+        "nombre": "Origen de prueba"
+      },
+      "destino": {
+        "lon": -63.1934375,
+        "lat": -17.7776491,
+        "nombre": "Destino de prueba"
+      },
+      "soloAccesible": false,
+      "radio": 15,
+      "extra_features": [],
+      "vias_accesibles_prueba": [],
+      "error": "No hay red disponible a menos de 100 m del origen o destino para el modo seleccionado."
+    },
+    {
+      "nombre": "Servicios de prueba cerca de la ruta",
+      "origen": {
+        "lon": -63.1934375,
+        "lat": -17.7776491,
+        "nombre": "Origen de prueba"
+      },
+      "destino": {
+        "lon": -63.1941185,
+        "lat": -17.775816,
+        "nombre": "Destino de prueba"
+      },
+      "soloAccesible": false,
+      "radio": 15,
+      "extra_features": [
+        {
+          "type": "Feature",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -63.1934375,
+              -17.777603924
+            ]
+          },
+          "properties": {
+            "id": 3,
+            "lat": -17.77760392384854,
+            "lon": -63.19343750000001,
+            "capa": "punto_interes",
+            "nota": null,
+            "piso": null,
+            "sede": "CU",
+            "tipo": "BOTIQUIN",
+            "color": "#D1242F",
+            "fotos": [],
+            "icono": "briefcase-medical",
+            "codigo": "PRUEBA-BOT-5",
+            "nombre": null,
+            "sede_id": 2,
+            "edificio": null,
+            "grupo_id": 10,
+            "accesible": null,
+            "categoria": "seguridad",
+            "creado_en": "2026-11-27T19:26:29.350779-04:00",
+            "edificio_id": null,
+            "extintor_kg": null,
+            "sede_nombre": "Ciudad Universitaria",
+            "tipo_nombre": "Botiquín",
+            "tipo_punto_id": 5,
+            "verificado_en": null,
+            "actualizado_en": "2026-11-27T19:26:29.350781-04:00",
+            "extintor_vence": null,
+            "edificio_nombre": null,
+            "extintor_agente": null,
+            "llegada_sin_escaleras": null
+          }
+        },
+        {
+          "type": "Feature",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -63.1934375,
+              -17.7776491
+            ]
+          },
+          "properties": {
+            "id": 2,
+            "lat": -17.7776491,
+            "lon": -63.1934375,
+            "capa": "punto_interes",
+            "nota": null,
+            "piso": null,
+            "sede": "CU",
+            "tipo": "EXTINTOR",
+            "color": "#D1242F",
+            "fotos": [],
+            "icono": "fire-extinguisher",
+            "codigo": "PRUEBA-EXT-0",
+            "nombre": null,
+            "sede_id": 2,
+            "edificio": null,
+            "grupo_id": 10,
+            "accesible": null,
+            "categoria": "seguridad",
+            "creado_en": "2026-11-27T19:26:29.348937-04:00",
+            "edificio_id": null,
+            "extintor_kg": null,
+            "sede_nombre": "Ciudad Universitaria",
+            "tipo_nombre": "Extintor",
+            "tipo_punto_id": 4,
+            "verificado_en": null,
+            "actualizado_en": "2026-11-27T19:26:29.348954-04:00",
+            "extintor_vence": null,
+            "edificio_nombre": null,
+            "extintor_agente": null,
+            "llegada_sin_escaleras": null
+          }
+        },
+        {
+          "type": "Feature",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -63.1934375,
+              -17.777287691
+            ]
+          },
+          "properties": {
+            "id": 4,
+            "lat": -17.777287690782465,
+            "lon": -63.19343750000001,
+            "capa": "punto_interes",
+            "nota": null,
+            "piso": null,
+            "sede": "CU",
+            "tipo": "EXTINTOR",
+            "color": "#D1242F",
+            "fotos": [],
+            "icono": "fire-extinguisher",
+            "codigo": "PRUEBA-EXT-40",
+            "nombre": null,
+            "sede_id": 2,
+            "edificio": null,
+            "grupo_id": 10,
+            "accesible": null,
+            "categoria": "seguridad",
+            "creado_en": "2026-11-27T19:26:29.352605-04:00",
+            "edificio_id": null,
+            "extintor_kg": null,
+            "sede_nombre": "Ciudad Universitaria",
+            "tipo_nombre": "Extintor",
+            "tipo_punto_id": 4,
+            "verificado_en": null,
+            "actualizado_en": "2026-11-27T19:26:29.352606-04:00",
+            "extintor_vence": null,
+            "edificio_nombre": null,
+            "extintor_agente": null,
+            "llegada_sin_escaleras": null
+          }
+        },
+        {
+          "type": "Feature",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -63.1934375,
+              -17.777621994
+            ]
+          },
+          "properties": {
+            "id": 1,
+            "lat": -17.777621994309147,
+            "lon": -63.19343750000001,
+            "web": null,
+            "capa": "ambiente",
+            "piso": null,
+            "sede": "CU",
+            "tipo": "CONSULTORIO",
+            "alias": [],
+            "color": "#DB2777",
+            "fotos": [],
+            "icono": "heart-pulse",
+            "codigo": "PRUEBA-SALUD",
+            "correo": null,
+            "nombre": "Consultorio solo de prueba",
+            "unidad": null,
+            "horario": null,
+            "sede_id": 2,
+            "edificio": null,
+            "grupo_id": 10,
+            "telefono": null,
+            "categoria": "salud_seguridad",
+            "creado_en": "2026-11-27T19:26:29.372268-04:00",
+            "encargado": null,
+            "servicios": [],
+            "unidad_id": null,
+            "referencia": null,
+            "descripcion": null,
+            "edificio_id": null,
+            "responsable": null,
+            "sede_nombre": "Ciudad Universitaria",
+            "tipo_nombre": "Consultorio",
+            "unidad_nombre": null,
+            "verificado_en": null,
+            "actualizado_en": "2026-11-27T19:26:29.372387-04:00",
+            "edificio_nombre": null,
+            "tipo_ambiente_id": 17,
+            "cargo_responsable": null,
+            "llegada_sin_escaleras": null
+          }
+        }
+      ],
+      "vias_accesibles_prueba": [],
+      "resultado": {
+        "geojson": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              -63.1934375,
+              -17.7776491
+            ],
+            [
+              -63.1934375,
+              -17.7776491
+            ],
+            [
+              -63.1935563,
+              -17.7776074
+            ],
+            [
+              -63.1936806,
+              -17.7775947
+            ],
+            [
+              -63.1938156,
+              -17.7775472
+            ],
+            [
+              -63.1942612,
+              -17.7773957
+            ],
+            [
+              -63.1942508,
+              -17.7773658
+            ],
+            [
+              -63.1945572,
+              -17.777266
+            ],
+            [
+              -63.1946078,
+              -17.777269
+            ],
+            [
+              -63.1947291,
+              -17.7772287
+            ],
+            [
+              -63.1949499,
+              -17.77716
+            ],
+            [
+              -63.1953606,
+              -17.7770445
+            ],
+            [
+              -63.195388,
+              -17.7768259
+            ],
+            [
+              -63.1952794,
+              -17.7763614
+            ],
+            [
+              -63.1952128,
+              -17.7760599
+            ],
+            [
+              -63.1951823,
+              -17.7759787
+            ],
+            [
+              -63.1951318,
+              -17.7759376
+            ],
+            [
+              -63.1952259,
+              -17.7759335
+            ],
+            [
+              -63.1952197,
+              -17.7758806
+            ],
+            [
+              -63.1952311,
+              -17.7757808
+            ],
+            [
+              -63.1952589,
+              -17.7757205
+            ],
+            [
+              -63.1952253,
+              -17.775722
+            ],
+            [
+              -63.1951975,
+              -17.7757318
+            ],
+            [
+              -63.1945692,
+              -17.7757832
+            ],
+            [
+              -63.1943428,
+              -17.7757993
+            ],
+            [
+              -63.1941185,
+              -17.775816
+            ],
+            [
+              -63.1941185,
+              -17.775816
+            ]
+          ]
+        },
+        "longitud_m": 502.4,
+        "advertencias": {
+          "nota": "Las conexiones entre las coordenadas y los nodos son aproximadas; no verifican accesos a edificios.",
+          "solo_accesible": false,
+          "conexion_origen_m": 0.0,
+          "conexion_destino_m": 0.0,
+          "accesibilidad_desconocida_excluida": false
+        },
+        "puntos_interes": [
+          {
+            "id": 3,
+            "capa": "punto_interes",
+            "tipo": "BOTIQUIN",
+            "color": "#D1242F",
+            "icono": "briefcase-medical",
+            "codigo": "PRUEBA-BOT-5",
+            "nombre": "Botiquín",
+            "geojson": {
+              "type": "Point",
+              "coordinates": [
+                -63.1934375,
+                -17.777603924
+              ]
+            },
+            "distancia_ruta_m": 4.7
+          },
+          {
+            "id": 2,
+            "capa": "punto_interes",
+            "tipo": "EXTINTOR",
+            "color": "#D1242F",
+            "icono": "fire-extinguisher",
+            "codigo": "PRUEBA-EXT-0",
+            "nombre": "Extintor",
+            "geojson": {
+              "type": "Point",
+              "coordinates": [
+                -63.1934375,
+                -17.7776491
+              ]
+            },
+            "distancia_ruta_m": 0.0
+          },
+          {
+            "id": 1,
+            "capa": "ambiente",
+            "tipo": "CONSULTORIO",
+            "color": "#DB2777",
+            "icono": "heart-pulse",
+            "codigo": "PRUEBA-SALUD",
+            "nombre": "Consultorio solo de prueba",
+            "geojson": {
+              "type": "Point",
+              "coordinates": [
+                -63.1934375,
+                -17.777621994
+              ]
+            },
+            "distancia_ruta_m": 2.8
+          }
+        ],
+        "tiempo_segundos": 418.7
+      }
+    },
+    {
+      "nombre": "Radio cero y punto sobre el origen",
+      "origen": {
+        "lon": -63.1934375,
+        "lat": -17.7776491,
+        "nombre": "Origen de prueba"
+      },
+      "destino": {
+        "lon": -63.1941185,
+        "lat": -17.775816,
+        "nombre": "Destino de prueba"
+      },
+      "soloAccesible": false,
+      "radio": 0,
+      "extra_features": [
+        {
+          "type": "Feature",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -63.1934375,
+              -17.777603924
+            ]
+          },
+          "properties": {
+            "id": 3,
+            "lat": -17.77760392384854,
+            "lon": -63.19343750000001,
+            "capa": "punto_interes",
+            "nota": null,
+            "piso": null,
+            "sede": "CU",
+            "tipo": "BOTIQUIN",
+            "color": "#D1242F",
+            "fotos": [],
+            "icono": "briefcase-medical",
+            "codigo": "PRUEBA-BOT-5",
+            "nombre": null,
+            "sede_id": 2,
+            "edificio": null,
+            "grupo_id": 10,
+            "accesible": null,
+            "categoria": "seguridad",
+            "creado_en": "2026-11-27T19:26:29.350779-04:00",
+            "edificio_id": null,
+            "extintor_kg": null,
+            "sede_nombre": "Ciudad Universitaria",
+            "tipo_nombre": "Botiquín",
+            "tipo_punto_id": 5,
+            "verificado_en": null,
+            "actualizado_en": "2026-11-27T19:26:29.350781-04:00",
+            "extintor_vence": null,
+            "edificio_nombre": null,
+            "extintor_agente": null,
+            "llegada_sin_escaleras": null
+          }
+        },
+        {
+          "type": "Feature",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -63.1934375,
+              -17.7776491
+            ]
+          },
+          "properties": {
+            "id": 2,
+            "lat": -17.7776491,
+            "lon": -63.1934375,
+            "capa": "punto_interes",
+            "nota": null,
+            "piso": null,
+            "sede": "CU",
+            "tipo": "EXTINTOR",
+            "color": "#D1242F",
+            "fotos": [],
+            "icono": "fire-extinguisher",
+            "codigo": "PRUEBA-EXT-0",
+            "nombre": null,
+            "sede_id": 2,
+            "edificio": null,
+            "grupo_id": 10,
+            "accesible": null,
+            "categoria": "seguridad",
+            "creado_en": "2026-11-27T19:26:29.348937-04:00",
+            "edificio_id": null,
+            "extintor_kg": null,
+            "sede_nombre": "Ciudad Universitaria",
+            "tipo_nombre": "Extintor",
+            "tipo_punto_id": 4,
+            "verificado_en": null,
+            "actualizado_en": "2026-11-27T19:26:29.348954-04:00",
+            "extintor_vence": null,
+            "edificio_nombre": null,
+            "extintor_agente": null,
+            "llegada_sin_escaleras": null
+          }
+        },
+        {
+          "type": "Feature",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -63.1934375,
+              -17.777287691
+            ]
+          },
+          "properties": {
+            "id": 4,
+            "lat": -17.777287690782465,
+            "lon": -63.19343750000001,
+            "capa": "punto_interes",
+            "nota": null,
+            "piso": null,
+            "sede": "CU",
+            "tipo": "EXTINTOR",
+            "color": "#D1242F",
+            "fotos": [],
+            "icono": "fire-extinguisher",
+            "codigo": "PRUEBA-EXT-40",
+            "nombre": null,
+            "sede_id": 2,
+            "edificio": null,
+            "grupo_id": 10,
+            "accesible": null,
+            "categoria": "seguridad",
+            "creado_en": "2026-11-27T19:26:29.352605-04:00",
+            "edificio_id": null,
+            "extintor_kg": null,
+            "sede_nombre": "Ciudad Universitaria",
+            "tipo_nombre": "Extintor",
+            "tipo_punto_id": 4,
+            "verificado_en": null,
+            "actualizado_en": "2026-11-27T19:26:29.352606-04:00",
+            "extintor_vence": null,
+            "edificio_nombre": null,
+            "extintor_agente": null,
+            "llegada_sin_escaleras": null
+          }
+        },
+        {
+          "type": "Feature",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -63.1934375,
+              -17.777621994
+            ]
+          },
+          "properties": {
+            "id": 1,
+            "lat": -17.777621994309147,
+            "lon": -63.19343750000001,
+            "web": null,
+            "capa": "ambiente",
+            "piso": null,
+            "sede": "CU",
+            "tipo": "CONSULTORIO",
+            "alias": [],
+            "color": "#DB2777",
+            "fotos": [],
+            "icono": "heart-pulse",
+            "codigo": "PRUEBA-SALUD",
+            "correo": null,
+            "nombre": "Consultorio solo de prueba",
+            "unidad": null,
+            "horario": null,
+            "sede_id": 2,
+            "edificio": null,
+            "grupo_id": 10,
+            "telefono": null,
+            "categoria": "salud_seguridad",
+            "creado_en": "2026-11-27T19:26:29.372268-04:00",
+            "encargado": null,
+            "servicios": [],
+            "unidad_id": null,
+            "referencia": null,
+            "descripcion": null,
+            "edificio_id": null,
+            "responsable": null,
+            "sede_nombre": "Ciudad Universitaria",
+            "tipo_nombre": "Consultorio",
+            "unidad_nombre": null,
+            "verificado_en": null,
+            "actualizado_en": "2026-11-27T19:26:29.372387-04:00",
+            "edificio_nombre": null,
+            "tipo_ambiente_id": 17,
+            "cargo_responsable": null,
+            "llegada_sin_escaleras": null
+          }
+        }
+      ],
+      "vias_accesibles_prueba": [],
+      "resultado": {
+        "geojson": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              -63.1934375,
+              -17.7776491
+            ],
+            [
+              -63.1934375,
+              -17.7776491
+            ],
+            [
+              -63.1935563,
+              -17.7776074
+            ],
+            [
+              -63.1936806,
+              -17.7775947
+            ],
+            [
+              -63.1938156,
+              -17.7775472
+            ],
+            [
+              -63.1942612,
+              -17.7773957
+            ],
+            [
+              -63.1942508,
+              -17.7773658
+            ],
+            [
+              -63.1945572,
+              -17.777266
+            ],
+            [
+              -63.1946078,
+              -17.777269
+            ],
+            [
+              -63.1947291,
+              -17.7772287
+            ],
+            [
+              -63.1949499,
+              -17.77716
+            ],
+            [
+              -63.1953606,
+              -17.7770445
+            ],
+            [
+              -63.195388,
+              -17.7768259
+            ],
+            [
+              -63.1952794,
+              -17.7763614
+            ],
+            [
+              -63.1952128,
+              -17.7760599
+            ],
+            [
+              -63.1951823,
+              -17.7759787
+            ],
+            [
+              -63.1951318,
+              -17.7759376
+            ],
+            [
+              -63.1952259,
+              -17.7759335
+            ],
+            [
+              -63.1952197,
+              -17.7758806
+            ],
+            [
+              -63.1952311,
+              -17.7757808
+            ],
+            [
+              -63.1952589,
+              -17.7757205
+            ],
+            [
+              -63.1952253,
+              -17.775722
+            ],
+            [
+              -63.1951975,
+              -17.7757318
+            ],
+            [
+              -63.1945692,
+              -17.7757832
+            ],
+            [
+              -63.1943428,
+              -17.7757993
+            ],
+            [
+              -63.1941185,
+              -17.775816
+            ],
+            [
+              -63.1941185,
+              -17.775816
+            ]
+          ]
+        },
+        "longitud_m": 502.4,
+        "advertencias": {
+          "nota": "Las conexiones entre las coordenadas y los nodos son aproximadas; no verifican accesos a edificios.",
+          "solo_accesible": false,
+          "conexion_origen_m": 0.0,
+          "conexion_destino_m": 0.0,
+          "accesibilidad_desconocida_excluida": false
+        },
+        "puntos_interes": [
+          {
+            "id": 2,
+            "capa": "punto_interes",
+            "tipo": "EXTINTOR",
+            "color": "#D1242F",
+            "icono": "fire-extinguisher",
+            "codigo": "PRUEBA-EXT-0",
+            "nombre": "Extintor",
+            "geojson": {
+              "type": "Point",
+              "coordinates": [
+                -63.1934375,
+                -17.7776491
+              ]
+            },
+            "distancia_ruta_m": 0.0
+          }
+        ],
+        "tiempo_segundos": 418.7
+      }
+    }
+  ]
+}

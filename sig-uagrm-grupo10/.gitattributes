@@ -1,0 +1,11 @@
+* text=auto eol=lf
+docs/** -text
+datos/** -text
+PROMPT_CLAUDE_CODE.md -text
+*.png binary
+*.docx binary
+*.pdf binary
+*.xlsx binary
+*.shp binary
+*.shx binary
+*.dbf binary

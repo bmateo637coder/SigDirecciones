@@ -1,0 +1,65 @@
+{
+  "fase": 3,
+  "fecha": "2026-11-27",
+  "flujo_local": "Originales -> migraciones/ETL en PostgreSQL aislado -> GeoJSON -> navegador -> ficha y búsqueda",
+  "datos": {
+    "geometrias": 926,
+    "unidades": 116,
+    "carreras": 98,
+    "leyenda": 40,
+    "sha256": "87ecd02c663e34c13baf9a3107395076ef60048e941772ea5a92047e5aa2f3d0"
+  },
+  "comandos_correctos": [
+    "npm run build",
+    "npm run lint",
+    "npm run typecheck",
+    "npm run test",
+    "npm run test:e2e",
+    "python scripts/inspeccionar.py"
+  ],
+  "pruebas_datos": 10,
+  "recorridos_chromium": {
+    "startTime": "2026-11-27T16:23:48.483Z",
+    "duration": 60440.213,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "escenarios": [
+    "CU inicial y atribución OSM",
+    "búsqueda edificio y carrera sin coordenadas",
+    "ficha, selección con teclado y Escape",
+    "filtros y selector de tres sedes",
+    "celular sin desbordamiento",
+    "fallo de datos y reintento",
+    "paginación HTTP con límite del servidor de 500 filas",
+    "contrato RPC buscar(texto)",
+    "bloqueo de clave privada en cliente y compilación"
+  ],
+  "versiones": {
+    "react": "19.3.1",
+    "vite": "8.4.0",
+    "leaflet": "1.9.4",
+    "react-leaflet": "5.0.0",
+    "@supabase/supabase-js": "2.119.2",
+    "tailwindcss": "4.3.5",
+    "@playwright/test": "1.65.1",
+    "vitest": "4.1.12"
+  },
+  "capturas": [
+    "salidas/web/escritorio.png",
+    "salidas/web/celular.png",
+    "salidas/web/celular-ficha.png"
+  ],
+  "supabase_real_probado": false,
+  "supabase_http": "Respuestas simuladas con SDK real; no se conectó una cuenta.",
+  "originales_sha256_coinciden": 40,
+  "publicado": false,
+  "limites": [
+    "Oficinas sin coordenadas reales; no se dibujan referencias ni ejemplos.",
+    "Quince vías rechazadas permanecen fuera de la copia.",
+    "Rutas/directorio, PWA, administración y brújula corresponden a las fases siguientes.",
+    "Las imágenes OSM requieren conexión; se muestran avisos si tardan o fallan."
+  ]
+}

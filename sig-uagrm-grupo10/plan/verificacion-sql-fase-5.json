@@ -1,0 +1,18 @@
+{
+  "casos_direccion": 6,
+  "comprobaciones": [
+    "Puntos sintéticos revertidos",
+    "Authenticated actualiza unidad propia",
+    "RLS impide modificar Grupo 9",
+    "Ambiente acepta EWKT y verificado_en",
+    "Mover a más de 10 m rechazado con distancia",
+    "Geometría anterior conservada tras rechazo",
+    "Storage y foto aceptan ruta del dueño/grupo",
+    "Segunda foto principal rechazada",
+    "Las tres vistas de calidad son consultables",
+    "Anon no puede escribir",
+    "Edición y fotos de prueba revertidas"
+  ],
+  "cuenta_externa_modificada": false,
+  "originales_modificados": false
+}

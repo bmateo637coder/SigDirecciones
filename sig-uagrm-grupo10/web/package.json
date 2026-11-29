@@ -1,0 +1,59 @@
+{
+  "name": "sig-uagrm-grupo10",
+  "private": true,
+  "version": "0.4.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run tests/modelo.test.ts tests/datos.test.ts tests/directorio.test.ts tests/rutas.test.ts tests/apuntar.test.ts tests/administracion.test.ts tests/cabeceras.test.ts tests/ubicacion.test.ts",
+    "test:e2e": "playwright test",
+    "preview": "vite preview --host 127.0.0.1",
+    "test:pwa": "playwright test --config playwright.pwa.config.ts",
+    "test:admin": "playwright test --config playwright.admin.config.ts",
+    "test:admin:real": "node scripts/verificar-admin-real.mjs",
+    "pages:dev": "wrangler pages dev --ip 127.0.0.1 --port 8788",
+    "test:pages": "playwright test --config playwright.pages.config.ts",
+    "release": "npm run build && python ../scripts/preparar_publicacion.py",
+    "deploy": "npm run release && wrangler pages deploy --project-name sig-uagrm-grupo10 --branch master"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.119.2",
+    "geographiclib-geodesic": "2.2.0",
+    "leaflet": "^1.9.4",
+    "lucide-react": "1.82.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-leaflet": "5.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@playwright/test": "^1.61.0",
+    "@tailwindcss/vite": "^4.1.0",
+    "@types/geojson": "^7946.0.16",
+    "@types/leaflet": "^1.9.21",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.0.0",
+    "eslint": "^9.39.0",
+    "eslint-plugin-react-hooks": "^7.0.0",
+    "eslint-plugin-react-refresh": "^0.4.24",
+    "globals": "^16.5.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.48.0",
+    "vite": "8.4.0",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^4.0.0",
+    "wrangler": "^4.169.0"
+  },
+  "overrides": {
+    "workbox-build": {
+      "glob": "^14.0.2",
+      "minimatch": "^11.0.1"
+    }
+  }
+}

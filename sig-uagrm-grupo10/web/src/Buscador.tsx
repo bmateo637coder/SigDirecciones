@@ -1,0 +1,46 @@
+import { useEffect, useRef, useState } from 'react'
+import { Search, X, ChevronRight, Building2, MapPin } from 'lucide-react'
+import { buscar } from './datos'
+import type { Datos, Resultado } from './modelo'
+
+export default function Buscador({ datos, elegir, id = 'buscar', label = '¿Dónde queda…?' }: { datos: Datos; elegir: (r: Resultado) => void; id?: string; label?: string }) {
+  const [query, setQuery] = useState('')
+  const [results, setResults] = useState<Resultado[]>([])
+  const [estado, setEstado] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [open, setOpen] = useState(false)
+  const seq = useRef(0)
+  const input = useRef<HTMLInputElement>(null)
+  useEffect(() => {
+    const requestId = ++seq.current
+    if (!query.trim()) return
+    const controller = new AbortController()
+    const timer = setTimeout(() => {
+      setBusy(true)
+      setEstado('')
+      buscar(datos, query, controller.signal).then(rows => {
+        if (seq.current === requestId && !controller.signal.aborted) { setResults(rows); setEstado(rows.length ? '' : 'No se encontraron resultados. Prueba con el código o el nombre.') }
+      }).catch(() => {
+        if (!controller.signal.aborted && seq.current === requestId) { setResults([]); setEstado('No se pudo completar la búsqueda. Vuelve a intentar.') }
+      }).finally(() => { if (!controller.signal.aborted && seq.current === requestId) setBusy(false) })
+    }, 300)
+    return () => { controller.abort(); clearTimeout(timer) }
+  }, [datos, query])
+  return <div className="buscador">
+    <label htmlFor={id}>{label}</label>
+    <div className="campo-busqueda"><Search size={20} aria-hidden="true" /><input ref={input} id={id} type="search" autoComplete="off" maxLength={200}
+      placeholder="Carrera, edificio o servicio" value={query} aria-controls={`${id}-resultados`} aria-expanded={open && Boolean(query.trim())}
+      onFocus={() => setOpen(true)} onKeyDown={e => { if (e.key === 'Escape') setOpen(false) }}
+      onChange={e => { setQuery(e.target.value); setOpen(true); setResults([]); setEstado(''); setBusy(Boolean(e.target.value.trim())) }} />
+      {query && <button className="icon-button" aria-label="Limpiar búsqueda" onClick={() => { setQuery(''); setResults([]); setBusy(false); setEstado(''); input.current?.focus() }}><X size={18} /></button>}
+    </div>
+    {open && query.trim() && <div className="resultados" id={`${id}-resultados`} aria-label="Resultados de búsqueda">
+      <div role="status" className="busqueda-estado">{busy ? 'Buscando…' : estado || `${results.length} resultados`}</div>
+      {!busy && results.map(r => <button key={`${r.capa}:${r.id}`} className="resultado" onClick={() => { elegir(r); setOpen(false) }}>
+        <span className="resultado-icono">{r.capa === 'edificio' ? <Building2 size={19} /> : <MapPin size={19} />}</span>
+        <span><strong>{r.texto_resultado}</strong><small>{r.codigo} · {r.sede || (r.capa === 'unidad' ? 'Ubicación pendiente' : r.tipo)}</small></span><ChevronRight size={17} aria-hidden="true" />
+      </button>)}
+      <button className="cerrar-resultados" onClick={() => setOpen(false)}>Cerrar resultados</button>
+    </div>}
+  </div>
+}

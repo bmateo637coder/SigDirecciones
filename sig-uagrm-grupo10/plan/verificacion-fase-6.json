@@ -1,0 +1,49 @@
+{
+  "fase": 6,
+  "estado": "sitio publicado en Cloudflare Pages y verificado; Supabase y prueba fisica pendientes",
+  "autorizada_por_usuario": true,
+  "cuentas_creadas_por_usuario": {
+    "cloudflare": true,
+    "supabase": false
+  },
+  "frontend": {
+    "build": true,
+    "typescript": true,
+    "pruebas_datos": 48,
+    "pruebas_empaquetado": 4,
+    "pages_local": {
+      "startTime": "2026-11-28T00:32:49.196Z",
+      "duration": 80950.885,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "csp_sin_infracciones": true,
+    "chromium_errores_instalacion": 0,
+    "lint": true,
+    "npm_audit_vulnerabilidades": 0
+  },
+  "paquete": {
+    "archivos": 22,
+    "bytes_sin_comprimir": 1172192,
+    "zip_sha256": "ff143710a10fc629273063a15202539cbcc7b7fa5df34ac886399ee7dbb6f1af"
+  },
+  "originales_sha256_verificados": 40,
+  "cloudflare_autenticado": true,
+  "url_publica": "https://sig-uagrm-grupo10.pages.dev/",
+  "supabase_real_conectado": false,
+  "https_publico_verificado": true,
+  "telefono_fisico_probado": false,
+  "push_realizado": false,
+  "url_despliegue": "https://fc8c1212.sig-uagrm-grupo10.pages.dev/",
+  "pruebas_publicas": {
+    "startTime": "2026-11-28T00:50:24.080Z",
+    "duration": 30103.278,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "fecha_publicacion_local": "2026-11-27"
+}

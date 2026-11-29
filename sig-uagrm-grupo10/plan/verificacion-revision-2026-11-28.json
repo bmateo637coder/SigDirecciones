@@ -1,0 +1,55 @@
+{
+  "fecha": "2026-11-28",
+  "pruebas_datos": 50,
+  "lint": true,
+  "typescript_build": true,
+  "npm_audit_vulnerabilidades": 0,
+  "originales_sha256_verificados": 40,
+  "supabase_creado_por_usuario": false,
+  "supabase_real_conectado": false,
+  "telefono_fisico_probado": false,
+  "publicacion_actualizada": true,
+  "pruebas_locales": {
+    "visor": {
+      "startTime": "2026-11-28T17:55:27.142Z",
+      "duration": 135706.783,
+      "expected": 12,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "administracion_simulada": {
+      "startTime": "2026-11-28T17:54:44.372Z",
+      "duration": 38878.491,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "pages": {
+      "startTime": "2026-11-28T17:57:48.933Z",
+      "duration": 40294.114,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  "url_publica": "https://sig-uagrm-grupo10.pages.dev/",
+  "url_despliegue": "https://6cb4eedc.sig-uagrm-grupo10.pages.dev/",
+  "https_build_actual_verificado": true,
+  "commit_codigo": "ad98f75",
+  "paquete": {
+    "archivos": 22,
+    "bytes_sin_comprimir": 1172962,
+    "zip_sha256": "96d25082e3de05b481ddfb4ae4180ba0ac92b7a9e3e0b0aa6c198b1493236a51"
+  },
+  "pruebas_publicas": {
+    "startTime": "2026-11-28T18:06:48.784Z",
+    "duration": 28220.485,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

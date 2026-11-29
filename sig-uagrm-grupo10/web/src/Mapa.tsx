@@ -1,0 +1,146 @@
+import { useEffect, useMemo, useState } from 'react'
+import { MapContainer, TileLayer, GeoJSON, ScaleControl, ZoomControl, useMap, useMapEvents, CircleMarker, Tooltip, Polyline, Circle } from 'react-leaflet'
+import L from 'leaflet'
+import type { Layer, Path, PathOptions } from 'leaflet'
+import type { Feature, Geometry } from 'geojson'
+import { LocateFixed } from 'lucide-react'
+import type { Datos, Elemento, Lugar, Capa } from './modelo'
+import type { Extremo, RutaCalculada } from './rutas'
+import { cono } from './apuntar'
+import type { Mirada } from './PanelApuntar'
+import type { LadoRuta } from './useRutas'
+
+interface Props {
+  mirada?: Mirada | null;
+  datos: Datos; sede: string; visibles: Set<Capa>; categorias: Set<string>
+  seleccionado: Lugar | null; enfocar: number; onSelect: (lugar: Lugar) => void
+  ruta?: RutaCalculada | null; origen?: Extremo | null; destino?: Extremo | null
+  eligiendo?: LadoRuta | null; onElegirPunto?: (lon: number, lat: number) => void
+}
+
+function ElegirPunto({ activo, elegir }: { activo?: LadoRuta | null; elegir?: Props['onElegirPunto'] }) {
+  useMapEvents({ click: e => { if (activo) elegir?.(e.latlng.lng, e.latlng.lat) } })
+  return null
+}
+
+function Recorrido({ ruta, origen, destino }: Pick<Props, 'ruta' | 'origen' | 'destino'>) {
+  const map = useMap()
+  useEffect(() => {
+    if (ruta) map.fitBounds(L.geoJSON(ruta.geojson).getBounds(), { padding: [65, 65], maxZoom: 19, animate: false })
+  }, [map, ruta])
+  const coordinates = ruta?.geojson.coordinates || []
+  const o = ruta && ruta.advertencias.conexion_origen_m > 0 ? 1 : 0
+  const d = ruta && ruta.advertencias.conexion_destino_m > 0 ? 1 : 0
+  const red = coordinates.slice(o, coordinates.length - d)
+  return <>
+    {red.length > 1 && <Polyline positions={red.map(p => [p[1], p[0]])} pathOptions={{ className: 'linea-ruta', weight: 6 }} interactive={false} />}
+    {o > 0 && <Polyline positions={coordinates.slice(0, 2).map(p => [p[1], p[0]])} pathOptions={{ className: 'conexion-ruta', weight: 4, dashArray: '6 7' }} interactive={false} />}
+    {d > 0 && <Polyline positions={coordinates.slice(-2).map(p => [p[1], p[0]])} pathOptions={{ className: 'conexion-ruta', weight: 4, dashArray: '6 7' }} interactive={false} />}
+    {([['A', origen], ['B', destino]] as const).map(([label, e]) => e ? <CircleMarker key={label} center={[e.lat, e.lon]} radius={9} pathOptions={{ className: `marcador-ruta ${label}`, fillOpacity: 1, weight: 3 }}>
+      <Tooltip permanent direction="top">{label} · {e.nombre}</Tooltip>
+    </CircleMarker> : null)}
+    {ruta?.puntos_interes.map(p => <CircleMarker key={`${p.capa}:${p.id}`} center={[p.geojson.coordinates[1], p.geojson.coordinates[0]]} radius={10} pathOptions={{ color: p.color, fillOpacity: 0.3, weight: 3 }}>
+      <Tooltip>{p.nombre} · {p.distancia_ruta_m} m del recorrido</Tooltip>
+    </CircleMarker>)}
+  </>
+}
+
+function Encuadre({ polygon, seleccionado, selected, enfocar }: { polygon?: Elemento; seleccionado: Lugar | null; selected?: Elemento; enfocar: number }) {
+  const map = useMap()
+  useEffect(() => {
+    if (!polygon) return
+    const bounds = L.geoJSON(polygon).getBounds()
+    if (!bounds.isValid()) return
+    // Restringe la navegación al entorno de la sede elegida; los datos siguen sus polígonos reales.
+    map.setMaxBounds(bounds.pad(0.65))
+    map.fitBounds(bounds, { padding: [28, 28], maxZoom: 18, animate: false })
+  }, [map, polygon, enfocar])
+  useEffect(() => {
+    if (!selected || !seleccionado) return
+    const bounds = L.geoJSON(selected).getBounds()
+    if (bounds.isValid()) map.fitBounds(bounds, { padding: [60, 60], maxZoom: 19, animate: false })
+  }, [map, selected, seleccionado, enfocar])
+  useEffect(() => {
+    const observer = new ResizeObserver(() => map.invalidateSize({ pan: false }))
+    observer.observe(map.getContainer())
+    return () => observer.disconnect()
+  }, [map])
+  return null
+}
+
+function estilo(feature?: Feature<Geometry, Lugar>): PathOptions {
+  const p = feature?.properties
+  if (p?.capa === 'sede') return { className: 'poligono-sede', weight: 2, dashArray: '7 6', fillOpacity: 0.025 }
+  if (p?.capa === 'edificio') return { className: 'poligono-edificio', weight: 1.3, fillOpacity: 0.42 }
+  return { color: p?.color || 'currentColor', weight: p?.capa === 'via' ? 3 : 1.5, fillOpacity: 0.26 }
+}
+
+export default function Mapa({ datos, sede, visibles, categorias, seleccionado, enfocar, onSelect, ruta, origen, destino, eligiendo, onElegirPunto, mirada }: Props) {
+  const [tilesFallidos, setTilesFallidos] = useState(false)
+  const [tilesCargados, setTilesCargados] = useState(false)
+  const [tilesLentos, setTilesLentos] = useState(false)
+  useEffect(() => {
+    if (tilesCargados) return
+    const timer = setTimeout(() => setTilesLentos(true), 8000)
+    return () => clearTimeout(timer)
+  }, [tilesCargados])
+  const polygon = datos.features.find(f => f.properties.capa === 'sede' && f.properties.codigo === sede)
+  const selected = seleccionado ? datos.features.find(f => f.properties.capa === seleccionado.capa && f.properties.id === seleccionado.id) : undefined
+  const collection = useMemo(() => ({ type: 'FeatureCollection' as const, features: datos.features.filter(f => {
+    const p = f.properties
+    return p.sede === sede && visibles.has(p.capa as Capa) && (p.capa !== 'ambiente' || categorias.has(p.categoria || 'sin_categoria'))
+  }) }), [datos, sede, visibles, categorias])
+  // GeoJSON es inmutable en React Leaflet: su key refleja los filtros, no cada selección.
+  const key = `${sede}:${[...visibles].sort().join(',')}:${[...categorias].sort().join(',')}:${eligiendo || ''}`
+  const enlace = (feature: Feature<Geometry, Lugar>, layer: Layer) => {
+    const p = feature.properties
+    const label = document.createElement('span')
+    label.textContent = `${p.nombre || p.tipo_nombre || p.codigo} · ${p.codigo}`
+    layer.bindTooltip(label, { sticky: true, direction: 'top' })
+    layer.on('click', event => {
+      if (eligiendo) {
+        onElegirPunto?.(event.latlng.lng, event.latlng.lat)
+        if (event.originalEvent) L.DomEvent.stopPropagation(event.originalEvent)
+      } else onSelect(p)
+    })
+    layer.on('add', () => {
+      const element = (layer as Path).getElement?.()
+      if (element) {
+        element.setAttribute('tabindex', '0')
+        element.setAttribute('role', 'button')
+        element.setAttribute('aria-label', `Ver ficha de ${label.textContent}`)
+        element.addEventListener('keydown', (event: Event) => {
+          const e = event as KeyboardEvent
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelect(p) }
+        })
+      }
+    })
+  }
+  return <section className={`mapa-panel ${eligiendo ? 'seleccionando' : ''}`} aria-label={`Mapa de ${polygon?.properties.nombre || sede}`}>
+    <MapContainer className="mapa" center={polygon ? L.geoJSON(polygon).getBounds().getCenter() : undefined} zoom={16} minZoom={15} maxZoom={20}
+      maxBoundsViscosity={1} zoomControl={false} preferCanvas={false}>
+      <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" maxNativeZoom={19} maxZoom={20}
+        attribution='&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">colaboradores de OpenStreetMap</a>'
+        eventHandlers={{ tileerror: () => setTilesFallidos(true), loading: () => { setTilesLentos(false); setTilesCargados(false) }, load: () => setTilesCargados(true) }} />
+      <GeoJSON key={key} data={collection} style={estilo} onEachFeature={enlace}
+        pointToLayer={(f, latlng) => L.circleMarker(latlng, { radius: 7, color: f.properties.color || 'currentColor', fillOpacity: 0.9, weight: 3 })} />
+      {selected && seleccionado?.sede === sede && visibles.has(selected.properties.capa as Capa) && <GeoJSON key={`seleccion:${selected.properties.capa}:${selected.properties.id}`} data={selected}
+        interactive={false} style={{ className: 'elemento-seleccionado', weight: 4, fillOpacity: 0.15 }}
+        pointToLayer={(_, ll) => L.circleMarker(ll, { className: 'elemento-seleccionado', radius: 13, weight: 4, fillOpacity: 0.12 })} />}
+      <Encuadre polygon={polygon} seleccionado={seleccionado} selected={selected} enfocar={enfocar} />
+      <ElegirPunto activo={eligiendo} elegir={onElegirPunto} />
+      {mirada && <>
+        <Circle center={[mirada.posicion.lat, mirada.posicion.lon]} radius={mirada.posicion.precision} pathOptions={{ className: 'precision-gps', weight: 1, fillOpacity: .08 }} interactive={false} />
+        <CircleMarker center={[mirada.posicion.lat, mirada.posicion.lon]} radius={7} pathOptions={{ className: 'posicion-gps', fillOpacity: 1 }}><Tooltip>Mi ubicación ±{Math.round(mirada.posicion.precision)} m</Tooltip></CircleMarker>
+        {mirada.rumbo !== null && <GeoJSON key={`${mirada.posicion.lon}:${mirada.posicion.lat}:${mirada.rumbo}`} data={cono(mirada.posicion, mirada.rumbo)} interactive={false} style={{ className: 'cono-vision', weight: 2, fillOpacity: .2 }} />}
+      </>}
+      <Recorrido ruta={ruta} origen={origen} destino={destino} />
+      <ZoomControl position="bottomright" zoomInTitle="Acercar" zoomOutTitle="Alejar" />
+      <ScaleControl position="bottomleft" imperial={false} />
+    </MapContainer>
+    {(tilesFallidos || tilesLentos && !tilesCargados) && <p className="mapa-aviso" role="status">{tilesFallidos ? 'Algunas imágenes del mapa base no se pudieron cargar.' : 'El mapa base está tardando en cargar.'} Las capas de la universidad siguen visibles.</p>}
+    <div className="mapa-etiqueta"><span className="punto" />{polygon?.properties.nombre || sede}<span className="mapa-subtitulo">{String(polygon?.properties.municipio || '')}</span></div>
+  </section>
+}
+
+export function IconoEncuadre() { return <LocateFixed size={19} aria-hidden="true" /> }

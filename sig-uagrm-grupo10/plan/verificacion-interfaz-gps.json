@@ -1,0 +1,27 @@
+{
+  "fecha": "2026-11-29",
+  "version": "0.4.0",
+  "sitio": "https://sig-uagrm-grupo10.pages.dev/",
+  "pruebas_datos": 57,
+  "lint": true,
+  "typescript": true,
+  "recorridos_administracion_controlados": 3,
+  "repeticion_editor_tras_corregir_indicacion_fotos": true,
+  "recorridos_visor": 13,
+  "recorridos_https": 2,
+  "facultad_ficct_muestra_cuatro_tarjetas": true,
+  "registro_y_edicion_movil_sin_duplicar_oficina": true,
+  "actualizacion_automatica_directorio_y_mapa": true,
+  "rechazo_externo_conserva_borrador": true,
+  "autenticacion_y_formulario_publicado_reales": true,
+  "evidencia_real": "verificacion-admin-real.json",
+  "originales_sha256_preservados": 40,
+  "oficinas_ficticias_creadas_en_supabase": 0,
+  "limites": [
+    "La creacion y edicion positivas de oficinas se comprueban con respuestas controladas, sin insertar coordenadas ficticias en Supabase.",
+    "La comprobacion publicada real verifica Auth, RLS, guardado de atributos, Storage con limpieza y acceso al formulario con rechazo de coordenadas externas antes de enviar un INSERT.",
+    "Quedan pendientes las coordenadas reales de oficinas y la comprobacion de sensores en telefono fisico."
+  ],
+  "despliegue": "https://8103bb8c.sig-uagrm-grupo10.pages.dev/",
+  "commit_codigo": "a106bfe"
+}

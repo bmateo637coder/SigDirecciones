@@ -1,0 +1,14 @@
+{
+  "fase": 1,
+  "fecha": "2026-11-27",
+  "motor": {
+    "postgres": "17.9",
+    "postgis": "3.7.0",
+    "pgrouting": "4.0.1"
+  },
+  "migraciones": 6,
+  "seed_repetido": true,
+  "pruebas_correctas": 58,
+  "estado": "pruebas_sql_correctas",
+  "storage": "Tablas mínimas aisladas para probar políticas SQL; no prueba el servicio HTTP de Supabase ni Auth."
+}

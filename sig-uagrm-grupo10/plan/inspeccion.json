@@ -1,0 +1,336 @@
+{
+  "fase": 0,
+  "fecha_revision": "2026-11-27",
+  "capas": {
+    "ambiente_referencia": {
+      "filas": 17,
+      "geometria": "POINT",
+      "extension_wgs84": [
+        -63.1986384,
+        -17.7792316,
+        -63.1906176,
+        -17.773989
+      ],
+      "campos": [
+        "CODIGO",
+        "NOMBRE",
+        "ALIAS",
+        "TIPO",
+        "UNIDAD",
+        "EDIFICIO",
+        "SEDE",
+        "PISO",
+        "REFERENCIA",
+        "ENCARGADO",
+        "TELEFONO",
+        "HORARIO",
+        "SERVICIOS",
+        "DESCRIP",
+        "VERIFICADO",
+        "GRUPO",
+        "OSM_ID"
+      ],
+      "codigos_vacios": 17,
+      "codigos_duplicados": [],
+      "sedes": {
+        "CAMPUS": 7,
+        "CU": 10
+      },
+      "tipos": {
+        "CONSULTORIO": 2,
+        "": 5,
+        "BIBLIOTECA": 4,
+        "OFICINA": 1,
+        "COMEDOR": 2,
+        "AUDITORIO": 2,
+        "GUARDERIA": 1
+      },
+      "verificados": 0,
+      "prj": "GEOGCS[\"GCS_WGS_1984\",DATUM[\"D_WGS_1984\",SPHEROID[\"WGS_1984\",6378137.0,298.257223563]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]]"
+    },
+    "area": {
+      "filas": 39,
+      "geometria": "POLYGON",
+      "extension_wgs84": [
+        -63.1989013,
+        -17.7795734,
+        -63.1455641,
+        -17.6981883
+      ],
+      "campos": [
+        "CODIGO",
+        "TIPO",
+        "NOMBRE",
+        "SEDE",
+        "UNIDAD",
+        "MATERIAL",
+        "CAPACIDAD",
+        "ACCESO",
+        "NOTA",
+        "VERIFICADO",
+        "GRUPO",
+        "AREA_M2",
+        "OSM_ID"
+      ],
+      "codigos_vacios": 0,
+      "codigos_duplicados": [],
+      "sedes": {
+        "CU": 31,
+        "CAMPUS": 6,
+        "VALLECITO": 2
+      },
+      "tipos": {
+        "PARQUEO": 19,
+        "CANCHA_MULTIPLE": 5,
+        "PLAZA": 9,
+        "CANCHA_FUTBOL": 5,
+        "AREA_VERDE": 1
+      },
+      "verificados": 0,
+      "prj": "GEOGCS[\"GCS_WGS_1984\",DATUM[\"D_WGS_1984\",SPHEROID[\"WGS_1984\",6378137.0,298.257223563]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]]"
+    },
+    "edificio": {
+      "filas": 193,
+      "geometria": "POLYGON",
+      "extension_wgs84": [
+        -63.1989135,
+        -17.7796758,
+        -63.1459577,
+        -17.6964823
+      ],
+      "campos": [
+        "CODIGO",
+        "NOMBRE",
+        "ALIAS",
+        "SEDE",
+        "USO",
+        "PISOS",
+        "ASCENSOR",
+        "DESCRIP",
+        "GRUPO",
+        "AREA_M2",
+        "OSM_ID"
+      ],
+      "codigos_vacios": 0,
+      "codigos_duplicados": [],
+      "sedes": {
+        "CU": 112,
+        "VALLECITO": 19,
+        "CAMPUS": 62
+      },
+      "tipos": {},
+      "verificados": 0,
+      "prj": "GEOGCS[\"GCS_WGS_1984\",DATUM[\"D_WGS_1984\",SPHEROID[\"WGS_1984\",6378137.0,298.257223563]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]]"
+    },
+    "punto_interes": {
+      "filas": 1,
+      "geometria": "POINT",
+      "extension_wgs84": [
+        -63.1962107,
+        -17.7744588,
+        -63.1962107,
+        -17.7744588
+      ],
+      "campos": [
+        "CODIGO",
+        "TIPO",
+        "NOMBRE",
+        "EDIFICIO",
+        "SEDE",
+        "PISO",
+        "ACCESIBLE",
+        "NOTA",
+        "EXT_AGENTE",
+        "EXT_KG",
+        "EXT_VENCE",
+        "VERIFICADO",
+        "GRUPO",
+        "OSM_ID"
+      ],
+      "codigos_vacios": 0,
+      "codigos_duplicados": [],
+      "sedes": {
+        "CU": 1
+      },
+      "tipos": {
+        "ENTRADA": 1
+      },
+      "verificados": 0,
+      "prj": "GEOGCS[\"GCS_WGS_1984\",DATUM[\"D_WGS_1984\",SPHEROID[\"WGS_1984\",6378137.0,298.257223563]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]]"
+    },
+    "sede": {
+      "filas": 3,
+      "geometria": "POLYGON",
+      "extension_wgs84": [
+        -63.1989955,
+        -17.7797533,
+        -63.1409238,
+        -17.6950692
+      ],
+      "campos": [
+        "CODIGO",
+        "NOMBRE",
+        "TIPO",
+        "MUNICIPIO",
+        "DIRECCION",
+        "GRUPO",
+        "AREA_M2",
+        "OSM_ID"
+      ],
+      "codigos_vacios": 0,
+      "codigos_duplicados": [],
+      "sedes": {
+        "CAMPUS": 1,
+        "CU": 1,
+        "VALLECITO": 1
+      },
+      "tipos": {
+        "campus": 3
+      },
+      "verificados": 0,
+      "prj": "GEOGCS[\"GCS_WGS_1984\",DATUM[\"D_WGS_1984\",SPHEROID[\"WGS_1984\",6378137.0,298.257223563]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]]"
+    },
+    "via": {
+      "filas": 705,
+      "geometria": "POLYLINE",
+      "extension_wgs84": [
+        -63.1990242,
+        -17.7797624,
+        -63.1410462,
+        -17.695141
+      ],
+      "campos": [
+        "CODIGO",
+        "TIPO",
+        "NOMBRE",
+        "SEDE",
+        "SUPERFICIE",
+        "TECHADO",
+        "ACCESIBLE",
+        "VERIFICADO",
+        "GRUPO",
+        "LONG_M",
+        "OSM_ID",
+        "OSM_TIPO"
+      ],
+      "codigos_vacios": 0,
+      "codigos_duplicados": [],
+      "sedes": {
+        "VALLECITO": 46,
+        "CU": 443,
+        "CAMPUS": 215,
+        "": 1
+      },
+      "tipos": {
+        "VIA_INTERNA": 208,
+        "SENDERO": 471,
+        "PASILLO_TECHADO": 26
+      },
+      "verificados": 0,
+      "prj": "GEOGCS[\"GCS_WGS_1984\",DATUM[\"D_WGS_1984\",SPHEROID[\"WGS_1984\",6378137.0,298.257223563]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]]"
+    }
+  },
+  "csv": {
+    "facultades.csv": {
+      "filas": 18,
+      "campos": [
+        "CODIGO",
+        "NOMBRE",
+        "SIGLA",
+        "TIPO"
+      ]
+    },
+    "ubicacion_direcciones.csv": {
+      "filas": 98,
+      "campos": [
+        "UNIDAD",
+        "UBICACION",
+        "PENDIENTE"
+      ]
+    },
+    "unidad_carreras_grupo10.csv": {
+      "filas": 98,
+      "campos": [
+        "CODIGO",
+        "NOMBRE",
+        "SIGLA",
+        "ALIAS",
+        "TIPO",
+        "RESPONSABL",
+        "CARGO",
+        "DESCRIP",
+        "SERVICIOS",
+        "CORREO",
+        "WEB"
+      ]
+    }
+  },
+  "avisos": [
+    "No se entregó ambiente.shp: las 98 carreras son unidades sin geometría de oficina.",
+    "ambiente_referencia.shp tiene 17 CODIGO vacíos: excluir de la importación de ambientes reales.",
+    "PENDIENTE=N en ubicación textual no equivale a coordenada ni a verificación en campo.",
+    "AREA_M2 y LONG_M se ignoran en ETL; la base recalculará las medidas.",
+    "PISOS, USO, ASCENSOR, GRUPO y VERIFICADO contienen valores por completar; no sustituirlos por datos supuestos.",
+    "Las vías no tienen relevamiento de toda la infraestructura de emergencia: no inventar extintores o centros médicos.",
+    "DIRCAR es una propuesta de sigla, no un código confirmado por Rectorado (2)."
+  ],
+  "red_preliminar": {
+    "nodos_por_extremos_exactos": 566,
+    "componentes": 9,
+    "tamanos_componentes": [
+      338,
+      176,
+      38,
+      4,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "vias_multipartes": 0,
+    "nota": "Inspección por extremos exactos; no demuestra conectividad completa ni valida cruces, snapping o accesibilidad."
+  },
+  "directorio": {
+    "facultades": 18,
+    "carreras": 98,
+    "por_facultad": {
+      "FAICHI": 3,
+      "FINI": 11,
+      "FIVC": 3,
+      "FICH": 12,
+      "FINE": 6,
+      "FINOR": 10,
+      "FP": 8,
+      "FCA": 5,
+      "FCCASCGF": 2,
+      "FCEE": 5,
+      "FCET": 8,
+      "FCFB": 2,
+      "FCJPSRRII": 4,
+      "FCV": 1,
+      "FCSH": 3,
+      "FCHDA": 4,
+      "FH": 7,
+      "FICCT": 4
+    },
+    "sin_responsable": [
+      "FAICHI-ZOO",
+      "FP-EI",
+      "FP-ELN"
+    ],
+    "padres_no_encontrados": [],
+    "codigos_fuera_de_formato": [],
+    "modulos_referidos_no_en_shp": [
+      "M214",
+      "M219",
+      "M228",
+      "M236",
+      "M244",
+      "M263",
+      "M283",
+      "M284"
+    ],
+    "ubicaciones_marcadas_pendientes": 15
+  }
+}

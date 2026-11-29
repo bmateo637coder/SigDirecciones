@@ -1,0 +1,359 @@
+{
+  "fase": 2,
+  "fecha": "2026-11-27",
+  "primera_carga": {
+    "leidos": 1057,
+    "insertados": 1042,
+    "actualizados": 0,
+    "sin_cambios": 0,
+    "rechazados": 15
+  },
+  "recarga": {
+    "leidos": 1057,
+    "insertados": 0,
+    "actualizados": 0,
+    "sin_cambios": 1042,
+    "rechazados": 15
+  },
+  "simulacion_revertida": true,
+  "pruebas_integracion": 19,
+  "calidad": {
+    "modo": "base_solo_lectura",
+    "registros": {
+      "sede": 3,
+      "edificio": 193,
+      "unidad": 116,
+      "ambiente": 0,
+      "punto_interes": 1,
+      "area": 39,
+      "via": 690,
+      "via_nodo": 558
+    },
+    "geometrias_invalidas_o_ausentes": {
+      "sede": 0,
+      "edificio": 0,
+      "ambiente": 0,
+      "punto_interes": 0,
+      "area": 0,
+      "via": 0,
+      "via_nodo": 0
+    },
+    "codigos_duplicados": {
+      "sede": [],
+      "edificio": [],
+      "unidad": [],
+      "ambiente": [],
+      "punto_interes": [],
+      "area": [],
+      "via": []
+    },
+    "componentes_por_sede": [
+      {
+        "sede": "CAMPUS",
+        "componentes": [
+          {
+            "componente": 24203,
+            "nodos": 174
+          }
+        ]
+      },
+      {
+        "sede": "CU",
+        "componentes": [
+          {
+            "componente": 24171,
+            "nodos": 314
+          },
+          {
+            "componente": 24230,
+            "nodos": 12
+          },
+          {
+            "componente": 24173,
+            "nodos": 3
+          },
+          {
+            "componente": 33584,
+            "nodos": 3
+          },
+          {
+            "componente": 36419,
+            "nodos": 3
+          },
+          {
+            "componente": 24337,
+            "nodos": 2
+          },
+          {
+            "componente": 24344,
+            "nodos": 2
+          },
+          {
+            "componente": 24355,
+            "nodos": 2
+          },
+          {
+            "componente": 24466,
+            "nodos": 2
+          },
+          {
+            "componente": 24477,
+            "nodos": 2
+          }
+        ]
+      },
+      {
+        "sede": "VALLECITO",
+        "componentes": [
+          {
+            "componente": 24137,
+            "nodos": 38
+          }
+        ]
+      }
+    ],
+    "ambientes_fuera_edificio": [],
+    "puntos_fuera_edificio": [],
+    "vias_componentes_secundarios": [
+      {
+        "id": 1536,
+        "codigo": "CU-V002",
+        "sede_id": 5,
+        "componente": 24173
+      },
+      {
+        "id": 2913,
+        "codigo": "CU-V441",
+        "sede_id": 5,
+        "componente": 24173
+      },
+      {
+        "id": 1914,
+        "codigo": "CU-V171",
+        "sede_id": 5,
+        "componente": 24230
+      },
+      {
+        "id": 1550,
+        "codigo": "CU-V006",
+        "sede_id": 5,
+        "componente": 24230
+      },
+      {
+        "id": 1549,
+        "codigo": "CU-V005",
+        "sede_id": 5,
+        "componente": 24230
+      },
+      {
+        "id": 1648,
+        "codigo": "CU-V062",
+        "sede_id": 5,
+        "componente": 24230
+      },
+      {
+        "id": 1902,
+        "codigo": "CU-V159",
+        "sede_id": 5,
+        "componente": 24230
+      },
+      {
+        "id": 1915,
+        "codigo": "CU-V172",
+        "sede_id": 5,
+        "componente": 24230
+      },
+      {
+        "id": 1840,
+        "codigo": "CU-V110",
+        "sede_id": 5,
+        "componente": 24230
+      },
+      {
+        "id": 1830,
+        "codigo": "CU-V100",
+        "sede_id": 5,
+        "componente": 24230
+      },
+      {
+        "id": 1870,
+        "codigo": "CU-V127",
+        "sede_id": 5,
+        "componente": 24230
+      },
+      {
+        "id": 1871,
+        "codigo": "CU-V128",
+        "sede_id": 5,
+        "componente": 24230
+      },
+      {
+        "id": 1906,
+        "codigo": "CU-V163",
+        "sede_id": 5,
+        "componente": 24230
+      },
+      {
+        "id": 1905,
+        "codigo": "CU-V162",
+        "sede_id": 5,
+        "componente": 24230
+      },
+      {
+        "id": 1564,
+        "codigo": "CU-V020",
+        "sede_id": 5,
+        "componente": 24337
+      },
+      {
+        "id": 1559,
+        "codigo": "CU-V015",
+        "sede_id": 5,
+        "componente": 24344
+      },
+      {
+        "id": 1560,
+        "codigo": "CU-V016",
+        "sede_id": 5,
+        "componente": 24355
+      },
+      {
+        "id": 1612,
+        "codigo": "CU-V040",
+        "sede_id": 5,
+        "componente": 24466
+      },
+      {
+        "id": 1609,
+        "codigo": "CU-V037",
+        "sede_id": 5,
+        "componente": 24477
+      },
+      {
+        "id": 2050,
+        "codigo": "CU-V218",
+        "sede_id": 5,
+        "componente": 33584
+      },
+      {
+        "id": 2102,
+        "codigo": "CU-V244",
+        "sede_id": 5,
+        "componente": 33584
+      },
+      {
+        "id": 2103,
+        "codigo": "CU-V245",
+        "sede_id": 5,
+        "componente": 36419
+      },
+      {
+        "id": 2087,
+        "codigo": "CU-V229",
+        "sede_id": 5,
+        "componente": 36419
+      }
+    ],
+    "entradas_sin_via_a_2m": [],
+    "pendientes": {
+      "vias_accesibilidad_desconocida": 684,
+      "edificios_pisos_desconocidos": 180,
+      "carreras_sin_ambiente": 98
+    },
+    "nota": "Componentes secundarios y cercanía no certifican transitabilidad. Cero ambientes significa levantamiento pendiente."
+  },
+  "rechazos": [
+    {
+      "fila": 9,
+      "codigo": "CU-V001",
+      "motivo": "La sede indicada no coincide con la ubicación de via.",
+      "sqlstate": "P0001"
+    },
+    {
+      "fila": 14,
+      "codigo": "CAMPUS-V002",
+      "motivo": "La sede indicada no coincide con la ubicación de via.",
+      "sqlstate": "P0001"
+    },
+    {
+      "fila": 72,
+      "codigo": "CU-V061",
+      "motivo": "La sede indicada no coincide con la ubicación de via.",
+      "sqlstate": "P0001"
+    },
+    {
+      "fila": 199,
+      "codigo": "CU-V113",
+      "motivo": "La sede indicada no coincide con la ubicación de via.",
+      "sqlstate": "P0001"
+    },
+    {
+      "fila": 200,
+      "codigo": "CU-V114",
+      "motivo": "La sede indicada no coincide con la ubicación de via.",
+      "sqlstate": "P0001"
+    },
+    {
+      "fila": 201,
+      "codigo": "CU-V115",
+      "motivo": "La sede indicada no coincide con la ubicación de via.",
+      "sqlstate": "P0001"
+    },
+    {
+      "fila": 205,
+      "codigo": "CU-V119",
+      "motivo": "La sede indicada no coincide con la ubicación de via.",
+      "sqlstate": "P0001"
+    },
+    {
+      "fila": 206,
+      "codigo": "CU-V120",
+      "motivo": "La sede indicada no coincide con la ubicación de via.",
+      "sqlstate": "P0001"
+    },
+    {
+      "fila": 207,
+      "codigo": "CU-V121",
+      "motivo": "La sede indicada no coincide con la ubicación de via.",
+      "sqlstate": "P0001"
+    },
+    {
+      "fila": 208,
+      "codigo": "CU-V122",
+      "motivo": "La sede indicada no coincide con la ubicación de via.",
+      "sqlstate": "P0001"
+    },
+    {
+      "fila": 209,
+      "codigo": "CU-V123",
+      "motivo": "La sede indicada no coincide con la ubicación de via.",
+      "sqlstate": "P0001"
+    },
+    {
+      "fila": 293,
+      "codigo": "CU-V206",
+      "motivo": "La sede indicada no coincide con la ubicación de via.",
+      "sqlstate": "P0001"
+    },
+    {
+      "fila": 304,
+      "codigo": "CU-V217",
+      "motivo": "La sede indicada no coincide con la ubicación de via.",
+      "sqlstate": "P0001"
+    },
+    {
+      "fila": 315,
+      "codigo": "CU-V228",
+      "motivo": "La sede indicada no coincide con la ubicación de via.",
+      "sqlstate": "P0001"
+    },
+    {
+      "fila": 506,
+      "codigo": "CAMPUS-V153",
+      "motivo": "La sede indicada no coincide con la ubicación de via.",
+      "sqlstate": "P0001"
+    }
+  ],
+  "cuenta_externa_modificada": false,
+  "originales_modificados": false
+}

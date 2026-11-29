@@ -1,0 +1,129 @@
+{
+  "fase": 4,
+  "fecha": "2026-11-27",
+  "comandos_correctos": [
+    "npm run build",
+    "npm run lint",
+    "npm run typecheck",
+    "npm run test",
+    "npm run test:e2e",
+    "python scripts/probar_rutas_web.py",
+    "python scripts/inspeccionar.py"
+  ],
+  "pruebas_datos": 31,
+  "casos_contrastados_con_sql": 14,
+  "chromium": {
+    "startTime": "2026-11-27T23:28:04.393Z",
+    "duration": 81201.037,
+    "expected": 7,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "directorio": {
+    "facultades": 18,
+    "carreras": 98,
+    "referencias": 98,
+    "referencias_pendientes": 15,
+    "ambientes_reales": 0
+  },
+  "red": {
+    "vias_aceptadas": 690,
+    "accesibilidad_desconocida": 684,
+    "no_accesibles": 6,
+    "accesibles_confirmadas": 0,
+    "conexion_maxima_m": 100,
+    "velocidad_estimada_m_s": 1.2
+  },
+  "resultados_sql": [
+    {
+      "caso": "CU: recorrido real",
+      "resultado": 502.4,
+      "error": null
+    },
+    {
+      "caso": "CU: regreso",
+      "resultado": 502.4,
+      "error": null
+    },
+    {
+      "caso": "Campus: recorrido real",
+      "resultado": 328.1,
+      "error": null
+    },
+    {
+      "caso": "Vallecito: recorrido real",
+      "resultado": 924.0,
+      "error": null
+    },
+    {
+      "caso": "Origen y destino en el mismo nodo",
+      "resultado": 0.0,
+      "error": null
+    },
+    {
+      "caso": "Conexión aproximada de 7 metros",
+      "resultado": 502.7,
+      "error": null
+    },
+    {
+      "caso": "Vía con vértices intermedios",
+      "resultado": 59.0,
+      "error": null
+    },
+    {
+      "caso": "Vía con vértices en sentido inverso",
+      "resultado": 59.0,
+      "error": null
+    },
+    {
+      "caso": "Accesibilidad confirmada solo en fixture revertido",
+      "resultado": 0.1,
+      "error": null
+    },
+    {
+      "caso": "Accesibilidad desconocida excluida",
+      "resultado": null,
+      "error": "No hay una ruta accesible confirmada hasta el nodo más cercano al origen o destino."
+    },
+    {
+      "caso": "Sedes sin conexión",
+      "resultado": null,
+      "error": "No hay una ruta que conecte el origen y el destino por la red disponible."
+    },
+    {
+      "caso": "Coordenada fuera de la red",
+      "resultado": null,
+      "error": "No hay red disponible a menos de 100 m del origen o destino para el modo seleccionado."
+    },
+    {
+      "caso": "Servicios de prueba cerca de la ruta",
+      "resultado": 502.4,
+      "error": null
+    },
+    {
+      "caso": "Radio cero y punto sobre el origen",
+      "resultado": 502.4,
+      "error": null
+    }
+  ],
+  "tolerancia_comparacion_m": 0.2,
+  "servicios_probados_en_fixtures": [
+    "EXTINTOR",
+    "BOTIQUIN",
+    "CONSULTORIO"
+  ],
+  "fixtures_solo_en_transacciones_revertidas_y_tests": true,
+  "sha256_originales_coincidentes": 40,
+  "supabase_real_conectado": false,
+  "http_rpc": "SDK real con respuestas controladas para contrato de parametros y errores",
+  "gps": "Posiciones controladas en Chromium; no se probo receptor de telefono fisico",
+  "cambios_esquema_sql": false,
+  "publicado": false,
+  "push": false,
+  "capturas": [
+    "salidas/web/fase4-directorio.png",
+    "salidas/web/fase4-directorio-celular.png",
+    "salidas/web/fase4-ruta.png"
+  ]
+}

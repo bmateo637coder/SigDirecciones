@@ -1,0 +1,10 @@
+UAGRM - Grupo 10 - Direcciones de carrera
+Referencias de Ciudad Universitaria, Santa Cruz, WGS84. Fecha de consulta: 27/11/2026.
+
+Abrir ArcMap > Add Data > direcciones_uagrm.shp. Mantener juntos los archivos SHP, SHX, DBF, PRJ y CPG.
+Usar simbologia por categorias en el campo NIVEL y etiquetas CODIGO.
+Diseno de impresion: agregar titulo, leyenda, norte, escala y sistema de referencia.
+
+IMPORTANTE: Los puntos provienen de mapas publicados en las paginas oficiales de carreras y facultades. Se excluyen sedes provinciales y otros campus. No representan puertas de oficinas verificadas en campo. FUENTE conserva la pagina oficial de respaldo. Revisar DIRECCION para modulo/piso. No se inventaron coordenadas individuales ni se desplazaron puntos para separarlos.
+
+Los responsables se conservaron de la planilla proporcionada y no se verificaron como autoridades actuales.

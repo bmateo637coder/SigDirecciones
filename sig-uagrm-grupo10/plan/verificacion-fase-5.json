@@ -1,0 +1,60 @@
+{
+  "fase": 5,
+  "fecha": "2026-11-27",
+  "frontend": {
+    "build": true,
+    "lint": true,
+    "typescript_sin_errores": true,
+    "pruebas_datos": 46,
+    "navegador": {
+      "visor": {
+        "startTime": "2026-11-28T00:15:01.763Z",
+        "duration": 109683.876,
+        "expected": 9,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "administracion": {
+        "startTime": "2026-11-28T00:14:07.766Z",
+        "duration": 28292.138,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "pwa": {
+        "startTime": "2026-11-28T00:14:42.242Z",
+        "duration": 15745.311,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    "precache_recursos": 22,
+    "npm_audit_vulnerabilidades": 0
+  },
+  "sql": {
+    "casos_direccion": 6,
+    "comprobaciones": [
+      "Puntos sintéticos revertidos",
+      "Authenticated actualiza unidad propia",
+      "RLS impide modificar Grupo 9",
+      "Ambiente acepta EWKT y verificado_en",
+      "Mover a más de 10 m rechazado con distancia",
+      "Geometría anterior conservada tras rechazo",
+      "Storage y foto aceptan ruta del dueño/grupo",
+      "Segunda foto principal rechazada",
+      "Las tres vistas de calidad son consultables",
+      "Anon no puede escribir",
+      "Edición y fotos de prueba revertidas"
+    ],
+    "cuenta_externa_modificada": false,
+    "originales_modificados": false
+  },
+  "originales_sha256_verificados": 40,
+  "cuenta_supabase_real_probada": false,
+  "telefono_fisico_probado": false,
+  "publicado": false
+}
