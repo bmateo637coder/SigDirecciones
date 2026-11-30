@@ -143,3 +143,28 @@ test('la actualización automática no reemplaza el borrador de administración'
   expect(remoto.consultas).toBeGreaterThan(consultas)
   expect(remoto.escrituras).toBe(0)
 })
+
+test('la consulta entre capas se conserva y se recalcula con altas, cambios y bajas remotos', async ({ page }) => {
+  const remoto = await servidor(page)
+  await page.goto('/')
+  const consulta = page.getByRole('region', { name: 'Consultar información de las capas' })
+  await consulta.getByLabel('Capa de resultados').selectOption('ambiente')
+  await consulta.getByLabel('Cruzar con otra capa').check()
+  await consulta.getByLabel('Distancia máxima (metros)').fill('20')
+  await expect(consulta.getByRole('status')).toHaveText('0 de 0 elementos coinciden')
+  remoto.oficinas = [oficina(900001)]
+  await page.evaluate(() => window.dispatchEvent(new Event('focus')))
+  await expect(consulta.getByRole('status')).toHaveText('1 de 1 elementos coinciden', { timeout: 25000 })
+  await expect(page.locator('.resultado-consulta')).toHaveCount(1)
+  remoto.oficinas[0].geojson.coordinates[0] += .001
+  await page.getByRole('button', { name: 'Actualizar datos', exact: true }).click()
+  await expect(consulta.getByRole('status')).toHaveText('0 de 1 elementos coinciden')
+  await expect(page.locator('.resultado-consulta')).toHaveCount(0)
+  await expect(consulta.getByLabel('Capa de resultados')).toHaveValue('ambiente')
+  await expect(consulta.getByLabel('Cruzar con otra capa')).toBeChecked()
+  await expect(consulta.getByLabel('Distancia máxima (metros)')).toHaveValue('20')
+  remoto.oficinas = []
+  await page.getByRole('button', { name: 'Actualizar datos', exact: true }).click()
+  await expect(consulta.getByRole('status')).toHaveText('0 de 0 elementos coinciden')
+  expect(remoto.escrituras).toBe(0)
+})

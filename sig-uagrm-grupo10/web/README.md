@@ -16,6 +16,8 @@ Abrir la dirección que imprime Vite, normalmente `http://127.0.0.1:5173`. No ha
 
 ## Qué probar
 
+La versión 0.6.0 incorpora **Consulta de capas** en el panel del mapa. Permite filtrar atributos de cualquier capa, combinar hasta seis condiciones con Y/O y cruzar con otra capa por distancia, intersección o edificio compartido. Las coincidencias se resaltan en azul, tienen lista de fichas, encuadre y descarga GeoJSON. No requiere iniciar sesión. Guía y ejemplos: [consultas entre capas](../plan/consultas-entre-capas.md).
+
 1. El mapa inicia en Ciudad Universitaria. Cambiar a Campus y El Vallecito en el selector. En celular, abrir primero «Explorar mapa».
 2. Activar/desactivar capas; la leyenda cambia con ellas y con la sede.
 3. Buscar `CU-E001`, elegir el resultado y revisar su ficha. También se puede pulsar una geometría del mapa; con teclado, enfocar un elemento y presionar Enter.
@@ -71,7 +73,7 @@ npm run test:pwa
 
 El recorrido de administración utiliza respuestas HTTP controladas sin cuenta externa; el de PWA comprueba el build real con la conexión cortada. Desde la raíz, `python scripts/probar_fase5.py` genera seis casos contrastados con PostGIS y once comprobaciones de edición/RLS/Storage en una base aislada. Los fixtures nunca entran a `public/`. Las tres suites Playwright usan carpetas de artefactos distintas; ejecutarlas en serie evita el bloqueo de procesos Vite.
 
-No se ha probado una cuenta real ni un magnetómetro físico; se deben revisar en el teléfono del grupo sobre HTTPS antes de la presentación. La Fase 6 cubre la publicación.
+MapDir y la cuenta real del equipo ya fueron verificados; ver `../plan/verificacion-admin-real.json`. La revisión de GPS y magnetómetro en un teléfono físico sigue pendiente. La web está publicada en el proyecto Cloudflare Pages existente.
 
 ## Fuente de datos
 
@@ -108,7 +110,7 @@ La compilación y el arranque se bloquean si se detecta una clave secreta/servic
 
 Se leen las seis capas, unidad, v_leyenda y las tablas tipo_* con el cliente oficial. Las geometrías base se seleccionan como `geojson:geom::json`; v_ambiente y v_punto_interes ya exponen GeoJSON. Las peticiones se paginan, incluso si el servidor limita las respuestas a menos de 1000 filas. La búsqueda remota llama a `buscar` con `{texto}`, espera 300 ms tras escribir y cancela respuestas anteriores. En la copia local se realiza una búsqueda de lectura sin tildes; no se presenta como una llamada a la RPC.
 
-No se agregaron tablas, columnas, funciones ni migraciones SQL en estas fases web. No se verificó una cuenta real de Supabase: el adaptador HTTP se probó con respuestas controladas y las consultas geográficas se comprobaron en PostgreSQL local. Los errores de ruta no provocan una sustitución por un cálculo local cuando el modo configurado es remoto.
+Estas consultas web no agregan tablas, columnas ni migraciones SQL. MapDir ya tiene instalado el esquema y permite lectura pública; no repetir migraciones ni seed. Los casos positivos con oficinas ficticias usan respuestas controladas y las consultas geográficas también se contrastan en pruebas aisladas. Los errores de ruta no provocan una sustitución por un cálculo local cuando el modo configurado es remoto.
 
 ## Comprobaciones
 

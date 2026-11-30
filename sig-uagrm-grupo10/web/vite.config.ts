@@ -34,5 +34,9 @@ export default defineConfig(({ mode }) => {
   })],
   // Vite solo expone VITE_*; DATABASE_URL permanece fuera del cliente.
   envDir,
+  // Mantiene el núcleo de React en un recurso cacheable separado del código SIG.
+  build: { rolldownOptions: { output: { codeSplitting: { groups: [
+    { name: 'react-vendor', test: /node_modules[\\/](?:react|react-dom|scheduler)[\\/]/, priority: 20 },
+  ] } } } },
   }
 })

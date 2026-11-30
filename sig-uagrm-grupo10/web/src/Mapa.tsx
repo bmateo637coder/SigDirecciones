@@ -2,21 +2,35 @@ import { useEffect, useMemo, useState } from 'react'
 import { MapContainer, TileLayer, GeoJSON, ScaleControl, ZoomControl, useMap, useMapEvents, CircleMarker, Tooltip, Polyline, Circle } from 'react-leaflet'
 import L from 'leaflet'
 import type { Layer, Path, PathOptions } from 'leaflet'
-import type { Feature, Geometry } from 'geojson'
+import type { Feature, FeatureCollection, Geometry } from 'geojson'
 import { LocateFixed } from 'lucide-react'
 import type { Datos, Elemento, Lugar, Capa } from './modelo'
 import type { Extremo, RutaCalculada } from './rutas'
 import { cono } from './apuntar'
 import type { Mirada } from './PanelApuntar'
 import type { LadoRuta } from './useRutas'
+import { claveLugar, visibleEnConsulta, type Consulta, type ResultadoConsulta } from './consultas'
 
 interface Props {
   mirada?: Mirada | null;
   datos: Datos; sede: string; visibles: Set<Capa>; categorias: Set<string>
   oficinasOcultas: ReadonlySet<number>
+  consulta: Consulta; resultadoConsulta: ResultadoConsulta; clavesConsulta: ReadonlySet<string>
+  encuadreConsulta: { features: Elemento[] } | null
   seleccionado: Lugar | null; enfocar: number; onSelect: (lugar: Lugar) => void
   ruta?: RutaCalculada | null; origen?: Extremo | null; destino?: Extremo | null
   eligiendo?: LadoRuta | null; onElegirPunto?: (lon: number, lat: number) => void
+}
+
+function EncuadrarConsulta({ encuadre }: { encuadre: Props['encuadreConsulta'] }) {
+  const map = useMap()
+  useEffect(() => {
+    if (!encuadre?.features.length) return
+    const collection: FeatureCollection<Geometry, Lugar> = { type: 'FeatureCollection', features: encuadre.features }
+    const bounds = L.geoJSON(collection).getBounds()
+    if (bounds.isValid()) map.fitBounds(bounds, { padding: [45, 45], maxZoom: 19, animate: false })
+  }, [map, encuadre])
+  return null
 }
 
 function ElegirPunto({ activo, elegir }: { activo?: LadoRuta | null; elegir?: Props['onElegirPunto'] }) {
@@ -77,7 +91,7 @@ function estilo(feature?: Feature<Geometry, Lugar>): PathOptions {
   return { color: p?.color || 'currentColor', weight: p?.capa === 'via' ? 3 : 1.5, fillOpacity: 0.26 }
 }
 
-export default function Mapa({ datos, sede, visibles, categorias, oficinasOcultas, seleccionado, enfocar, onSelect, ruta, origen, destino, eligiendo, onElegirPunto, mirada }: Props) {
+export default function Mapa({ datos, sede, visibles, categorias, oficinasOcultas, consulta, resultadoConsulta, clavesConsulta, encuadreConsulta, seleccionado, enfocar, onSelect, ruta, origen, destino, eligiendo, onElegirPunto, mirada }: Props) {
   const [tilesFallidos, setTilesFallidos] = useState(false)
   const [tilesCargados, setTilesCargados] = useState(false)
   const [tilesLentos, setTilesLentos] = useState(false)
@@ -90,12 +104,13 @@ export default function Mapa({ datos, sede, visibles, categorias, oficinasOculta
   const selected = seleccionado ? datos.features.find(f => f.properties.capa === seleccionado.capa && f.properties.id === seleccionado.id) : undefined
   const collection = useMemo(() => ({ type: 'FeatureCollection' as const, features: datos.features.filter(f => {
     const p = f.properties
-    return p.sede === sede && visibles.has(p.capa as Capa) && (p.capa !== 'ambiente' || categorias.has(p.categoria || 'sin_categoria') && !oficinasOcultas.has(p.id))
-  }) }), [datos, sede, visibles, categorias, oficinasOcultas])
+    return p.sede === sede && visibles.has(p.capa as Capa) && visibleEnConsulta(p, consulta, resultadoConsulta, clavesConsulta) && (p.capa !== 'ambiente' || categorias.has(p.categoria || 'sin_categoria') && !oficinasOcultas.has(p.id))
+  }) }), [datos, sede, visibles, categorias, oficinasOcultas, consulta, resultadoConsulta, clavesConsulta])
   // React Leaflet no vuelve a cargar data en GeoJSON. La key debe incluir también
   // cambios reales de geometría/atributos, no solo cambios de filtros.
   const contenido = useMemo(() => JSON.stringify(collection), [collection])
-  const key = `${eligiendo || ''}:${contenido}`
+  const key = `${eligiendo || ''}:${resultadoConsulta.activa}:${[...clavesConsulta].join(',')}:${contenido}`
+  const esResultado = (p: Lugar) => resultadoConsulta.activa && clavesConsulta.has(claveLugar(p))
   const enlace = (feature: Feature<Geometry, Lugar>, layer: Layer) => {
     const p = feature.properties
     const label = document.createElement('span')
@@ -126,12 +141,13 @@ export default function Mapa({ datos, sede, visibles, categorias, oficinasOculta
       <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" maxNativeZoom={19} maxZoom={20}
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">colaboradores de OpenStreetMap</a>'
         eventHandlers={{ tileerror: () => setTilesFallidos(true), loading: () => { setTilesLentos(false); setTilesCargados(false) }, load: () => setTilesCargados(true) }} />
-      <GeoJSON key={key} data={collection} style={estilo} onEachFeature={enlace}
-        pointToLayer={(f, latlng) => L.circleMarker(latlng, { radius: 7, color: f.properties.color || 'currentColor', fillOpacity: 0.9, weight: 3 })} />
+      <GeoJSON key={key} data={collection} style={f => ({ ...estilo(f), ...(f && esResultado(f.properties) ? { className: 'resultado-consulta', color: '#1264b8', weight: 4 } : {}) })} onEachFeature={enlace}
+        pointToLayer={(f, latlng) => L.circleMarker(latlng, { radius: esResultado(f.properties) ? 9 : 7, className: esResultado(f.properties) ? 'resultado-consulta' : '', color: esResultado(f.properties) ? '#1264b8' : f.properties.color || 'currentColor', fillOpacity: 0.9, weight: 3 })} />
       {selected && collection.features.includes(selected) && <GeoJSON key={`seleccion:${JSON.stringify(selected)}`} data={selected}
         interactive={false} style={{ className: 'elemento-seleccionado', weight: 4, fillOpacity: 0.15 }}
         pointToLayer={(_, ll) => L.circleMarker(ll, { className: 'elemento-seleccionado', radius: 13, weight: 4, fillOpacity: 0.12 })} />}
       <Encuadre polygon={polygon} seleccionado={seleccionado} selected={selected} enfocar={enfocar} />
+      <EncuadrarConsulta encuadre={encuadreConsulta} />
       <ElegirPunto activo={eligiendo} elegir={onElegirPunto} />
       {mirada && <>
         <Circle center={[mirada.posicion.lat, mirada.posicion.lon]} radius={mirada.posicion.precision} pathOptions={{ className: 'precision-gps', weight: 1, fillOpacity: .08 }} interactive={false} />
@@ -144,6 +160,7 @@ export default function Mapa({ datos, sede, visibles, categorias, oficinasOculta
     </MapContainer>
     {(tilesFallidos || tilesLentos && !tilesCargados) && <p className="mapa-aviso" role="status">{tilesFallidos ? 'Algunas imágenes del mapa base no se pudieron cargar.' : 'El mapa base está tardando en cargar.'} Las capas de la universidad siguen visibles.</p>}
     <div className="mapa-etiqueta"><span className="punto" />{polygon?.properties.nombre || sede}<span className="mapa-subtitulo">{String(polygon?.properties.municipio || '')}</span></div>
+    {resultadoConsulta.activa && <div className="consulta-mapa-aviso" role="status"><span className="consulta-muestra" />{collection.features.filter(f => clavesConsulta.has(claveLugar(f.properties))).length} de {resultadoConsulta.resultados.length} coincidencias visibles · {consulta.solo ? 'Solo resultados' : 'Con contexto'}</div>}
   </section>
 }
 

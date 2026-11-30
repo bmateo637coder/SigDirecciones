@@ -1,0 +1,112 @@
+import { test, expect } from '@playwright/test'
+import { readFileSync } from 'node:fs'
+import { preparar, type Datos } from '../../src/modelo'
+import { claveLugar, consultaInicial, consultarCapas } from '../../src/consultas'
+
+const raw = JSON.parse(readFileSync(new URL('../../public/datos/campus.json', import.meta.url), 'utf8')) as Datos
+const datos = preparar(raw)
+
+test('consulta de capas: condiciones Y/O, sin dato, resultados en mapa y GeoJSON', async ({ page }) => {
+  const errores: string[] = []
+  page.on('pageerror', e => errores.push(e.message))
+  await page.setViewportSize({ width: 1440, height: 1000 }); await page.goto('/')
+  const consulta = page.getByRole('region', { name: 'Consultar información de las capas' })
+  await consulta.getByRole('button', { name: 'Edificios de 2 o más pisos' }).click()
+  const esperados = consultarCapas(datos, 'CU', { ...consultaInicial(), capa: 'edificio', condiciones: [{ campo: 'pisos', operador: 'mayor', valor: '2' }] })
+  await expect(consulta.getByRole('status')).toHaveText(`${esperados.resultados.length} de ${esperados.total} elementos coinciden`)
+  await expect(page.locator('.resultado-consulta')).toHaveCount(esperados.resultados.length)
+  await consulta.getByRole('heading', { name: 'Consulta de capas' }).scrollIntoViewIfNeeded()
+  await page.screenshot({ path: '../salidas/web/consulta-capas-escritorio.png', fullPage: true })
+  const grupo = consulta.getByRole('group', { name: 'Atributos de los resultados', exact: true })
+  await grupo.getByRole('button', { name: 'Añadir condición' }).click()
+  await grupo.getByLabel('Campo 2', { exact: true }).selectOption('ascensor')
+  await grupo.getByLabel('Comparación 2', { exact: true }).selectOption('sin')
+  await expect(consulta.getByRole('status')).toHaveText(`${esperados.resultados.length} de ${esperados.total} elementos coinciden`)
+  await grupo.getByLabel('Combinar condiciones').selectOption('alguna')
+  await expect(page.locator('.resultado-consulta')).toHaveCount(esperados.total)
+  await grupo.getByLabel('Combinar condiciones').selectOption('todas')
+  await consulta.getByLabel('Mostrar solo resultados y límite de sede').check()
+  await expect(page.locator('.leaflet-interactive[role=button]')).toHaveCount(esperados.resultados.length + 1)
+  const download = page.waitForEvent('download')
+  await consulta.getByRole('button', { name: 'GeoJSON', exact: true }).click()
+  const archivo = await download, stream = await archivo.createReadStream(), trozos: Buffer[] = []
+  for await (const trozo of stream!) trozos.push(Buffer.from(trozo))
+  const exportado = JSON.parse(Buffer.concat(trozos).toString('utf8'))
+  expect(exportado.features.map((f: Datos['features'][number]) => claveLugar(f.properties))).toEqual(esperados.resultados.map(f => claveLugar(f.properties)))
+  await consulta.getByText(`Ver lista de resultados (${esperados.resultados.length})`).click()
+  await consulta.getByRole('list').getByRole('button').first().click()
+  await expect(page.getByRole('complementary', { name: 'Ficha del lugar' })).toBeVisible()
+  await expect(consulta.getByLabel('Capa de resultados')).toHaveValue('edificio')
+  await page.getByRole('button', { name: 'Cerrar ficha' }).click()
+  await consulta.getByRole('button', { name: 'Limpiar consulta de capas' }).click()
+  await expect(page.locator('.resultado-consulta')).toHaveCount(0)
+  expect(errores).toEqual([])
+})
+
+test('cruce espacial público: tipo de otra capa, distancia, referencia vacía y cambio de sede', async ({ page }) => {
+  await page.goto('/')
+  const consulta = page.getByRole('region', { name: 'Consultar información de las capas' })
+  await consulta.getByRole('button', { name: 'Vías a 100 m de entradas' }).click()
+  const q = { ...consultaInicial(), capa: 'via' as const, cruce: { capa: 'punto_interes' as const, relacion: 'cerca' as const, metros: '100', texto: '', modo: 'todas' as const, condiciones: [{ campo: 'tipo', operador: 'igual' as const, valor: 'ENTRADA' }] } }
+  const r = consultarCapas(datos, 'CU', q)
+  await expect(consulta.getByRole('status')).toHaveText(`${r.resultados.length} de ${r.total} elementos coinciden`)
+  await expect(page.locator('.resultado-consulta')).toHaveCount(r.resultados.length)
+  await consulta.getByLabel('Distancia máxima (metros)').fill('1')
+  const cercano = consultarCapas(datos, 'CU', { ...q, cruce: { ...q.cruce, metros: '1' } })
+  await expect(page.locator('.resultado-consulta')).toHaveCount(cercano.resultados.length)
+  await consulta.getByLabel('Distancia máxima (metros)').fill('1001')
+  await expect(consulta.getByRole('alert')).toContainText('entre 0 y 1000')
+  await consulta.getByLabel('Distancia máxima (metros)').fill('100')
+  await consulta.getByLabel('Buscar en la capa de referencia').fill('no existe xyz')
+  await expect(page.locator('.resultado-consulta')).toHaveCount(0)
+  await expect(consulta).toContainText('0 elementos de referencia')
+  await consulta.getByLabel('Buscar en la capa de referencia').fill('')
+  await page.getByLabel('Sede universitaria').selectOption('CAMPUS')
+  await expect(page.locator('.resultado-consulta')).toHaveCount(0)
+  await expect(consulta.getByLabel('Distancia máxima (metros)')).toHaveValue('100')
+})
+
+test('celular: consulta guiada accesible, sin desbordamiento y encuadre explícito', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 }); await page.goto('/')
+  await page.getByRole('button', { name: 'Explorar mapa' }).click()
+  const consulta = page.getByRole('region', { name: 'Consultar información de las capas' })
+  await consulta.getByRole('button', { name: 'Vías con techo' }).click()
+  await consulta.getByLabel('Cruzar con otra capa').check()
+  await expect(consulta.getByLabel('Capa de referencia', { exact: true })).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  await page.screenshot({ path: '../salidas/web/consulta-capas-panel-celular.png', fullPage: true })
+  await consulta.getByLabel('Cruzar con otra capa').uncheck()
+  await consulta.getByRole('button', { name: 'Encuadrar resultados' }).click()
+  await expect(page.getByLabel('Explorar el mapa')).not.toBeVisible()
+  await expect(page.locator('.consulta-mapa-aviso')).toContainText('coincidencias visibles')
+  await page.screenshot({ path: '../salidas/web/consulta-capas-celular.png', fullPage: true })
+})
+
+test('cruce por edificio: oficina de una facultad en edificio que cumple condiciones (fixture)', async ({ page }) => {
+  const fixture = structuredClone(raw)
+  const edificio = fixture.features.find(f => f.properties.capa === 'edificio' && f.properties.sede_id === fixture.features.find(f => f.properties.codigo === 'CU')!.properties.id)!
+  edificio.properties.ascensor = true
+  const entrada = fixture.features.find(f => f.properties.capa === 'punto_interes')!
+  const unidad = fixture.unidades.find(u => u.codigo === 'FICCT-SIS')!
+  fixture.features.push({ ...entrada, properties: { capa: 'ambiente', id: 900001, codigo: 'SOLO-FIXTURE', nombre: 'Oficina fixture', sede_id: entrada.properties.sede_id, edificio_id: edificio.properties.id, unidad_id: unidad.id, grupo_id: 10, tipo: 'OFICINA' } })
+  await page.route('**/datos/campus.json', route => route.fulfill({ json: fixture }))
+  await page.goto('/')
+  const consulta = page.getByRole('region', { name: 'Consultar información de las capas' })
+  await consulta.getByLabel('Capa de resultados').selectOption('ambiente')
+  const objetivo = consulta.getByRole('group', { name: 'Atributos de los resultados', exact: true })
+  await objetivo.getByRole('button', { name: 'Añadir condición' }).click()
+  await objetivo.getByLabel('Campo 1', { exact: true }).selectOption('facultad')
+  await objetivo.getByLabel('Valor 1', { exact: true }).selectOption('FICCT')
+  await consulta.getByLabel('Cruzar con otra capa').check()
+  await consulta.getByLabel('Capa de referencia', { exact: true }).selectOption('edificio')
+  await consulta.getByLabel('Relación entre capas').selectOption('edificio')
+  const referencia = consulta.getByRole('group', { name: 'Atributos de la capa de referencia' })
+  await referencia.getByRole('button', { name: 'Añadir condición' }).click()
+  await referencia.getByLabel('Campo 1', { exact: true }).selectOption('ascensor')
+  await referencia.getByLabel('Valor 1', { exact: true }).selectOption('true')
+  await expect(consulta.getByRole('status')).toHaveText('1 de 1 elementos coinciden')
+  await expect(page.locator('.resultado-consulta')).toHaveCount(1)
+  await referencia.getByLabel('Valor 1', { exact: true }).selectOption('false')
+  await expect(page.locator('.resultado-consulta')).toHaveCount(0)
+  await expect(consulta.getByRole('status')).toHaveText('0 de 1 elementos coinciden')
+})
