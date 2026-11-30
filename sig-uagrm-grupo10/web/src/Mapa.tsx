@@ -13,6 +13,7 @@ import type { LadoRuta } from './useRutas'
 interface Props {
   mirada?: Mirada | null;
   datos: Datos; sede: string; visibles: Set<Capa>; categorias: Set<string>
+  oficinasOcultas: ReadonlySet<number>
   seleccionado: Lugar | null; enfocar: number; onSelect: (lugar: Lugar) => void
   ruta?: RutaCalculada | null; origen?: Extremo | null; destino?: Extremo | null
   eligiendo?: LadoRuta | null; onElegirPunto?: (lon: number, lat: number) => void
@@ -47,19 +48,20 @@ function Recorrido({ ruta, origen, destino }: Pick<Props, 'ruta' | 'origen' | 'd
 
 function Encuadre({ polygon, seleccionado, selected, enfocar }: { polygon?: Elemento; seleccionado: Lugar | null; selected?: Elemento; enfocar: number }) {
   const map = useMap()
+  const geometriaSede = polygon?.geometry, geometriaSeleccion = seleccionado ? selected?.geometry : undefined
   useEffect(() => {
-    if (!polygon) return
-    const bounds = L.geoJSON(polygon).getBounds()
+    if (!geometriaSede) return
+    const bounds = L.geoJSON(geometriaSede).getBounds()
     if (!bounds.isValid()) return
     // Restringe la navegación al entorno de la sede elegida; los datos siguen sus polígonos reales.
     map.setMaxBounds(bounds.pad(0.65))
     map.fitBounds(bounds, { padding: [28, 28], maxZoom: 18, animate: false })
-  }, [map, polygon, enfocar])
+  }, [map, geometriaSede, enfocar])
   useEffect(() => {
-    if (!selected || !seleccionado) return
-    const bounds = L.geoJSON(selected).getBounds()
+    if (!geometriaSeleccion) return
+    const bounds = L.geoJSON(geometriaSeleccion).getBounds()
     if (bounds.isValid()) map.fitBounds(bounds, { padding: [60, 60], maxZoom: 19, animate: false })
-  }, [map, selected, seleccionado, enfocar])
+  }, [map, geometriaSeleccion, enfocar])
   useEffect(() => {
     const observer = new ResizeObserver(() => map.invalidateSize({ pan: false }))
     observer.observe(map.getContainer())
@@ -75,7 +77,7 @@ function estilo(feature?: Feature<Geometry, Lugar>): PathOptions {
   return { color: p?.color || 'currentColor', weight: p?.capa === 'via' ? 3 : 1.5, fillOpacity: 0.26 }
 }
 
-export default function Mapa({ datos, sede, visibles, categorias, seleccionado, enfocar, onSelect, ruta, origen, destino, eligiendo, onElegirPunto, mirada }: Props) {
+export default function Mapa({ datos, sede, visibles, categorias, oficinasOcultas, seleccionado, enfocar, onSelect, ruta, origen, destino, eligiendo, onElegirPunto, mirada }: Props) {
   const [tilesFallidos, setTilesFallidos] = useState(false)
   const [tilesCargados, setTilesCargados] = useState(false)
   const [tilesLentos, setTilesLentos] = useState(false)
@@ -88,10 +90,12 @@ export default function Mapa({ datos, sede, visibles, categorias, seleccionado, 
   const selected = seleccionado ? datos.features.find(f => f.properties.capa === seleccionado.capa && f.properties.id === seleccionado.id) : undefined
   const collection = useMemo(() => ({ type: 'FeatureCollection' as const, features: datos.features.filter(f => {
     const p = f.properties
-    return p.sede === sede && visibles.has(p.capa as Capa) && (p.capa !== 'ambiente' || categorias.has(p.categoria || 'sin_categoria'))
-  }) }), [datos, sede, visibles, categorias])
-  // GeoJSON es inmutable en React Leaflet: su key refleja los filtros, no cada selección.
-  const key = `${sede}:${[...visibles].sort().join(',')}:${[...categorias].sort().join(',')}:${eligiendo || ''}`
+    return p.sede === sede && visibles.has(p.capa as Capa) && (p.capa !== 'ambiente' || categorias.has(p.categoria || 'sin_categoria') && !oficinasOcultas.has(p.id))
+  }) }), [datos, sede, visibles, categorias, oficinasOcultas])
+  // React Leaflet no vuelve a cargar data en GeoJSON. La key debe incluir también
+  // cambios reales de geometría/atributos, no solo cambios de filtros.
+  const contenido = useMemo(() => JSON.stringify(collection), [collection])
+  const key = `${eligiendo || ''}:${contenido}`
   const enlace = (feature: Feature<Geometry, Lugar>, layer: Layer) => {
     const p = feature.properties
     const label = document.createElement('span')
@@ -124,7 +128,7 @@ export default function Mapa({ datos, sede, visibles, categorias, seleccionado, 
         eventHandlers={{ tileerror: () => setTilesFallidos(true), loading: () => { setTilesLentos(false); setTilesCargados(false) }, load: () => setTilesCargados(true) }} />
       <GeoJSON key={key} data={collection} style={estilo} onEachFeature={enlace}
         pointToLayer={(f, latlng) => L.circleMarker(latlng, { radius: 7, color: f.properties.color || 'currentColor', fillOpacity: 0.9, weight: 3 })} />
-      {selected && seleccionado?.sede === sede && visibles.has(selected.properties.capa as Capa) && <GeoJSON key={`seleccion:${selected.properties.capa}:${selected.properties.id}`} data={selected}
+      {selected && collection.features.includes(selected) && <GeoJSON key={`seleccion:${JSON.stringify(selected)}`} data={selected}
         interactive={false} style={{ className: 'elemento-seleccionado', weight: 4, fillOpacity: 0.15 }}
         pointToLayer={(_, ll) => L.circleMarker(ll, { className: 'elemento-seleccionado', radius: 13, weight: 4, fillOpacity: 0.12 })} />}
       <Encuadre polygon={polygon} seleccionado={seleccionado} selected={selected} enfocar={enfocar} />

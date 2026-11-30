@@ -1,11 +1,12 @@
 {
   "proyecto": "MapDir",
-  "fecha_utc": "2026-11-29T15:30:42.934Z",
+  "fecha_utc": "2026-11-30T02:16:54.245Z",
   "sitio": "https://sig-uagrm-grupo10.pages.dev",
   "auth_real": true,
   "anon_y_grupo9_protegidos": true,
   "guardado_grupo10": true,
   "storage_subida_ficha_lectura": true,
+  "oficinas_preexistentes_carrera_comprobada": 0,
   "formulario_gps_y_rechazo_externo_sin_escritura": true,
   "navegador_login_calidad_logout": true,
   "limpieza_foto_y_archivo": true

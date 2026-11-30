@@ -1,0 +1,40 @@
+{
+  "fecha_local": "2026-11-29",
+  "version": "0.5.0",
+  "commit_codigo_local": "4c38253",
+  "sitio": "https://sig-uagrm-grupo10.pages.dev/",
+  "despliegue": "https://e4b60b4d.sig-uagrm-grupo10.pages.dev/",
+  "pruebas_datos": 63,
+  "lint": true,
+  "typescript": true,
+  "build_y_paquete": true,
+  "archivos_paquete": 23,
+  "recorridos_visor": 13,
+  "recorridos_administracion_controlada": 3,
+  "recorridos_sincronizacion_controlada": 2,
+  "recorridos_https_publicado": 2,
+  "administracion_real": "verificacion-admin-real.json",
+  "auditoria_npm_vulnerabilidades": 0,
+  "originales_sha256_preservados": 40,
+  "oficinas_reales_ultima_consulta_anonima": 0,
+  "oficinas_ficticias_creadas_en_mapdir": 0,
+  "cambios_esquema_o_migraciones": false,
+  "comprobado": [
+    "Filtros de texto, facultad y verificacion cambian los puntos del mapa sin iniciar sesion.",
+    "El directorio combina texto, facultad, sede, GPS, verificacion y correo; las palabras pueden estar en distintos campos.",
+    "Las altas de otro usuario aparecen despues del intervalo real de 30 segundos.",
+    "Las correcciones de coordenadas y atributos actualizan marcador y ficha; las bajas desaparecen del mapa y del directorio.",
+    "Las consultas conservan filtros, sede y encuadre de los elementos sin cambios.",
+    "Los fallos y consultas que superan 20 segundos conservan la ultima lectura; las respuestas vencidas no restauran datos anteriores.",
+    "La administracion pausa la consulta automatica durante un borrador y la reanuda al volver a la consulta publica.",
+    "Los ambientes que no son oficinas del Grupo 10 no se cuentan como direcciones de carrera.",
+    "Mover un punto en el editor avanzado borra la verificacion anterior.",
+    "HTTPS publicado verifica version 0.5.0, filtros del mapa, actualizacion manual sin perder filtros, directorio, CSP, instalacion y lectura sin conexion.",
+    "La cuenta real verifica Auth, RLS, guardado autorizado de atributos, Storage con limpieza, acceso al formulario GPS y rechazo de puntos externos sin enviar escrituras de oficinas."
+  ],
+  "limites": [
+    "Los casos positivos de oficinas usan respuestas controladas. No se insertaron ubicaciones ficticias en la base compartida.",
+    "La actualizacion periodica requiere conexion y una pagina visible; la copia local se identifica como lectura sin sincronizacion.",
+    "El levantamiento de oficinas y la comprobacion fisica de GPS y brujula siguen siendo tareas de campo."
+  ]
+}

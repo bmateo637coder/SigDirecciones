@@ -4,6 +4,8 @@ Repositorio compartido del proyecto de Sistemas de Información Geográfica para
 
 **Aplicación actual:** [Mapa UAGRM](https://sig-uagrm-grupo10.pages.dev/).
 
+La consulta pública permite filtrar oficinas en el mapa y carreras en el directorio. Con conexión, recibe los cambios del equipo automáticamente cada 30 segundos y al volver a la página. Ver [filtros y actualización de datos](sig-uagrm-grupo10/plan/filtros-y-actualizacion-publica.md).
+
 ## Qué carpeta usar
 
 - **`sig-uagrm-grupo10/`**: proyecto vigente. Contiene la web, el esquema SQL, scripts ETL, capas originales, documentación y pruebas.

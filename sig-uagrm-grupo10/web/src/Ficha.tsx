@@ -12,7 +12,7 @@ function Imagen({ src, alt }: { src: string; alt: string }) {
   const [fallo, setFallo] = useState(false)
   return fallo ? <p className="foto-fallida">La foto no está disponible.</p> : <img src={src} alt={alt} loading="lazy" onError={() => setFallo(true)} />
 }
-export default function Ficha({ lugar, cerrar, reenfocar, comoLlegar }: { lugar: Lugar; cerrar: () => void; reenfocar: () => void; comoLlegar: () => void }) {
+export default function Ficha({ lugar, cerrar, reenfocar, comoLlegar, oficinas = [], verOficina }: { lugar: Lugar; cerrar: () => void; reenfocar: () => void; comoLlegar: () => void; oficinas?: Lugar[]; verOficina?: (lugar: Lugar) => void }) {
   const title = useRef<HTMLHeadingElement>(null)
   useEffect(() => { title.current?.focus({ preventScroll: true }) }, [lugar.id, lugar.capa])
   const verificado = typeof lugar.verificado_en === 'string' && Boolean(lugar.verificado_en)
@@ -26,8 +26,9 @@ export default function Ficha({ lugar, cerrar, reenfocar, comoLlegar }: { lugar:
     <span className="codigo">{lugar.codigo}</span>
     <h2 ref={title} tabIndex={-1}>{lugar.nombre || texto(lugar.tipo_nombre) || lugar.codigo}</h2>
     <p className="tipo-lugar">{texto(lugar.tipo_nombre) || (office ? 'Unidad académica' : lugar.capa === 'edificio' ? 'Edificio universitario' : lugar.tipo || 'Infraestructura universitaria')}</p>
-    <div className={`estado ${verificado ? 'verificado' : ''}`}>{verificado ? <Check size={15} /> : <span className="punto" />}{office ? 'Ubicación pendiente' : verificado ? `Verificado en campo · ${lugar.verificado_en}` : 'Sin verificar en campo'}</div>
-    {office && <p className="nota-ficha">Ubicación de la oficina pendiente de levantamiento. Esta carrera no tiene un punto en el mapa.</p>}
+    <div className={`estado ${verificado ? 'verificado' : ''}`}>{verificado ? <Check size={15} /> : <span className="punto" />}{office ? oficinas.length ? `${oficinas.length} oficinas con GPS` : 'Ubicación pendiente' : verificado ? `Verificado en campo · ${lugar.verificado_en}` : 'Sin verificar en campo'}</div>
+    {office && (oficinas.length ? <div className="carrera-mapa">{oficinas.map(o => <button key={o.id} className="boton-principal" onClick={() => verOficina?.(o)}>Ver oficina en el mapa · {o.codigo}</button>)}</div>
+      : <p className="nota-ficha">Ubicación de la oficina pendiente de levantamiento. Esta carrera no tiene un punto en el mapa.</p>)}
     <dl className="datos-ficha">
       <Dato label="Sede" value={lugar.sede_nombre || lugar.sede} />
       <Dato label="Unidad" value={lugar.unidad_nombre} />

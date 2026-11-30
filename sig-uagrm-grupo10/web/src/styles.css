@@ -1168,6 +1168,15 @@ details[open]>summary::after{
 .guardado-gps{padding:14px;background:#e1f3e7;color:#124a32;border-radius:8px}
 .aviso-gps{padding:14px;background:#fff1e6;border:1px solid #bf672e;border-radius:8px}
 .version-app{font-size:.8rem;white-space:nowrap}
+.datos-vivos{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 18px;background:#f2f6f3;border-bottom:1px solid var(--borde);font-size:.8rem;flex-shrink:0}
+.datos-vivos button{white-space:nowrap;text-decoration:underline;min-height:40px}
+.datos-vivos span{min-width:0}
+.filtros-oficinas{margin-top:22px;padding-top:18px;border-top:1px solid var(--borde)}
+.filtros-oficinas h2{font-size:1rem;font-weight:700}
+.filtros-oficinas p{font-size:.8125rem;line-height:1.5;margin:9px 0;color:var(--suave)}
+.filtros-oficinas label{display:block;margin-top:12px;font-size:.8125rem;font-weight:600}
+.filtros-oficinas input,.filtros-oficinas select{display:block;width:100%;min-width:0;min-height:44px;margin-top:6px;padding:8px;border:1px solid #bacbc4;border-radius:7px;background:white;font-size:.8125rem;font-weight:400}
+@media(max-width:760px){.datos-vivos{padding:2px 12px;font-size:.72rem;gap:8px}.datos-vivos button{white-space:normal;max-width:85px;min-width:70px}.barra-admin p{overflow-wrap:anywhere}}
 @media(max-width:760px){.carreras-gps{grid-template-columns:1fr}.admin-secciones button{min-width:120px}.registro-gps{padding:16px}.seleccion-gps{padding:10px}.acciones-gps{padding-bottom:env(safe-area-inset-bottom,10px)}}
 .punto-editor { background: #123b35; border: 3px solid white; color: white; border-radius: 50%; display: grid; place-items: center; font-size: 25px; box-shadow: 0 1px 8px #0005; }
 @media (max-width: 1000px) { .cabecera-lugar { display: none; } .navegacion { gap: 0; } }

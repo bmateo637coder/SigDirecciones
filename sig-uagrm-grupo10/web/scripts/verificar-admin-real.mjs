@@ -83,10 +83,18 @@ try {
   await expect(registro.locator('.carreras-gps button')).toHaveCount(4)
   await page.screenshot({ path: '../salidas/web/admin-ficct-real-v040.png', mask: [page.locator('.barra-admin p')] })
   await registro.getByRole('button', { name: /FICCT-SIS/ }).click()
-  await expect(registro.getByLabel('Latitud GPS')).toHaveValue('')
-  await expect(registro.getByLabel('Longitud GPS')).toHaveValue('')
+  const existentes = await anon.from('ambiente').select('id').eq('unidad_id', unidad.data.id).eq('grupo_id', 10)
+  exigir(!existentes.error, 'No se pudo consultar el avance real de oficinas.')
+  evidencia.oficinas_preexistentes_carrera_comprobada = existentes.data.length
+  if (existentes.data.length === 0) {
+    await expect(registro.getByLabel('Latitud GPS')).toHaveValue('')
+    await expect(registro.getByLabel('Longitud GPS')).toHaveValue('')
+  } else {
+    await expect(registro.getByLabel('Latitud GPS')).not.toHaveValue('')
+    await expect(registro.getByLabel('Longitud GPS')).not.toHaveValue('')
+  }
   let intentosRegistro = 0
-  page.on('request', r => { if (r.method() === 'POST' && new URL(r.url()).pathname === '/rest/v1/ambiente') intentosRegistro++ })
+  page.on('request', r => { if (['POST', 'PATCH'].includes(r.method()) && new URL(r.url()).pathname === '/rest/v1/ambiente') intentosRegistro++ })
   await registro.getByLabel('Latitud GPS').fill('0')
   await registro.getByLabel('Longitud GPS').fill('0')
   await registro.getByRole('button', { name: 'Guardar ubicación' }).click()

@@ -124,6 +124,8 @@ Se comprobó la respuesta pública HTTPS y las cabeceras del despliegue. Queda p
 
 ## Estado verificable
 
+Consulta pública 0.5.0 (29/11/2026): publicada en https://e4b60b4d.sig-uagrm-grupo10.pages.dev/ y en el enlace habitual. Incluye filtros de oficinas en el mapa y actualización automática de MapDir cada 30 segundos, conservando filtros y encuadre. Ver [funcionamiento y revisión](filtros-y-actualizacion-publica.md) y `verificacion-consulta-publica.json` para la evidencia de esta actualización.
+
 Interfaz GPS 0.4.0 (29/11/2026): publicada en https://8103bb8c.sig-uagrm-grupo10.pages.dev/ y en el enlace estable. La administración abre la selección de facultad y carrera, con botones explícitos para registrar o editar oficinas. Ver [corrección de interfaz](correccion-interfaz-gps.md) y `verificacion-interfaz-gps.json` para las comprobaciones de esta actualización.
 
 Actualización 29/11/2026: registro de oficinas GPS y filtros públicos publicados en https://02176fdc.sig-uagrm-grupo10.pages.dev/. Ver [guía y validación](registro-gps-y-filtros.md). Pasaron las comprobaciones HTTPS y la administración real después de publicar.

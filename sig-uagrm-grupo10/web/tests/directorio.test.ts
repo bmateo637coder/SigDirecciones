@@ -1,12 +1,31 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { preparar, type Datos } from '../src/modelo'
-import { carrerasDirectorio, filtrarCarreras, type Ubicacion } from '../src/directorio'
+import { carrerasDirectorio, filtrarCarreras, filtrarOficinas, type Ubicacion } from '../src/directorio'
 
 const datos = preparar(JSON.parse(readFileSync(new URL('../public/datos/campus.json', import.meta.url), 'utf8')) as Datos)
 const refs: Ubicacion[] = JSON.parse(readFileSync(new URL('../public/datos/ubicaciones.json', import.meta.url), 'utf8')).ubicaciones
 
 describe('directorio de carreras', () => {
+  it('un aula u otro ambiente de una carrera no se presenta como su oficina de dirección', () => {
+    const copia = structuredClone(datos), carrera = copia.unidades.find(u => u.codigo === 'FICCT-SIS')!
+    copia.features.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [0, 0] }, properties: {
+      id: 999, codigo: 'AULA-SOLO-PRUEBA', capa: 'ambiente', tipo: 'AULA', grupo_id: 7, unidad_id: carrera.id, sede: 'CU',
+    } })
+    expect(carrerasDirectorio(copia, refs).find(c => c.unidad.id === carrera.id)?.ambientes).toHaveLength(0)
+  })
+  it('combina palabras y no busca el teléfono de una oficina descartada por verificación', () => {
+    const copia = structuredClone(datos), carrera = copia.unidades.find(u => u.codigo === 'FICCT-SIS')!
+    for (const [id, telefono, verificada] of [[998, '777001122', true], [999, '777998877', false]] as const) {
+      copia.features.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [0, 0] }, properties: {
+        id, codigo: `FIXTURE-${id}`, capa: 'ambiente', grupo_id: 10, tipo: 'OFICINA', unidad_id: carrera.id, sede: 'CU', telefono, verificado_en: verificada ? '2026-11-29' : null,
+      } })
+    }
+    const listado = carrerasDirectorio(copia, refs)
+    expect(filtrarCarreras(listado, 'FICCT sistemas 777998877', '', { ubicacion: 'verificada' })).toHaveLength(0)
+    expect(filtrarCarreras(listado, 'FICCT sistemas 777001122', '', { ubicacion: 'verificada' })).toHaveLength(1)
+    expect(filtrarOficinas(listado, '777001122 sistemas', 'FICCT').map(f => f.properties.id)).toEqual([998])
+  })
   it('incluye 98 carreras, 18 facultades y conserva las localidades sin puntos inventados', () => {
     const listado = carrerasDirectorio(datos, refs)
     expect(listado).toHaveLength(98)
@@ -29,7 +48,7 @@ describe('directorio de carreras', () => {
     const copia = structuredClone(datos)
     const carrera = copia.unidades.find(u => u.codigo === 'FICCT-SIS')!
     copia.features.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [-63.19, -17.77] },
-      properties: { id: 999, codigo: 'PRUEBA-DIR', nombre: 'Solo fixture', capa: 'ambiente', unidad_id: carrera.id, sede: 'CU' } })
+      properties: { id: 999, codigo: 'PRUEBA-DIR', nombre: 'Solo fixture', capa: 'ambiente', grupo_id: 10, tipo: 'OFICINA', unidad_id: carrera.id, sede: 'CU' } })
     const listado = carrerasDirectorio(copia, refs)
     expect(listado.find(c => c.unidad.codigo === 'FICCT-SIS')?.ambientes).toHaveLength(1)
     expect(listado.find(c => c.unidad.codigo === 'FICCT-INF')?.ambientes).toHaveLength(0)
@@ -39,7 +58,7 @@ describe('directorio de carreras', () => {
     const copia = structuredClone(datos)
     const carrera = copia.unidades.find(u => u.codigo === 'FICCT-SIS')!
     carrera.correo = 'direccion@ejemplo.invalid'
-    copia.features.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [-63.19, -17.77] }, properties: { id: 999, codigo: 'FIXTURE-DIR', nombre: 'Solo fixture', capa: 'ambiente', unidad_id: carrera.id, sede: 'CU', verificado_en: '2026-11-29', telefono: '777001122', horario: 'Lunes por la tarde' } })
+    copia.features.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [-63.19, -17.77] }, properties: { id: 999, codigo: 'FIXTURE-DIR', nombre: 'Solo fixture', capa: 'ambiente', grupo_id: 10, tipo: 'OFICINA', unidad_id: carrera.id, sede: 'CU', verificado_en: '2026-11-29', telefono: '777001122', horario: 'Lunes por la tarde' } })
     const listado = carrerasDirectorio(copia, refs)
     expect(filtrarCarreras(listado, '777001122', 'FICCT', { sede: 'CU', ubicacion: 'verificada', contacto: 'correo' }).map(c => c.unidad.codigo)).toEqual(['FICCT-SIS'])
     expect(filtrarCarreras(listado, '', '', { ubicacion: 'sin' })).toHaveLength(97)

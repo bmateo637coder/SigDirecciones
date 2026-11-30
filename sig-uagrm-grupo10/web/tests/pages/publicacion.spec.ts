@@ -32,6 +32,17 @@ test('Pages: cabeceras, búsqueda, directorio y recursos de instalación bajo CS
   expect(headers['content-security-policy']).toContain("script-src 'self'")
   await abrirMapa(page)
   if (process.env.SIG_REQUIERE_SUPABASE === '1') await expect(page.getByText('Conectado a Supabase', { exact: true })).toBeVisible()
+  await expect(page.getByText('Versión 0.5.0', { exact: true })).toBeVisible()
+  const filtrosOficinas = page.getByRole('region', { name: 'Filtrar oficinas en el mapa' })
+  await filtrosOficinas.getByLabel('Facultad de las oficinas').selectOption('FICCT')
+  await filtrosOficinas.getByLabel('Buscar oficina').fill('sistemas')
+  if (process.env.SIG_REQUIERE_SUPABASE === '1') {
+    await page.getByRole('button', { name: 'Actualizar datos', exact: true }).click()
+    await expect(page.getByLabel('Actualización de datos públicos')).toContainText('Última consulta', { timeout: 25000 })
+    await expect(filtrosOficinas.getByLabel('Facultad de las oficinas')).toHaveValue('FICCT')
+    await expect(filtrosOficinas.getByLabel('Buscar oficina')).toHaveValue('sistemas')
+  }
+  await filtrosOficinas.getByRole('button', { name: 'Limpiar filtros de oficinas' }).click()
   await page.getByLabel('¿Dónde queda…?').fill('CU-E001')
   await page.getByRole('button', { name: /CU-E001 · CU/ }).click()
   await expect(page.getByRole('complementary', { name: 'Ficha del lugar' })).toContainText('CU-E001')

@@ -5,7 +5,7 @@ export type Capa = typeof capas[number]
 export type CapaLugar = Capa | 'unidad'
 export const titulos: Record<Capa, string> = {
   sede: 'Límites de sede', edificio: 'Edificios', area: 'Áreas y espacios',
-  via: 'Vías peatonales e internas', ambiente: 'Ambientes', punto_interes: 'Puntos de interés',
+  via: 'Vías peatonales e internas', ambiente: 'Oficinas de carrera y ambientes', punto_interes: 'Puntos de interés',
 }
 export interface Foto { id: number; ruta: string; tipo: string; principal: boolean; descripcion?: string | null }
 export interface Lugar {

@@ -8,6 +8,10 @@ import Buscador from './Buscador'
 import { useRutas, type LadoRuta } from './useRutas'
 import type { Mirada } from './PanelApuntar'
 import Pwa from './Pwa'
+import { carrerasDirectorio, filtrarOficinas, filtroInicial } from './directorio'
+import FiltrosOficinas from './FiltrosOficinas'
+import { useSincronizacion } from './useSincronizacion'
+import { reconciliarDatos } from './sincronizacion'
 
 const Mapa = lazy(() => import('./Mapa'))
 const Directorio = lazy(() => import('./PaginaDirectorio'))
@@ -25,8 +29,18 @@ function Contenido({ datos, recargar, onDatos }: { datos: Datos; recargar: () =>
   const limpiarRuta = rutas.limpiar
   const [sede, setSede] = useState('CU')
   const [visibles, setVisibles] = useState(iniciales)
-  const [categorias, setCategorias] = useState(() => new Set(datos.leyenda.filter(l => l.capa === 'ambiente').map(l => l.categoria)))
-  const [seleccionado, setSeleccionado] = useState<Lugar | null>(null)
+  const [categoriasOcultas, setCategoriasOcultas] = useState(() => new Set<string>())
+  const [seleccion, setSeleccionado] = useState<Lugar | null>(null)
+  const seleccionado = seleccion ? (seleccion.capa === 'unidad' ? datos.unidades.find(u => u.id === seleccion.id)
+    : datos.features.find(f => f.properties.capa === seleccion.capa && f.properties.id === seleccion.id)?.properties) || null : null
+  const [filtroOficinas, setFiltroOficinas] = useState({ ...filtroInicial })
+  const sincronizacion = useSincronizacion(datos, onDatos, vista === 'admin')
+  const carreras = useMemo(() => carrerasDirectorio(datos, []), [datos])
+  const oficinas = useMemo(() => filtrarOficinas(carreras, filtroOficinas.texto, filtroOficinas.facultad, { ubicacion: filtroOficinas.verificacion }), [carreras, filtroOficinas])
+  const oficinasOcultas = useMemo(() => {
+    const permitidas = new Set(oficinas.map(f => f.properties.id))
+    return new Set(carreras.flatMap(c => c.ambientes).filter(f => !permitidas.has(f.properties.id)).map(f => f.properties.id))
+  }, [carreras, oficinas])
   const [enfocar, setEnfocar] = useState(0)
   const [panel, setPanel] = useState(false)
   const [anuncio, setAnuncio] = useState('')
@@ -36,13 +50,17 @@ function Contenido({ datos, recargar, onDatos }: { datos: Datos; recargar: () =>
   const counts = useMemo(() => Object.fromEntries(capas.map(c => [c, presentes.filter(f => f.properties.capa === c).length])) as Record<Capa, number>, [presentes])
   const catalogos = datos.leyenda.filter(l => presentes.some(f => f.properties.capa === l.capa && f.properties.tipo === l.tipo))
   const categoriasAmbiente = [...new Set(datos.leyenda.filter(l => l.capa === 'ambiente').map(l => l.categoria))]
+  const categorias = useMemo(() => new Set(datos.leyenda.filter(l => l.capa === 'ambiente' && !categoriasOcultas.has(l.categoria)).map(l => l.categoria)), [datos.leyenda, categoriasOcultas])
+  const oficinasDeSede = carreras.flatMap(c => c.ambientes).filter(f => f.properties.sede === sede)
+  const oficinasMostradas = oficinas.filter(f => f.properties.sede === sede && categorias.has(f.properties.categoria || 'sin_categoria'))
   const seleccionar = useCallback((lugar: Lugar) => {
     const actual = datos.features.find(f => f.properties.id === lugar.id && f.properties.capa === lugar.capa)?.properties || lugar
     setVista('mapa')
     setSeleccionado({ ...actual })
     if (actual.sede && actual.sede !== sede) { limpiarRuta(); setSede(actual.sede) }
     if (actual.capa !== 'unidad') setVisibles(previous => new Set([...previous, actual.capa as Capa]))
-    if (actual.categoria && actual.capa === 'ambiente') setCategorias(previous => new Set([...previous, actual.categoria!]))
+    if (actual.categoria && actual.capa === 'ambiente') setCategoriasOcultas(previous => { const next = new Set(previous); next.delete(actual.categoria!); return next })
+    if (actual.capa === 'ambiente') setFiltroOficinas({ ...filtroInicial })
     setPanel(false)
   }, [datos, sede, limpiarRuta])
   const elegir = (r: Resultado) => {
@@ -74,6 +92,10 @@ function Contenido({ datos, recargar, onDatos }: { datos: Datos; recargar: () =>
       <span className="etiqueta-proyecto">Proyecto SIG <span>2026</span></span>
     </header>
     <Pwa />
+    {conectado && vista !== 'admin' && <div className="datos-vivos" aria-label="Actualización de datos públicos">
+      <span role="status">{sincronizacion.error || (sincronizacion.ocupado ? 'Consultando cambios…' : `Actualización automática cada 30 s · Última consulta: ${new Date(sincronizacion.consultado).toLocaleTimeString('es-BO')}`)}</span>
+      <button disabled={sincronizacion.ocupado} onClick={() => void sincronizacion.actualizar()}>Actualizar datos</button>
+    </div>}
     {remoto && datos.meta.origen.startsWith('Copia') && <p className="estado-pwa" role="status">{datos.meta.origen} · {datos.meta.generado_en}. Solo lectura; rutas y búsqueda locales. <button onClick={recargar}>Reconectar a Supabase</button></p>}
     {vista === 'admin' && <Suspense fallback={<main className="cargando">Cargando administración…</main>}><Admin datos={datos} onDatos={onDatos} /></Suspense>}
     {vista === 'directorio' && <Suspense fallback={<main className="cargando" role="status">Cargando directorio…</main>}><Directorio datos={datos} verMapa={seleccionar} /></Suspense>}
@@ -86,10 +108,14 @@ function Contenido({ datos, recargar, onDatos }: { datos: Datos; recargar: () =>
         <div className="panel-intro"><span className="eyebrow">Universidad Autónoma Gabriel René Moreno</span><h1>Encuentra tu lugar<br />en la UAGRM<span>.</span></h1><p>Explora las sedes y conoce sus espacios.</p></div>
         <Buscador datos={datos} elegir={elegir} />
         <div className="selector-sede"><label htmlFor="sede">Sede universitaria</label><div className="select-wrap"><MapPin size={18} /><select id="sede" value={sede} onChange={e => { limpiarRuta(); setSede(e.target.value); setSeleccionado(null); setAnuncio(`Sede seleccionada: ${e.target.selectedOptions[0].text}`) }}>{sedes.map(s => <option key={s.properties.codigo} value={s.properties.codigo}>{s.properties.nombre}</option>)}</select><ChevronDown size={17} /></div></div>
+        <FiltrosOficinas filtro={filtroOficinas} cambiar={f => { setFiltroOficinas(f); setSeleccionado(null) }}
+          facultades={datos.unidades.filter(u => u.tipo === 'facultad').sort((a, b) => String(a.nombre).localeCompare(String(b.nombre), 'es'))}
+          cantidad={oficinasMostradas.length} total={oficinasDeSede.length} capaActiva={visibles.has('ambiente')}
+          activar={() => { setVisibles(v => new Set([...v, 'ambiente'])); setCategoriasOcultas(new Set()) }} directorio={() => { setVista('directorio'); setPanel(false); setSeleccionado(null) }} />
         <div className="separador" />
         <section className="capas"><div className="titulo-seccion"><h2><Layers3 size={18} />Capas del mapa</h2><button className="texto-boton" onClick={() => setVisibles(new Set(visibles.size ? [] : capas))}>{visibles.size ? 'Ocultar todas' : 'Mostrar todas'}</button></div>
           {capas.map(c => <label className="control-capa" key={c}><input type="checkbox" checked={visibles.has(c)} onChange={() => toggle(c)} /><span>{titulos[c]}</span><span className="contador">{counts[c]}</span></label>)}
-          {counts.ambiente > 0 && <details className="categorias"><summary>Categorías de ambientes</summary>{categoriasAmbiente.map(c => <label className="control-capa" key={c}><input type="checkbox" checked={categorias.has(c)} onChange={() => setCategorias(previous => { const n = new Set(previous); if (n.has(c)) n.delete(c); else n.add(c); return n })} /><span>{c.replaceAll('_', ' ')}</span></label>)}</details>}
+          {counts.ambiente > 0 && <details className="categorias"><summary>Categorías de ambientes</summary>{categoriasAmbiente.map(c => <label className="control-capa" key={c}><input type="checkbox" checked={categorias.has(c)} onChange={() => setCategoriasOcultas(previous => { const n = new Set(previous); if (n.has(c)) n.delete(c); else n.add(c); return n })} /><span>{c.replaceAll('_', ' ')}</span></label>)}</details>}
         </section>
         <details className="leyenda" open><summary>Leyenda de esta sede</summary><div className="leyenda-items">
           {visibles.has('sede') && <div className="leyenda-item"><span className="muestra-sede" />Límite de sede</div>}
@@ -97,24 +123,25 @@ function Contenido({ datos, recargar, onDatos }: { datos: Datos; recargar: () =>
           {catalogos.filter(l => visibles.has(l.capa) && (l.capa !== 'ambiente' || categorias.has(l.categoria))).map(l => <div key={`${l.capa}:${l.tipo}`} className="leyenda-item"><span style={{ color: l.color }}><Icono nombre={l.icono} size={16} /></span>{l.nombre}</div>)}
           {visibles.size === 0 && <p className="texto-suave">Activa una capa para ver su leyenda.</p>}
         </div></details>
-        <div className="nota-levantamiento"><span className="nota-icono"><MapPin size={19} /></span><div><strong>Oficinas por levantar</strong><p>Las {datos.unidades.filter(u => u.tipo === 'carrera').length} carreras están disponibles en la búsqueda. Sus oficinas aparecerán a medida que se levanten sus ubicaciones.</p></div></div>
-        <div className="fuente-datos"><span><span className="punto" />{conectado ? 'Conectado a Supabase' : 'Vista local · datos validados'}</span><button className="icon-button" onClick={recargar} aria-label="Actualizar datos"><RefreshCw size={16} /></button></div>
+        <div className="nota-levantamiento"><span className="nota-icono"><MapPin size={19} /></span><div><strong>Avance de ubicaciones</strong><p>{carreras.filter(c => c.ambientes.length > 0).length} de {carreras.length} carreras tienen una oficina GPS registrada. Las demás siguen disponibles en el directorio.</p></div></div>
+        <div className="fuente-datos"><span><span className="punto" />{conectado ? 'Conectado a Supabase' : 'Vista local · datos validados'}</span>{!conectado && <button className="icon-button" onClick={recargar} aria-label="Actualizar copia local"><RefreshCw size={16} /></button>}</div>
         </>}
       </aside>
       <div className="mapa-espacio"><Suspense fallback={<div className="cargando" role="status">Preparando el mapa…</div>}><Mapa datos={datos} sede={sede} visibles={visibles} categorias={categorias} seleccionado={seleccionado} enfocar={enfocar} onSelect={seleccionar}
-        mirada={mirada} ruta={rutas.estado.resultado} origen={rutas.estado.origen} destino={rutas.estado.destino} eligiendo={rutas.estado.eligiendo} onElegirPunto={(lon, lat) => {
+        oficinasOcultas={oficinasOcultas} mirada={mirada} ruta={rutas.estado.resultado} origen={rutas.estado.origen} destino={rutas.estado.destino} eligiendo={rutas.estado.eligiendo} onElegirPunto={(lon, lat) => {
           const lado = rutas.estado.eligiendo
           if (lado) { rutas.establecer(lado, { lon, lat, nombre: `${lado === 'origen' ? 'Origen' : 'Destino'} elegido en el mapa`, sede }); setPanel(true); setAnuncio(`${lado} seleccionado en el mapa`) }
         }} /></Suspense>
         {rutas.estado.eligiendo && <div className="instruccion-mapa" role="status">Selecciona el {rutas.estado.eligiendo} con un clic en el mapa.<button className="icon-button" aria-label="Cancelar selección de punto" onClick={() => { rutas.editar({ eligiendo: null }); setPanel(true) }}><X size={18} /></button></div>}
         <button className="centrar-sede" onClick={() => { setSeleccionado(null); setEnfocar(n => n + 1); setAnuncio('Mapa centrado en la sede') }}><MapPin size={17} />Centrar sede</button>
-        <div className="resumen-mapa"><span><Building2 size={17} /><strong>{counts.edificio}</strong> edificios</span><span><Layers3 size={17} /><strong>{counts.area}</strong> espacios</span><span className="resumen-detalle">Selecciona un lugar para ver su ficha</span></div>
+        <div className="resumen-mapa"><span><Building2 size={17} /><strong>{counts.edificio}</strong> edificios</span><span><MapPin size={17} /><strong>{visibles.has('ambiente') ? oficinasMostradas.length : 0}</strong> oficinas GPS</span><span className="resumen-detalle">Selecciona un lugar para ver su ficha</span></div>
       </div>
       {seleccionado && <Ficha key={`${seleccionado.capa}:${seleccionado.id}`} lugar={seleccionado} cerrar={() => {
         setSeleccionado(null)
         if (window.matchMedia('(max-width: 760px)').matches) panelButton.current?.focus()
         else document.getElementById('buscar')?.focus()
-      }} reenfocar={() => setEnfocar(n => n + 1)} comoLlegar={() => void comoLlegar()} />}
+      }} reenfocar={() => setEnfocar(n => n + 1)} comoLlegar={() => void comoLlegar()}
+        oficinas={carreras.find(c => c.unidad.id === seleccionado.id && seleccionado.capa === 'unidad')?.ambientes.map(a => a.properties)} verOficina={seleccionar} />}
       <p className="sr-only" role="status">{anuncio}</p>
     </main>
     <footer className="pie"><span>SIG UAGRM · INF442-SA</span><span>{conectado ? 'Lectura pública de la base' : 'Copia local · 15 vías pendientes de revisión cartográfica'}</span></footer>
@@ -125,6 +152,7 @@ export default function App() {
   const [datos, setDatos] = useState<Datos | null>(null)
   const [error, setError] = useState('')
   const [revision, setRevision] = useState(0)
+  const actualizarDatos = useCallback((nuevos: Datos) => setDatos(prev => prev ? reconciliarDatos(prev, nuevos) : nuevos), [])
   useEffect(() => {
     const controller = new AbortController()
     const limite = setTimeout(() => {
@@ -143,5 +171,5 @@ export default function App() {
   const abrirCopia = async () => { try { setDatos(await cargarCopia()); setError('') } catch (e) { setError(e instanceof Error ? e.message : 'No hay copia disponible.') } }
   if (error) return <main className="pantalla-estado"><MapPin size={42} /><h1>No pudimos abrir el mapa</h1><p role="alert">{error}</p><button className="boton-principal" onClick={recargar}>Volver a intentar</button>{remoto && <button className="boton-secundario" onClick={() => void abrirCopia()}>Abrir copia pública de lectura</button>}</main>
   if (!datos) return <main className="pantalla-estado" aria-busy="true"><div className="spinner" /><h1>Cargando el mapa de la UAGRM</h1><p>Preparando sedes y capas universitarias…</p></main>
-  return <Contenido datos={datos} recargar={recargar} onDatos={setDatos} />
+  return <Contenido datos={datos} recargar={recargar} onDatos={actualizarDatos} />
 }

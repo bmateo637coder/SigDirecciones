@@ -70,6 +70,8 @@ test('Auth → unidad → ambiente rechazado → foto → calidad → cerrar ses
   await page.getByRole('button', { name: 'Marcar verificado hoy' }).click()
   await expect(page.locator('.mapa-editor')).toBeVisible()
   await page.locator('.mapa-editor').click({ position: { x: 200, y: 100 } })
+  await expect(page.getByLabel('Verificado en campo', { exact: true })).toHaveValue('')
+  await page.getByRole('button', { name: 'Marcar verificado hoy' }).click()
   await page.getByRole('button', { name: 'Guardar cambios' }).click()
   await expect(page.getByRole('alert')).toContainText('tolerancia máxima es 10 m')
   expect(escrituras.find(e => e.tabla === 'ambiente')!.cuerpo.geom).toMatch(/^SRID=4326;POINT\(/)

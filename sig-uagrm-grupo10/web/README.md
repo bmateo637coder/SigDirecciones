@@ -91,6 +91,8 @@ El encuadre y las restricciones de navegación se calculan a partir del polígon
 
 ## Conectar una base Supabase
 
+**Consulta pública 0.5.0:** el mapa incluye búsqueda de oficinas, facultad y verificación, además de las capas. El directorio combina texto, facultad, sede, estado GPS y contacto. Los datos se actualizan cada 30 segundos con conexión y al volver a la página, conservando filtros y encuadre. Un fallo mantiene la última lectura y lo avisa. La administración pausa ese refresco para proteger borradores. Ver [funcionamiento y revisión](../plan/filtros-y-actualizacion-publica.md).
+
 Para registrar las ubicaciones reales y consultar con los nuevos filtros, ver [registro GPS y filtros públicos](../plan/registro-gps-y-filtros.md). En la versión 0.4.0, **Administrar → Ubicaciones GPS → Facultad → Carrera** abre el formulario de creación o edición. Pulsa **Guardar ubicación** para actualizar también el mapa y el directorio. Se crea un ambiente de tipo OFICINA vinculado a una carrera; no se guarda geometría en unidad. No es necesario cargar un shapefile para registrar cada oficina desde la web. Ver [recorrido y correcciones de interfaz](../plan/correccion-interfaz-gps.md).
 
 MapDir ya está instalado y publicado. Para comprobar la cuenta creada por el usuario, completar `SIG_ADMIN_EMAIL` y `SIG_ADMIN_PASSWORD` en `.env` local y ejecutar `npm run test:admin:real`. Ver [alcance, limpieza y evidencia de la comprobación](../plan/mapdir.md). No repetir las migraciones de una base ya instalada.

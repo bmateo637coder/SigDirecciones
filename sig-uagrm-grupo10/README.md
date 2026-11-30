@@ -8,6 +8,8 @@ Sigla propuesta: DIRCAR (pendiente de confirmar con Rectorado 2).
 
 ## Estado
 
+**Consulta pública 0.5.0:** filtros de oficinas en el mapa y filtros combinados del directorio, con actualización de datos del equipo cada 30 segundos y al volver a la página. Se conservan filtros y encuadre; un fallo mantiene los últimos datos y lo informa. Ver [funcionamiento y revisión](plan/filtros-y-actualizacion-publica.md).
+
 **Interfaz GPS 0.4.0:** al iniciar sesión se abre **Ubicaciones GPS**. Elegir una facultad muestra las tarjetas de sus carreras para registrar o editar una oficina; guardar actualiza el mapa y el directorio. Ver [instrucciones y correcciones](plan/correccion-interfaz-gps.md).
 
 **Registro GPS y filtros (29/11/2026):** la administración permite registrar una oficina para cada carrera con coordenadas manuales, GPS o mapa. El directorio combina búsqueda, facultad, sede, estado GPS/verificación y correo. Ver [guía de uso y revisión de errores](plan/registro-gps-y-filtros.md). No se agregaron ubicaciones inventadas ni se cambió el esquema SQL.

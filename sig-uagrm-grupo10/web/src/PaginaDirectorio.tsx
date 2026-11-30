@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { BookOpen, ChevronDown, Mail, MapPin, Search } from 'lucide-react'
-import { cargarReferencias, carrerasDirectorio, filtrarCarreras, type Ubicacion } from './directorio'
+import { ambientesVisibles, cargarReferencias, carrerasDirectorio, filtrarCarreras, type Ubicacion } from './directorio'
 import { texto, type Datos, type Lugar } from './modelo'
 
 export default function PaginaDirectorio({ datos, verMapa }: { datos: Datos; verMapa: (lugar: Lugar) => void }) {
@@ -36,7 +36,7 @@ export default function PaginaDirectorio({ datos, verMapa }: { datos: Datos; ver
       <dl><div><dt>Director(a) / responsable</dt><dd>{texto(c.unidad.responsable) || 'Sin responsable registrado'}</dd></div><div><dt>Cargo</dt><dd>{texto(c.unidad.cargo_responsable) || 'Sin cargo registrado'}</dd></div><div><dt>Referencia documental</dt><dd><MapPin size={15} />{c.referencia?.ubicacion || 'Sin referencia disponible'}</dd></div></dl>
       {c.referencia?.pendiente && <p className="pendiente-directorio">Dato marcado como pendiente en la fuente</p>}
       {texto(c.unidad.correo) && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(texto(c.unidad.correo)) && <a className="contacto" href={`mailto:${c.unidad.correo}`}><Mail size={16} />{texto(c.unidad.correo)}</a>}
-      {c.ambientes.length ? <div className="carrera-mapa">{c.ambientes.filter(a => (!sede || a.properties.sede === sede) && (ubicacion !== 'verificada' || a.properties.verificado_en)).map(a => <button className="boton-principal" key={a.properties.codigo} onClick={() => verMapa(a.properties)}><MapPin size={17} />Ver en el mapa · {a.properties.codigo}</button>)}</div> : <p className="carrera-sin-punto">Ubicación de oficina pendiente de levantamiento</p>}
+      {c.ambientes.length ? <div className="carrera-mapa">{ambientesVisibles(c, { sede, ubicacion }).map(a => <button className="boton-principal" key={a.properties.codigo} onClick={() => verMapa(a.properties)}><MapPin size={17} />Ver en el mapa · {a.properties.codigo}</button>)}</div> : <p className="carrera-sin-punto">Ubicación de oficina pendiente de levantamiento</p>}
     </article>)}</div>
   </main>
 }
