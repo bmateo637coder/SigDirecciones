@@ -22,7 +22,7 @@
     "lint": "correcto",
     "npm_audit_vulnerabilidades": 0,
     "originales": { "archivos": 40, "sha256": "coinciden con revisión inicial" },
-    "https_publicado": "pendiente de verificar el despliegue final"
+    "https_publicado": { "pasaron": 2, "url": "https://sig-uagrm-grupo10.pages.dev/", "incluye": "Versión 0.6.1, conexión real anónima a MapDir, filtros y cruces, búsqueda, directorio, actualización conservando filtros, CSP, descarga GeoJSON, instalación Chromium y modo sin conexión en vista móvil" }
   },
   "seguridad": {
     "migraciones_o_seed_repetidos": false,
@@ -36,5 +36,16 @@
     "Los avisos nativos al cerrar o recargar dependen del navegador, especialmente en móvil; no sustituyen guardar",
     "Las pruebas de GPS y brújula son controladas y no acreditan un teléfono físico"
   ],
-  "publicacion": { "proyecto": "sig-uagrm-grupo10", "url": "https://sig-uagrm-grupo10.pages.dev/", "estado": "preparada" }
+  "publicacion": {
+    "proyecto": "sig-uagrm-grupo10",
+    "url": "https://sig-uagrm-grupo10.pages.dev/",
+    "despliegue": "https://57f41d4c.sig-uagrm-grupo10.pages.dev/",
+    "commit_codigo": "32d5912cfe7c1aa3c5643d69f2f4e5fc607bbd0b",
+    "estado": "publicada y verificada por HTTPS",
+    "archivos": 25,
+    "bytes": 1462114,
+    "zip_sha256": "89f9f5cf365724d36d56e3c4da98cec89356aa343e9ccaa62f7000ce44c2e47e",
+    "modulo_principal_kb": 350.18,
+    "credenciales_privadas_detectadas": 0
+  }
 }

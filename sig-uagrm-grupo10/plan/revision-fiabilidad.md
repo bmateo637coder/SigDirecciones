@@ -40,3 +40,5 @@ La consulta de capas podía encontrar oficinas que permanecían ocultas por otro
 - El sitio HTTPS publicado se verifica con lectura anónima real, CSP, descarga GeoJSON, instalación y funcionamiento sin conexión.
 
 Los casos positivos de oficinas y fotos usan fixtures o las pruebas aisladas existentes. No se insertan datos ficticios en MapDir ni se repiten migraciones o seed. El reporte final está en `verificacion-fiabilidad.json`.
+
+Publicada y verificada el 30/11/2026 en https://sig-uagrm-grupo10.pages.dev/, despliegue https://57f41d4c.sig-uagrm-grupo10.pages.dev/. Pasaron 80 pruebas unitarias, 19 recorridos públicos, 11 de administración/sincronización y dos sobre el sitio HTTPS real. Después del bloqueo final de formularios y mapa se repitieron correctamente los siete recorridos de edición, registro y fiabilidad afectados. Build, TypeScript y lint correctos; auditoría con cero vulnerabilidades; los 40 originales conservan sus SHA-256.
