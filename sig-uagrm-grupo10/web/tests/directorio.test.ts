@@ -1,12 +1,20 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { preparar, type Datos } from '../src/modelo'
-import { carrerasDirectorio, filtrarCarreras, filtrarOficinas, type Ubicacion } from '../src/directorio'
+import { carrerasDirectorio, esOficinaCarrera, filtrarCarreras, filtrarOficinas, type Ubicacion } from '../src/directorio'
 
 const datos = preparar(JSON.parse(readFileSync(new URL('../public/datos/campus.json', import.meta.url), 'utf8')) as Datos)
 const refs: Ubicacion[] = JSON.parse(readFileSync(new URL('../public/datos/ubicaciones.json', import.meta.url), 'utf8')).ubicaciones
 
 describe('directorio de carreras', () => {
+  it('comparte la definición de oficina con el administrador y resuelve el catálogo cuando falta tipo', () => {
+    const copia = structuredClone(datos), carrera = copia.unidades.find(u => u.codigo === 'FICCT-SIS')!
+    const oficina = { type: 'Feature' as const, geometry: { type: 'Point' as const, coordinates: [0, 0] }, properties: { id: 900001, codigo: 'SOLO-FIXTURE', capa: 'ambiente' as const, grupo_id: 10, unidad_id: carrera.id, tipo_ambiente_id: copia.tipos.find(t => t.capa === 'ambiente' && t.codigo === 'OFICINA')!.id } }
+    expect(esOficinaCarrera(copia, oficina)).toBe(true)
+    expect(esOficinaCarrera(copia, { ...oficina, properties: { ...oficina.properties, tipo: 'AULA' } })).toBe(false)
+    expect(esOficinaCarrera(copia, { ...oficina, properties: { ...oficina.properties, grupo_id: 7 } })).toBe(false)
+    expect(esOficinaCarrera(copia, { ...oficina, properties: { ...oficina.properties, unidad_id: -1 } })).toBe(false)
+  })
   it('un aula u otro ambiente de una carrera no se presenta como su oficina de dirección', () => {
     const copia = structuredClone(datos), carrera = copia.unidades.find(u => u.codigo === 'FICCT-SIS')!
     copia.features.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [0, 0] }, properties: {

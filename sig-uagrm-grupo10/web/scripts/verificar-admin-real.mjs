@@ -102,6 +102,7 @@ try {
   exigir(intentosRegistro === 0, 'Se intentó enviar una oficina fuera de sede.')
   evidencia.formulario_gps_y_rechazo_externo_sin_escritura = true
   etapa = 'calidad y cierre de sesión en navegador'
+  page.once('dialog', dialog => dialog.accept()) // Descarta explícitamente el formulario de prueba rechazado.
   await page.getByRole('button', { name: 'Control de calidad', exact: true }).click()
   await page.getByRole('button', { name: 'Consultar vistas de control' }).click()
   await expect(page.getByText(/Ambientes fuera de su edificio ·/)).toBeVisible({ timeout: 25000 })

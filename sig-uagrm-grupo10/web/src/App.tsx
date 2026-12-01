@@ -14,6 +14,7 @@ import { useSincronizacion } from './useSincronizacion'
 import { reconciliarDatos } from './sincronizacion'
 import ConsultaCapas from './ConsultaCapas'
 import { claveLugar, consultaInicial, consultarCapas, visibleEnConsulta, type Consulta } from './consultas'
+import { ContextoEdicion, useControlEdicion, useProteccionEdicion } from './edicion'
 
 const Mapa = lazy(() => import('./Mapa'))
 const Directorio = lazy(() => import('./PaginaDirectorio'))
@@ -23,6 +24,7 @@ const Admin = lazy(() => import('./PaginaAdmin'))
 const iniciales = new Set<Capa>(capas)
 
 function Contenido({ datos, recargar, onDatos }: { datos: Datos; recargar: () => void; onDatos: (d: Datos) => void }) {
+  const proteccion = useProteccionEdicion()
   const conectado = usaRemoto(datos)
   const [vista, setVista] = useState<'mapa' | 'directorio' | 'admin'>('mapa')
   const [panelTipo, setPanelTipo] = useState<'explorar' | 'rutas' | 'apuntar'>('explorar')
@@ -62,7 +64,14 @@ function Contenido({ datos, recargar, onDatos }: { datos: Datos; recargar: () =>
   const catalogos = datos.leyenda.filter(l => mostradas.some(f => f.properties.capa === l.capa && f.properties.tipo === l.tipo))
   const oficinasDeSede = carreras.flatMap(c => c.ambientes).filter(f => f.properties.sede === sede)
   const oficinasMostradas = oficinas.filter(f => f.properties.sede === sede && categorias.has(f.properties.categoria || 'sin_categoria') && visibleEnConsulta(f.properties, consulta, resultadoConsulta, clavesConsulta))
+  const mostrarResultados = () => {
+    setVisibles(v => new Set([...v, ...resultadoConsulta.resultados.map(f => f.properties.capa as Capa)]))
+    const categoriasResultado = new Set(resultadoConsulta.resultados.filter(f => f.properties.capa === 'ambiente').map(f => f.properties.categoria || 'sin_categoria'))
+    setCategoriasOcultas(ocultas => new Set([...ocultas].filter(c => !categoriasResultado.has(c))))
+    if (resultadoConsulta.resultados.some(f => f.properties.capa === 'ambiente' && oficinasOcultas.has(f.properties.id))) setFiltroOficinas({ ...filtroInicial })
+  }
   const seleccionar = useCallback((lugar: Lugar) => {
+    if (!proteccion.puedeSalir()) return
     const actual = datos.features.find(f => f.properties.id === lugar.id && f.properties.capa === lugar.capa)?.properties || lugar
     setVista('mapa')
     setSeleccionado({ ...actual })
@@ -72,7 +81,7 @@ function Contenido({ datos, recargar, onDatos }: { datos: Datos; recargar: () =>
     if (actual.capa === 'ambiente' && oficinasOcultas.has(actual.id)) setFiltroOficinas({ ...filtroInicial })
     if (actual.capa !== 'unidad' && !visibleEnConsulta(actual, consulta, resultadoConsulta, clavesConsulta)) { setConsulta(consultaInicial()); setEncuadreConsulta(null) }
     setPanel(false)
-  }, [datos, sede, limpiarRuta, oficinasOcultas, consulta, resultadoConsulta, clavesConsulta])
+  }, [datos, sede, limpiarRuta, oficinasOcultas, consulta, resultadoConsulta, clavesConsulta, proteccion])
   const elegir = (r: Resultado) => {
     const feature = datos.features.find(f => f.properties.capa === r.capa && f.properties.id === r.id)
     const unidad = datos.unidades.find(u => r.capa === 'unidad' && u.id === r.id)
@@ -85,7 +94,7 @@ function Contenido({ datos, recargar, onDatos }: { datos: Datos; recargar: () =>
     if (next.has(capa)) next.delete(capa); else next.add(capa)
     return next
   })
-  const abrirRutas = () => { setVista('mapa'); setPanelTipo('rutas'); setPanel(true); setSeleccionado(null) }
+  const abrirRutas = () => { if (!proteccion.puedeSalir()) return; setVista('mapa'); setPanelTipo('rutas'); setPanel(true); setSeleccionado(null) }
   const elegirMapa = (lado: LadoRuta) => { rutas.editar({ eligiendo: lado }); setSeleccionado(null); setPanel(false) }
   const comoLlegar = async () => {
     const feature = datos.features.find(f => f.properties.id === seleccionado?.id && f.properties.capa === seleccionado?.capa)
@@ -97,7 +106,7 @@ function Contenido({ datos, recargar, onDatos }: { datos: Datos; recargar: () =>
   return <div className="aplicacion">
     <header className="cabecera">
       <a className="marca" href="/" aria-label="Mapa UAGRM, inicio"><span className="marca-simbolo"><Map size={25} strokeWidth={1.6} /></span><span><strong>UAGRM<span className="marca-separador"> / </span><span className="marca-mapa">Mapa</span></strong><small>Direcciones de carrera · Grupo 10</small></span></a>
-      <nav className="navegacion" aria-label="Secciones"><button aria-current={vista === 'mapa' && panelTipo === 'explorar' ? 'page' : undefined} onClick={() => { setVista('mapa'); setPanelTipo('explorar'); setPanel(false); if (rutas.estado.eligiendo) rutas.editar({ eligiendo: null }) }}><Map size={17} />Mapa</button><button aria-current={vista === 'directorio' ? 'page' : undefined} onClick={() => { setVista('directorio'); setPanelTipo('explorar'); setPanel(false); setSeleccionado(null); if (rutas.estado.eligiendo) rutas.editar({ eligiendo: null }) }}><BookOpen size={17} />Directorio</button><button aria-current={vista === 'mapa' && panelTipo === 'rutas' ? 'page' : undefined} onClick={abrirRutas}><Route size={17} />Rutas</button><button aria-current={vista === 'mapa' && panelTipo === 'apuntar' ? 'page' : undefined} onClick={() => { setVista('mapa'); setPanelTipo('apuntar'); setPanel(true); setSeleccionado(null); rutas.editar({ eligiendo: null }) }}>Apuntar</button><button aria-current={vista === 'admin' ? 'page' : undefined} onClick={() => { setVista('admin'); setPanelTipo('explorar'); setPanel(false); setSeleccionado(null); rutas.editar({ eligiendo: null }) }}>Administrar</button></nav>
+      <nav className="navegacion" aria-label="Secciones"><button disabled={proteccion.ocupado} aria-current={vista === 'mapa' && panelTipo === 'explorar' ? 'page' : undefined} onClick={() => { if (!proteccion.puedeSalir()) return; setVista('mapa'); setPanelTipo('explorar'); setPanel(false); if (rutas.estado.eligiendo) rutas.editar({ eligiendo: null }) }}><Map size={17} />Mapa</button><button disabled={proteccion.ocupado} aria-current={vista === 'directorio' ? 'page' : undefined} onClick={() => { if (!proteccion.puedeSalir()) return; setVista('directorio'); setPanelTipo('explorar'); setPanel(false); setSeleccionado(null); if (rutas.estado.eligiendo) rutas.editar({ eligiendo: null }) }}><BookOpen size={17} />Directorio</button><button disabled={proteccion.ocupado} aria-current={vista === 'mapa' && panelTipo === 'rutas' ? 'page' : undefined} onClick={abrirRutas}><Route size={17} />Rutas</button><button disabled={proteccion.ocupado} aria-current={vista === 'mapa' && panelTipo === 'apuntar' ? 'page' : undefined} onClick={() => { if (!proteccion.puedeSalir()) return; setVista('mapa'); setPanelTipo('apuntar'); setPanel(true); setSeleccionado(null); rutas.editar({ eligiendo: null }) }}>Apuntar</button><button disabled={proteccion.ocupado} aria-current={vista === 'admin' ? 'page' : undefined} onClick={() => { if (vista === 'admin' || !proteccion.puedeSalir()) return; setVista('admin'); setPanelTipo('explorar'); setPanel(false); setSeleccionado(null); rutas.editar({ eligiendo: null }) }}>Administrar</button></nav>
       <span className="cabecera-lugar"><MapPin size={15} />Santa Cruz, Bolivia</span>
       <span className="etiqueta-proyecto">Proyecto SIG <span>2026</span></span>
     </header>
@@ -119,8 +128,8 @@ function Contenido({ datos, recargar, onDatos }: { datos: Datos; recargar: () =>
         <Buscador datos={datos} elegir={elegir} />
         <div className="selector-sede"><label htmlFor="sede">Sede universitaria</label><div className="select-wrap"><MapPin size={18} /><select id="sede" value={sede} onChange={e => { limpiarRuta(); setSede(e.target.value); setSeleccionado(null); setEncuadreConsulta(null); setAnuncio(`Sede seleccionada: ${e.target.selectedOptions[0].text}`) }}>{sedes.map(s => <option key={s.properties.codigo} value={s.properties.codigo}>{s.properties.nombre}</option>)}</select><ChevronDown size={17} /></div></div>
         <ConsultaCapas datos={datos} sede={sede} consulta={consulta} resultado={resultadoConsulta} cambiar={cambiarConsulta} ver={seleccionar}
-          visibles={visibles} mostrar={() => setVisibles(v => new Set([...v, ...resultadoConsulta.resultados.map(f => f.properties.capa as Capa)]))}
-          encuadrar={() => { setSeleccionado(null); setVisibles(v => new Set([...v, ...resultadoConsulta.resultados.map(f => f.properties.capa as Capa)])); setEncuadreConsulta({ features: resultadoConsulta.resultados }); setPanel(false) }} />
+          cantidadVisible={mostradas.filter(f => clavesConsulta.has(claveLugar(f.properties))).length} mostrar={mostrarResultados}
+          encuadrar={() => { setSeleccionado(null); mostrarResultados(); setEncuadreConsulta({ features: resultadoConsulta.resultados }); setPanel(false) }} />
         <FiltrosOficinas filtro={filtroOficinas} cambiar={f => { setFiltroOficinas(f); setSeleccionado(null) }}
           facultades={datos.unidades.filter(u => u.tipo === 'facultad').sort((a, b) => String(a.nombre).localeCompare(String(b.nombre), 'es'))}
           cantidad={oficinasMostradas.length} total={oficinasDeSede.length} capaActiva={visibles.has('ambiente')}
@@ -165,6 +174,7 @@ function Contenido({ datos, recargar, onDatos }: { datos: Datos; recargar: () =>
 }
 
 export default function App() {
+  const proteccion = useControlEdicion()
   const [datos, setDatos] = useState<Datos | null>(null)
   const [error, setError] = useState('')
   const [revision, setRevision] = useState(0)
@@ -187,5 +197,5 @@ export default function App() {
   const abrirCopia = async () => { try { setDatos(await cargarCopia()); setError('') } catch (e) { setError(e instanceof Error ? e.message : 'No hay copia disponible.') } }
   if (error) return <main className="pantalla-estado"><MapPin size={42} /><h1>No pudimos abrir el mapa</h1><p role="alert">{error}</p><button className="boton-principal" onClick={recargar}>Volver a intentar</button>{remoto && <button className="boton-secundario" onClick={() => void abrirCopia()}>Abrir copia pública de lectura</button>}</main>
   if (!datos) return <main className="pantalla-estado" aria-busy="true"><div className="spinner" /><h1>Cargando el mapa de la UAGRM</h1><p>Preparando sedes y capas universitarias…</p></main>
-  return <Contenido datos={datos} recargar={recargar} onDatos={actualizarDatos} />
+  return <ContextoEdicion.Provider value={proteccion}><Contenido datos={datos} recargar={recargar} onDatos={actualizarDatos} /></ContextoEdicion.Provider>
 }

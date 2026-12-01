@@ -8,6 +8,8 @@ La consulta pública permite filtrar oficinas en el mapa y carreras en el direct
 
 La versión **0.6.0** añade consultas de atributos en todas las capas, condiciones Y/O y cruces por cercanía, intersección o edificio compartido. Los resultados se resaltan en el mapa y se pueden descargar como GeoJSON, sin iniciar sesión. Ver [guía de consultas entre capas](sig-uagrm-grupo10/plan/consultas-entre-capas.md).
 
+La versión **0.6.1** mejora la fiabilidad: protección de borradores, controles bloqueados durante guardados, clasificación común de oficinas, búsquedas con reintento y teclado, fichas con más atributos y restauración de coincidencias ocultas. Ver [revisión y correcciones](sig-uagrm-grupo10/plan/revision-fiabilidad.md).
+
 ## Qué carpeta usar
 
 - **`sig-uagrm-grupo10/`**: proyecto vigente. Contiene la web, el esquema SQL, scripts ETL, capas originales, documentación y pruebas.

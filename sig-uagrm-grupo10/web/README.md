@@ -2,6 +2,8 @@
 
 Visor React + Vite + TypeScript + react-leaflet y Tailwind. Incluye mapa, fichas, búsqueda, directorio, rutas, modo de apuntar, administración con sesión y PWA. ArcMap sigue siendo la herramienta de edición cartográfica; Leaflet dibuja la información en el navegador, según el prompt adoptado.
 
+La versión **0.6.1** protege borradores de GPS, datos y fotos al cambiar de sección; bloquea la navegación durante guardados y evita tratar aulas como oficinas. El buscador tiene plazo de 20 segundos, reintento y navegación con teclado. Las fichas muestran más atributos y la consulta permite recuperar coincidencias ocultas. Ver [revisión de fiabilidad](../plan/revision-fiabilidad.md).
+
 ## Abrir en esta computadora
 
 Requiere Node.js 24 y npm. Desde la raíz del proyecto:

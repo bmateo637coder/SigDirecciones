@@ -5,6 +5,13 @@ export interface Carrera { unidad: Lugar; facultad?: Lugar; referencia?: Ubicaci
 export interface FiltroOficinas { texto: string; facultad: string; verificacion: string }
 export const filtroInicial: FiltroOficinas = { texto: '', facultad: '', verificacion: '' }
 
+export function esOficinaCarrera(datos: Datos, f: Elemento): boolean {
+  const p = f.properties
+  if (p.capa !== 'ambiente' || p.grupo_id !== 10 || f.geometry.type !== 'Point') return false
+  const tipo = p.tipo ?? datos.tipos.find(t => t.capa === 'ambiente' && t.id === p.tipo_ambiente_id)?.codigo
+  return tipo === 'OFICINA' && datos.unidades.some(u => u.tipo === 'carrera' && u.id === p.unidad_id)
+}
+
 export async function cargarReferencias(signal?: AbortSignal): Promise<Ubicacion[]> {
   const response = await fetch(`${import.meta.env.BASE_URL}datos/ubicaciones.json`, { signal })
   if (!response.ok) throw new Error('No se pudieron cargar las referencias textuales del directorio.')
@@ -21,8 +28,7 @@ export function carrerasDirectorio(datos: Datos, referencias: Ubicacion[]): Carr
   const sedes = new Set(datos.features.filter(f => f.properties.capa === 'sede').map(f => f.properties.codigo))
   return datos.unidades.filter(u => u.tipo === 'carrera').map(unidad => ({
     unidad, facultad: facultades.get(Number(unidad.padre_id)), referencia: refs.get(unidad.codigo),
-    ambientes: datos.features.filter(f => f.properties.capa === 'ambiente' && f.properties.grupo_id === 10 && f.properties.tipo === 'OFICINA' && f.properties.unidad_id === unidad.id &&
-      f.geometry.type === 'Point' && sedes.has(f.properties.sede || '')),
+    ambientes: datos.features.filter(f => f.properties.unidad_id === unidad.id && esOficinaCarrera(datos, f) && sedes.has(f.properties.sede || '')),
   })).sort((a, b) => texto(a.unidad.nombre).localeCompare(texto(b.unidad.nombre), 'es') || a.unidad.codigo.localeCompare(b.unidad.codigo))
 }
 

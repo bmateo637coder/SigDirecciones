@@ -30,14 +30,14 @@ function Condiciones({ datos, sede, capa, grupo, cambiar, nombre }: { datos: Dat
   </fieldset>
 }
 
-interface Props { datos: Datos; sede: string; consulta: Consulta; resultado: ResultadoConsulta; cambiar: (c: Consulta) => void; ver: (p: Lugar) => void; encuadrar: () => void; visibles: ReadonlySet<string>; mostrar: () => void }
-export default function ConsultaCapas({ datos, sede, consulta, resultado, cambiar, ver, encuadrar, visibles, mostrar }: Props) {
+interface Props { datos: Datos; sede: string; consulta: Consulta; resultado: ResultadoConsulta; cambiar: (c: Consulta) => void; ver: (p: Lugar) => void; encuadrar: () => void; cantidadVisible: number; mostrar: () => void }
+export default function ConsultaCapas({ datos, sede, consulta, resultado, cambiar, ver, encuadrar, cantidadVisible, mostrar }: Props) {
   const id = useId()
   const [cantidad, setCantidad] = useState(10)
   const cambiarConsulta = (q: Consulta) => { setCantidad(10); cambiar(q) }
   const cruce = consulta.cruce
   const vinculoEdificio = ['todas', 'edificio', 'ambiente', 'punto_interes'].includes(consulta.capa) && (!cruce || ['edificio', 'ambiente', 'punto_interes'].includes(cruce.capa))
-  const capasOcultas = resultado.activa && resultado.resultados.some(f => !visibles.has(f.properties.capa))
+  const ocultas = resultado.activa ? Math.max(0, resultado.resultados.length - cantidadVisible) : 0
   const exportar = () => {
     const contenido = { type: 'FeatureCollection', consulta: resumenConsulta(consulta), sede, consultado_en: datos.meta.generado_en, features: resultado.resultados }
     const url = URL.createObjectURL(new Blob([JSON.stringify(contenido, null, 2)], { type: 'application/geo+json' }))
@@ -79,7 +79,7 @@ export default function ConsultaCapas({ datos, sede, consulta, resultado, cambia
         {!resultado.errores.length && resultado.resultados.length === 0 && <p>No hay coincidencias con los datos registrados. Prueba otras condiciones. Un dato sin registrar no confirma su ausencia en el lugar.</p>}
         <label className="consulta-check"><input type="checkbox" checked={consulta.solo} onChange={e => cambiarConsulta({ ...consulta, solo: e.target.checked })} />Mostrar solo resultados y límite de sede</label>
         <p>Los resultados se resaltan en azul. Las demás capas dan contexto; sus interruptores y los filtros de oficinas también afectan lo que ves.</p>
-        {capasOcultas && <button className="consulta-agregar" onClick={mostrar}>Mostrar capas de los resultados</button>}
+        {ocultas > 0 && <div className="consulta-ocultas"><p>{ocultas} coincidencias están ocultas por capas, categorías o filtros de oficinas. Puedes activar sus capas y categorías y limpiar los filtros de oficinas que las ocultan.</p><button className="consulta-agregar" onClick={mostrar}>Mostrar todas las coincidencias</button></div>}
         <div className="consulta-acciones"><button disabled={!resultado.resultados.length} onClick={encuadrar}><Scan size={16} />Encuadrar resultados</button><button disabled={!resultado.resultados.length || !!resultado.errores.length} onClick={exportar}><Download size={16} />GeoJSON</button></div>
         <details><summary>Ver lista de resultados ({resultado.resultados.length})</summary>
           <ul className="consulta-lista">{resultado.resultados.slice(0, cantidad).map(f => <li key={`${f.properties.capa}:${f.properties.id}`}><button onClick={() => ver(f.properties)}><strong>{f.properties.nombre || String(f.properties.tipo_nombre || f.properties.codigo)}</strong><span>{f.properties.codigo} · {titulos[f.properties.capa as keyof typeof titulos]}</span></button></li>)}</ul>

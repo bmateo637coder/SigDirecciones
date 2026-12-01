@@ -1,0 +1,40 @@
+{
+  "version": "0.6.1",
+  "fecha": "2026-11-30",
+  "alcance": [
+    "Clasificación común de oficinas, excluyendo aulas y otros ambientes",
+    "Protección de borradores de GPS, datos y fotos",
+    "Bloqueo de navegación, formularios y editor del punto durante operaciones",
+    "Búsqueda con plazo de 20 segundos, reintento y teclado",
+    "Fichas con atributos de las capas y restauración de coincidencias ocultas"
+  ],
+  "reproduccion_inicial": {
+    "caso": "Aula del Grupo 10 vinculada a FICCT-SIS",
+    "resultado_anterior": "La tarjeta mostraba Editar ubicación GPS",
+    "resultado_corregido": "La tarjeta ofrece Registrar ubicación GPS y no carga las coordenadas del aula",
+    "entorno": "Chromium con HTTP controlado, sin producción"
+  },
+  "pruebas": {
+    "unitarias": { "pasaron": 80, "archivos": 10 },
+    "visor": { "pasaron": 19, "incluye": "Teclado, metadatos, coincidencias ocultas, consultas y cruces, directorio, rutas, GPS controlado, móvil y errores" },
+    "administracion": { "suite_completa": 11, "repeticion_final": 7, "resultado": "correcto", "incluye": "Auth, GPS, lectura del aula, cancelación de salida y recarga nativa, descarte confirmado, recarga pendiente, guardado pendiente, arrastre bloqueado, fallo sin perder borrador, datos/fotos, búsqueda vencida y respuesta tardía, sincronización" },
+    "typescript": "correcto",
+    "lint": "correcto",
+    "npm_audit_vulnerabilidades": 0,
+    "originales": { "archivos": 40, "sha256": "coinciden con revisión inicial" },
+    "https_publicado": "pendiente de verificar el despliegue final"
+  },
+  "seguridad": {
+    "migraciones_o_seed_repetidos": false,
+    "oficinas_ficticias_en_produccion": false,
+    "coordenadas_inventadas": false,
+    "credenciales_publicadas": false,
+    "datos_originales_modificados": false,
+    "archivos_eliminados": false
+  },
+  "limites": [
+    "Los avisos nativos al cerrar o recargar dependen del navegador, especialmente en móvil; no sustituyen guardar",
+    "Las pruebas de GPS y brújula son controladas y no acreditan un teléfono físico"
+  ],
+  "publicacion": { "proyecto": "sig-uagrm-grupo10", "url": "https://sig-uagrm-grupo10.pages.dev/", "estado": "preparada" }
+}

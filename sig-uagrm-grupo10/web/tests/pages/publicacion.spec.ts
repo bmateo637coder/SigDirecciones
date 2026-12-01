@@ -32,7 +32,7 @@ test('Pages: cabeceras, búsqueda, directorio y recursos de instalación bajo CS
   expect(headers['content-security-policy']).toContain("script-src 'self'")
   await abrirMapa(page)
   if (process.env.SIG_REQUIERE_SUPABASE === '1') await expect(page.getByText('Conectado a Supabase', { exact: true })).toBeVisible()
-  await expect(page.getByText('Versión 0.6.0', { exact: true })).toBeVisible()
+  await expect(page.getByText('Versión 0.6.1', { exact: true })).toBeVisible()
   const consulta = page.getByRole('region', { name: 'Consultar información de las capas' })
   await consulta.getByRole('button', { name: 'Edificios de 2 o más pisos' }).click()
   await expect(page.locator('.resultado-consulta').first()).toBeAttached()

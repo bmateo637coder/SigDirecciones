@@ -76,6 +76,7 @@ test('Auth → unidad → ambiente rechazado → foto → calidad → cerrar ses
   await expect(page.getByRole('alert')).toContainText('tolerancia máxima es 10 m')
   expect(escrituras.find(e => e.tabla === 'ambiente')!.cuerpo.geom).toMatch(/^SRID=4326;POINT\(/)
   expect(escrituras.find(e => e.tabla === 'ambiente')!.cuerpo.verificado_en).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+  page.once('dialog', dialog => dialog.accept()) // Se descarta explícitamente el movimiento rechazado.
   await page.getByRole('button', { name: 'Fotos', exact: true }).click()
   await page.getByLabel('Elemento', { exact: true }).selectOption(`ambiente:${ambiente.id}`)
   await page.getByLabel('Archivo (máximo 10 MB)').setInputFiles('public/icon-192.png')

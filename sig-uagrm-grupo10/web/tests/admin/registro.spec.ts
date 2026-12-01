@@ -76,6 +76,7 @@ test('registra oficina: rechaza fuera de sede, GPS, error sin perder borrador y 
   await form.getByRole('button', { name: 'Guardar ubicación' }).click()
   await expect(form.getByRole('status')).toContainText('Ubicación guardada')
   await expect(form.getByRole('button', { name: 'Ubicación guardada' })).toBeDisabled()
+  await expect(form.locator('.leaflet-marker-draggable')).toHaveCount(0)
   expect(escrituras).toHaveLength(2)
   expect(escrituras[1]).toMatchObject({ grupo_id: 10, unidad_id: unidad.id, geom: `SRID=4326;POINT(${lon} ${lat})`, verificado_en: null })
   await expect(page.getByRole('button', { name: 'Cerrar sesión', exact: true })).toBeVisible()

@@ -4,6 +4,7 @@ import { clienteEditor, remoto, usaRemoto } from './datos'
 import { camposAmbiente, camposUnidad, guardarAtributos, hoyLocal, leerCalidad, puntoEWKT, subirFoto, type TablaEditable } from './administracion'
 import { listaTextos, type Datos, type Lugar } from './modelo'
 import { dentroSede } from './ubicacion'
+import { useProteccionEdicion, useProteccionFormulario } from './edicion'
 
 const EditorPunto = lazy(() => import('./EditorPunto'))
 const RegistrarOficina = lazy(() => import('./RegistrarOficina'))
@@ -13,15 +14,19 @@ const unidadTipos = ['autoridad', 'direccion', 'departamento', 'organo_especial'
 const textoError = (e: unknown) => e instanceof Error ? e.message : 'No se pudo completar la operación.'
 
 function Editor({ tabla, registro, datos, actualizado }: { tabla: TablaEditable; registro: Lugar; datos: Datos; actualizado: () => Promise<void> }) {
+  const proteccion = useProteccionEdicion()
   const feature = datos.features.find(f => f.properties.capa === 'ambiente' && f.properties.id === registro.id)
   const original = feature?.geometry.type === 'Point' ? feature.geometry.coordinates.slice(0, 2) as [number, number] : null
   const [punto, setPunto] = useState(original)
   const campos = tabla === 'unidad' ? camposUnidad : camposAmbiente.filter(c => c !== 'geom' && c !== 'sede_id')
   const [form, setForm] = useState<Record<string, string>>(() => Object.fromEntries(campos.map(c => [c, Array.isArray(registro[c]) ? listaTextos(registro[c]).join('; ') : String(registro[c] ?? '')])))
   const [ocupado, setOcupado] = useState(false)
+  const [sucio, setSucio] = useState(false)
+  useProteccionFormulario(sucio, ocupado)
+  const bloqueado = ocupado || proteccion.ocupado
   const [mensaje, setMensaje] = useState('')
   const enviar = async (e: React.FormEvent) => {
-    e.preventDefault(); setOcupado(true); setMensaje('')
+    e.preventDefault(); if (bloqueado) return; setOcupado(true); setMensaje('')
     try {
       const valores = Object.fromEntries(campos.map(c => [c, ['alias', 'servicios'].includes(c) ? form[c].split(';').map(s => s.trim()).filter(Boolean) : c.endsWith('_id') || c === 'piso' ? (form[c] === '' ? null : Number(form[c])) : form[c].trim() || null]))
       if (tabla === 'ambiente' && !punto) throw new Error('Indica una ubicación válida antes de guardar.')
@@ -31,6 +36,7 @@ function Editor({ tabla, registro, datos, actualizado }: { tabla: TablaEditable;
         valores.geom = puntoEWKT(...punto); valores.sede_id = sede.properties.id
       }
       await guardarAtributos(tabla, registro, valores)
+      setSucio(false)
       await actualizado()
     } catch (error) { setMensaje(textoError(error)); if (original) setPunto(original) }
     finally { setOcupado(false) }
@@ -42,28 +48,32 @@ function Editor({ tabla, registro, datos, actualizado }: { tabla: TablaEditable;
     if (campo === 'tipo_ambiente_id') return datos.tipos.filter(t => t.capa === 'ambiente').map(t => ({ id: String(t.id), nombre: t.codigo }))
     return null
   }
-  return <form className="form-admin" onSubmit={e => void enviar(e)}><h2>{registro.codigo}</h2><p>Solo Grupo 10. Los cambios se validan nuevamente en la base.</p><fieldset disabled={ocupado}><legend>Atributos de {tabla}</legend><div className="grilla-admin">{campos.map(c => {
+  return <form className="form-admin" onChange={() => setSucio(true)} onSubmit={e => void enviar(e)}><h2>{registro.codigo}</h2><p>Solo Grupo 10. Los cambios se validan nuevamente en la base.</p><fieldset disabled={bloqueado}><legend>Atributos de {tabla}</legend><div className="grilla-admin">{campos.map(c => {
     const opts = opciones(c)
     return <label key={c}>{etiquetas[c]}{opts ? <select aria-label={etiquetas[c]} required={['tipo', 'tipo_ambiente_id'].includes(c)} value={form[c]} onChange={e => setForm({ ...form, [c]: e.target.value })}><option value="">Sin asignar</option>{opts.map(o => <option key={o.id} value={o.id}>{o.nombre}</option>)}</select> : <input required={c === 'nombre'} type={c === 'correo' ? 'email' : c === 'web' ? 'url' : c === 'verificado_en' ? 'date' : c === 'piso' ? 'number' : 'text'} maxLength={2000} value={form[c]} onChange={e => setForm({ ...form, [c]: e.target.value })} />}</label>
-  })}</div>{tabla === 'ambiente' && <><button type="button" onClick={() => setForm({ ...form, verificado_en: hoyLocal() })}>Marcar verificado hoy</button>{punto && <Suspense fallback={<p>Cargando editor del punto…</p>}><EditorPunto punto={punto} mover={p => { setPunto(p); setForm(f => ({ ...f, verificado_en: '' })) }} edificio={datos.features.find(f => f.properties.capa === 'edificio' && f.properties.id === Number(form.edificio_id))} /></Suspense>}</>}
+  })}</div>{tabla === 'ambiente' && <><button type="button" onClick={() => { setSucio(true); setForm({ ...form, verificado_en: hoyLocal() }) }}>Marcar verificado hoy</button>{punto && <Suspense fallback={<p>Cargando editor del punto…</p>}><EditorPunto punto={punto} bloqueado={bloqueado} mover={p => { if (bloqueado) return; setSucio(true); setPunto(p); setForm(f => ({ ...f, verificado_en: '' })) }} edificio={datos.features.find(f => f.properties.capa === 'edificio' && f.properties.id === Number(form.edificio_id))} /></Suspense>}</>}
   {tabla === 'unidad' && <p>Para registrar o corregir la ubicación de esta carrera, abre la pestaña Ubicaciones GPS.</p>}
   <button className="boton-principal" type="submit">{ocupado ? 'Guardando…' : 'Guardar cambios'}</button></fieldset>{mensaje && <p role="alert">{mensaje}</p>}</form>
 }
 
 function Fotos({ datos }: { datos: Datos }) {
+  const proteccion = useProteccionEdicion()
   const elementos = datos.features.filter(f => f.properties.grupo_id === 10 && ['ambiente', 'edificio', 'area', 'punto_interes'].includes(f.properties.capa)).map(f => f.properties)
   const [elegido, setElegido] = useState('')
   const [mensaje, setMensaje] = useState('')
   const [ocupado, setOcupado] = useState(false)
+  const [sucio, setSucio] = useState(false)
+  useProteccionFormulario(sucio, ocupado)
+  const bloqueado = ocupado || proteccion.ocupado
   const enviar = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault(); const form = e.currentTarget, campos = new FormData(form)
+    e.preventDefault(); if (bloqueado) return; const form = e.currentTarget, campos = new FormData(form)
     const elemento = elementos.find(l => `${l.capa}:${l.id}` === elegido), file = campos.get('archivo')
     if (!elemento || !(file instanceof File)) return
     setOcupado(true); setMensaje('')
-    try { await subirFoto(elemento, file, String(campos.get('tipo')), campos.get('principal') === 'on', String(campos.get('descripcion') || '')); setMensaje('Foto subida y vinculada. Pulsa Recargar datos para verla en su ficha.'); form.reset(); setElegido('') }
+    try { await subirFoto(elemento, file, String(campos.get('tipo')), campos.get('principal') === 'on', String(campos.get('descripcion') || '')); setSucio(false); setMensaje('Foto subida y vinculada. Pulsa Recargar datos para verla en su ficha.'); form.reset(); setElegido('') }
     catch (error) { setMensaje(textoError(error)) } finally { setOcupado(false) }
   }
-  return <form className="form-admin" onSubmit={e => void enviar(e)}><h2>Subir foto</h2><p>Una unidad no admite fotos propias. Selecciona su ambiente o un elemento físico. El código del grupo se lee de la base.</p><fieldset disabled={ocupado}><legend>Archivo y ficha</legend><label>Elemento<select aria-label="Elemento" required value={elegido} onChange={e => setElegido(e.target.value)}><option value="">Seleccionar…</option>{elementos.map(l => <option key={`${l.capa}:${l.id}`} value={`${l.capa}:${l.id}`}>{l.codigo} · {l.nombre || l.capa}</option>)}</select></label><label>Archivo (máximo 10 MB)<input required name="archivo" type="file" accept="image/jpeg,image/png,image/webp" /></label><label>Tipo<select aria-label="Tipo de foto" name="tipo">{['fachada', 'puerta', 'interior', 'referencia'].map(t => <option key={t}>{t}</option>)}</select></label><label>Descripción<input name="descripcion" maxLength={1000} /></label><label className="control-capa"><input type="checkbox" name="principal" />Foto principal (solo si no existe otra)</label><button className="boton-principal" type="submit">{ocupado ? 'Subiendo…' : 'Subir foto'}</button></fieldset><p role="status">{mensaje}</p></form>
+  return <form className="form-admin" onChange={() => setSucio(true)} onSubmit={e => void enviar(e)}><h2>Subir foto</h2><p>Una unidad no admite fotos propias. Selecciona su ambiente o un elemento físico. El código del grupo se lee de la base.</p><fieldset disabled={bloqueado}><legend>Archivo y ficha</legend><label>Elemento<select aria-label="Elemento" required value={elegido} onChange={e => setElegido(e.target.value)}><option value="">Seleccionar…</option>{elementos.map(l => <option key={`${l.capa}:${l.id}`} value={`${l.capa}:${l.id}`}>{l.codigo} · {l.nombre || l.capa}</option>)}</select></label><label>Archivo (máximo 10 MB)<input required name="archivo" type="file" accept="image/jpeg,image/png,image/webp" /></label><label>Tipo<select aria-label="Tipo de foto" name="tipo">{['fachada', 'puerta', 'interior', 'referencia'].map(t => <option key={t}>{t}</option>)}</select></label><label>Descripción<input name="descripcion" maxLength={1000} /></label><label className="control-capa"><input type="checkbox" name="principal" />Foto principal (solo si no existe otra)</label><button className="boton-principal" type="submit">{ocupado ? 'Subiendo…' : 'Subir foto'}</button></fieldset><p role="status">{mensaje}</p></form>
 }
 
 function Calidad() {
@@ -75,11 +85,14 @@ function Calidad() {
 }
 
 export default function PaginaAdmin({ datos, onDatos }: { datos: Datos; onDatos: (d: Datos) => void }) {
+  const proteccion = useProteccionEdicion()
   const [session, setSession] = useState<Session | null>(null)
   const [mensaje, setMensaje] = useState(''), [ocupado, setOcupado] = useState(false)
   const [vista, setVista] = useState<'gps' | 'datos' | 'fotos' | 'calidad'>('gps')
   const [tabla, setTabla] = useState<TablaEditable>('unidad'), [id, setId] = useState('')
   const [revision, setRevision] = useState(0), [actuales, setActuales] = useState(datos)
+  const [recarga, setRecarga] = useState(0)
+  useProteccionFormulario(false, ocupado)
   useEffect(() => {
     if (!remoto) return
     const { data } = clienteEditor().auth.onAuthStateChange((_event, s) => setSession(s))
@@ -94,6 +107,7 @@ export default function PaginaAdmin({ datos, onDatos }: { datos: Datos; onDatos:
     } catch (e) { setMensaje(textoError(e)) } finally { setOcupado(false) }
   }
   const salir = async () => {
+    if (!proteccion.puedeSalir()) return
     setOcupado(true)
     try {
       const { error } = await clienteEditor().auth.signOut({ scope: 'local' })
@@ -102,16 +116,18 @@ export default function PaginaAdmin({ datos, onDatos }: { datos: Datos; onDatos:
     } catch { setMensaje('No se pudo cerrar la sesión. Vuelve a intentarlo.') } finally { setOcupado(false) }
   }
   const actualizado = async (guardado = true) => {
+    setOcupado(true)
     setMensaje(guardado ? 'Guardado en Supabase. Actualizando el mapa y el directorio…' : 'Actualizando datos…')
     try {
       const { cargarDatos } = await import('./datos')
       const nuevos = await cargarDatos(AbortSignal.timeout(20000))
       setActuales(nuevos); onDatos(nuevos); setRevision(n => n + 1)
+      if (!guardado) setRecarga(n => n + 1)
       setMensaje(guardado ? 'Guardado. El mapa y el directorio ya están actualizados.' : 'Datos actualizados.')
     } catch {
       const texto = guardado ? 'Los cambios se guardaron, pero no se pudo actualizar la vista. Pulsa Recargar datos; no vuelvas a crear la oficina.' : 'No se pudieron recargar los datos. Revisa la conexión y vuelve a intentarlo.'
       setMensaje(texto); setId(''); throw new Error(texto)
-    }
+    } finally { setOcupado(false) }
   }
   const registros = (tabla === 'unidad' ? actuales.unidades : actuales.features.filter(f => f.properties.capa === 'ambiente').map(f => f.properties)).filter(l => l.grupo_id === 10)
   const registro = registros.find(l => String(l.id) === id)
@@ -119,18 +135,19 @@ export default function PaginaAdmin({ datos, onDatos }: { datos: Datos; onDatos:
     {!usaRemoto(datos) ? <div className="form-admin"><h2>Vista local de lectura</h2><p>Estás usando la copia de lectura. Vuelve a conectar con Supabase desde el mapa para iniciar sesión y guardar ubicaciones.</p></div>
       : !session ? <form className="form-admin" onSubmit={e => void entrar(e)}><h2>Iniciar sesión</h2><p>Ingresa con la cuenta del equipo para registrar las ubicaciones de las oficinas.</p><fieldset disabled={ocupado}><legend>Credenciales</legend><label>Correo electrónico<input name="email" type="email" autoComplete="username" required /></label><label>Contraseña<input name="password" type="password" autoComplete="current-password" required /></label><button className="boton-principal" type="submit">{ocupado ? 'Ingresando…' : 'Ingresar'}</button></fieldset></form>
         : <>
-          <div className="barra-admin"><p>Sesión: {session.user.email}</p><button disabled={ocupado} onClick={() => void actualizado(false).catch(() => {})}>Recargar datos</button><button disabled={ocupado} onClick={() => void salir()}>Cerrar sesión</button></div>
+          <div className="barra-admin"><p>Sesión: {session.user.email}</p><button disabled={ocupado || proteccion.ocupado} onClick={() => { if (proteccion.puedeSalir()) void actualizado(false).catch(() => {}) }}>Recargar datos</button><button disabled={ocupado || proteccion.ocupado} onClick={() => void salir()}>Cerrar sesión</button></div>
+          {(proteccion.sucio || proteccion.ocupado) && <p className="mensaje-borrador" role="status">{proteccion.ocupado ? 'Operación en curso. Espera a que termine antes de cambiar de sección.' : 'Hay cambios sin guardar. Guarda el formulario antes de cambiar de sección.'}</p>}
           <nav className="admin-secciones" aria-label="Secciones de administración">
-            {([['gps', 'Ubicaciones GPS'], ['datos', 'Datos de carreras'], ['fotos', 'Fotos'], ['calidad', 'Control de calidad']] as const).map(([clave, nombre]) => <button key={clave} type="button" aria-pressed={vista === clave} onClick={() => { setVista(clave); setMensaje('') }}>{nombre}</button>)}
+            {([['gps', 'Ubicaciones GPS'], ['datos', 'Datos de carreras'], ['fotos', 'Fotos'], ['calidad', 'Control de calidad']] as const).map(([clave, nombre]) => <button key={clave} type="button" disabled={proteccion.ocupado} aria-pressed={vista === clave} onClick={() => { if (clave === vista || !proteccion.puedeSalir()) return; setVista(clave); setMensaje('') }}>{nombre}</button>)}
           </nav>
-          {vista === 'gps' && <Suspense fallback={<p role="status">Cargando registro de ubicaciones…</p>}><RegistrarOficina datos={actuales} actualizado={actualizado} /></Suspense>}
+          {vista === 'gps' && <Suspense fallback={<p role="status">Cargando registro de ubicaciones…</p>}><RegistrarOficina key={recarga} datos={actuales} actualizado={actualizado} /></Suspense>}
           {vista === 'datos' && <section aria-label="Datos de carreras"><h2>Información y contacto</h2><p>Para colocar coordenadas, utiliza la pestaña <strong>Ubicaciones GPS</strong>. Aquí puedes modificar responsables, horarios y otros datos.</p>
-            <label>Qué quieres editar<select aria-label="Tabla" value={tabla} onChange={e => { setTabla(e.target.value as TablaEditable); setId('') }}><option value="unidad">Información de carreras</option><option value="ambiente">Detalles avanzados de oficinas</option></select></label>
-            <label>Registro<select aria-label="Registro" value={id} onChange={e => setId(e.target.value)}><option value="">Seleccionar…</option>{registros.map(l => <option key={l.id} value={l.id}>{l.codigo} · {l.nombre}</option>)}</select></label>
+            <label>Qué quieres editar<select aria-label="Tabla" disabled={proteccion.ocupado} value={tabla} onChange={e => { if (!proteccion.puedeSalir()) return; setTabla(e.target.value as TablaEditable); setId('') }}><option value="unidad">Información de carreras</option><option value="ambiente">Detalles avanzados de oficinas</option></select></label>
+            <label>Registro<select aria-label="Registro" disabled={proteccion.ocupado} value={id} onChange={e => { if (proteccion.puedeSalir()) setId(e.target.value) }}><option value="">Seleccionar…</option>{registros.map(l => <option key={l.id} value={l.id}>{l.codigo} · {l.nombre}</option>)}</select></label>
             {!registros.length && <p>No hay oficinas registradas. Abre Ubicaciones GPS para añadir la primera.</p>}
             {registro && <Editor key={`${tabla}:${id}:${revision}`} tabla={tabla} registro={registro} datos={actuales} actualizado={actualizado} />}
           </section>}
-          {vista === 'fotos' && <Fotos datos={actuales} />}
+          {vista === 'fotos' && <Fotos key={recarga} datos={actuales} />}
           {vista === 'calidad' && <Calidad />}
         </>}
     {mensaje && <p className="mensaje-admin" role="status">{mensaje}</p>}

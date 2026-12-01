@@ -3,6 +3,7 @@ import { Building2, Check, ExternalLink, Mail, MapPin, Route, X } from 'lucide-r
 import { esUrlSegura, listaTextos, texto, type Lugar } from './modelo'
 import { urlFoto } from './datos'
 import { Icono } from './Icono'
+import { etiquetaValor } from './consultas'
 
 function Dato({ label, value }: { label: string; value: unknown }) {
   if (value === null || value === undefined || value === '') return null
@@ -43,10 +44,18 @@ export default function Ficha({ lugar, cerrar, reenfocar, comoLlegar, oficinas =
       <Dato label="Dirección" value={lugar.direccion} />
       <Dato label="Municipio" value={lugar.municipio} />
       <Dato label="Pisos del edificio" value={lugar.pisos ?? (lugar.capa === 'edificio' ? 'Sin datos' : null)} />
-      <Dato label="Ascensor" value={lugar.ascensor === true ? 'Sí' : lugar.ascensor === false ? 'No' : null} />
+      <Dato label="Uso del edificio" value={lugar.uso == null ? null : etiquetaValor(lugar.uso)} />
+      <Dato label="Ascensor" value={lugar.ascensor === true ? 'Sí' : lugar.ascensor === false ? 'No' : lugar.capa === 'edificio' ? 'Sin datos' : null} />
       <Dato label="Accesibilidad" value={lugar.accesible === true ? 'Sí' : lugar.accesible === false ? 'No' : ['via', 'punto_interes'].includes(lugar.capa) ? 'Sin datos' : null} />
       <Dato label="Longitud" value={lugar.longitud_m == null ? null : `${lugar.longitud_m} m`} />
-      <Dato label="Superficie" value={lugar.superficie} />
+      <Dato label="Superficie" value={lugar.superficie == null ? null : etiquetaValor(lugar.superficie)} />
+      <Dato label="Techado" value={lugar.techado === true ? 'Sí' : lugar.techado === false ? 'No' : lugar.capa === 'via' ? 'Sin datos' : null} />
+      <Dato label="Material" value={lugar.material == null ? null : etiquetaValor(lugar.material)} />
+      <Dato label="Acceso" value={lugar.acceso == null ? null : etiquetaValor(lugar.acceso)} />
+      <Dato label="Capacidad" value={lugar.capacidad} />
+      <Dato label="Agente del extintor" value={lugar.extintor_agente} />
+      <Dato label="Capacidad del extintor" value={lugar.extintor_kg == null ? null : `${lugar.extintor_kg} kg`} />
+      <Dato label="Vencimiento del extintor" value={lugar.extintor_vence} />
       <Dato label="Área" value={lugar.area_m2 == null ? null : `${Number(lugar.area_m2).toLocaleString('es-BO')} m²`} />
     </dl>
     {correo && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo) && <a className="contacto" href={`mailto:${correo}`}><Mail size={17} />{correo}</a>}
@@ -55,7 +64,7 @@ export default function Ficha({ lugar, cerrar, reenfocar, comoLlegar, oficinas =
     {servicios.length > 0 && <div className="servicios"><h3>Servicios</h3><ul>{servicios.map(s => <li key={s}>{s}</li>)}</ul></div>}
     {fotos.length > 0 && <div className="fotos"><h3>Fotos del lugar</h3>{fotos.map(f => {
       const src = urlFoto(f.ruta)
-      return src ? <figure key={f.id}><Imagen src={src} alt={f.descripcion || `Foto de ${f.tipo} de ${lugar.nombre || lugar.codigo}`} /><figcaption>{f.descripcion || f.tipo}{f.principal ? ' · Principal' : ''}</figcaption></figure> : null
+      return src ? <figure key={`${f.id}:${src}`}><Imagen src={src} alt={f.descripcion || `Foto de ${f.tipo} de ${lugar.nombre || lugar.codigo}`} /><figcaption>{f.descripcion || f.tipo}{f.principal ? ' · Principal' : ''}</figcaption></figure> : null
     })}</div>}
     {!office && <button className="boton-principal" onClick={reenfocar}><MapPin size={18} />Centrar este lugar</button>}
     {!office && <button className="boton-secundario boton-como-llegar" onClick={comoLlegar}><Route size={18} />Cómo llegar</button>}

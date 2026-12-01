@@ -137,6 +137,7 @@ test('la actualización automática no reemplaza el borrador de administración'
   await page.waitForTimeout(31000)
   expect(remoto.consultas).toBe(consultas)
   await expect(form.getByLabel('Latitud GPS')).toHaveValue('-17.77')
+  page.once('dialog', dialog => dialog.accept()) // Confirma descartar el borrador antes de consultar.
   await page.getByRole('button', { name: 'Directorio', exact: true }).click()
   await page.getByLabel('Estado de ubicación').selectOption('con')
   await expect(page.getByRole('article')).toHaveCount(1)

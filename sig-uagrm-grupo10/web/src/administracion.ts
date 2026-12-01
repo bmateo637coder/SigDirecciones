@@ -2,6 +2,7 @@ import { clienteEditor } from './datos'
 import type { Lugar } from './modelo'
 import type { Datos, Elemento } from './modelo'
 import { prepararOficina, type NuevaOficina } from './ubicacion'
+import { esOficinaCarrera } from './directorio'
 
 export async function crearOficina(datos: Datos, form: NuevaOficina) {
   const valores = prepararOficina(datos, form)
@@ -14,7 +15,7 @@ export async function crearOficina(datos: Datos, form: NuevaOficina) {
 }
 
 export async function actualizarOficina(datos: Datos, form: NuevaOficina, original: Elemento) {
-  if (original.properties.capa !== 'ambiente' || original.properties.grupo_id !== 10 || original.properties.unidad_id !== form.unidadId) throw new Error('Selecciona una oficina de esta carrera y del Grupo 10.')
+  if (!esOficinaCarrera(datos, original) || original.properties.unidad_id !== form.unidadId) throw new Error('Selecciona una oficina de esta carrera y del Grupo 10.')
   const valores = prepararOficina(datos, form, original.properties.id)
   const mismoPunto = original.geometry.type === 'Point' && valores.geom === puntoEWKT(original.geometry.coordinates[0], original.geometry.coordinates[1])
   await guardarAtributos('ambiente', original.properties, { ...valores, tipo_ambiente_id: original.properties.tipo_ambiente_id,

@@ -2,6 +2,8 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import type { Datos, Elemento } from './modelo'
 import { actualizarOficina, crearOficina } from './administracion'
 import { coordenadas, dentroSede, type NuevaOficina } from './ubicacion'
+import { esOficinaCarrera } from './directorio'
+import { useProteccionEdicion, useProteccionFormulario } from './edicion'
 
 const EditorPunto = lazy(() => import('./EditorPunto'))
 const vacio = (): NuevaOficina => ({ unidadId: 0, sedeId: 0, edificioId: null, codigo: '', nombre: '', latitud: '', longitud: '', piso: '', referencia: '', telefono: '', horario: '', verificada: false })
@@ -14,10 +16,12 @@ export default function RegistrarOficina({ datos, actualizado }: { datos: Datos;
   const [form, setForm] = useState(vacio), [oficinaId, setOficinaId] = useState('')
   const [ocupado, setOcupado] = useState(false), [guardada, setGuardada] = useState(false), [sucio, setSucio] = useState(false)
   const [error, setError] = useState(''), [mensaje, setMensaje] = useState(''), [gps, setGps] = useState(false)
+  useProteccionFormulario(sucio && !guardada, ocupado)
+  const proteccion = useProteccionEdicion(), bloqueado = ocupado || proteccion.ocupado
   const turnoGPS = useRef(0), aviso = useRef<HTMLParagraphElement>(null)
   useEffect(() => () => { turnoGPS.current++ }, [])
   useEffect(() => { if (error) aviso.current?.focus() }, [error])
-  const oficinasDe = (id: number) => datos.features.filter(f => f.properties.capa === 'ambiente' && f.properties.grupo_id === 10 && f.properties.unidad_id === id)
+  const oficinasDe = (id: number) => datos.features.filter(f => f.properties.unidad_id === id && esOficinaCarrera(datos, f))
   const oficinas = oficinasDe(form.unidadId)
   const original = oficinas.find(f => String(f.properties.id) === oficinaId)
   const sede = sedes.find(s => s.properties.id === form.sedeId)
@@ -44,7 +48,7 @@ export default function RegistrarOficina({ datos, actualizado }: { datos: Datos;
     setForm(f => ({ ...f, [campo]: valor, ...(['latitud', 'longitud'].includes(campo) ? { verificada: false } : {}) }))
   }
   const mover = (p: [number, number]) => {
-    if (ocupado || guardada) return
+    if (bloqueado || guardada) return
     if (!sede || !dentroSede(p, sede)) { setError('Selecciona un punto dentro de la sede. No se cambió la ubicación.'); return }
     cancelarGPS(); setMensaje(''); setError(''); setSucio(true)
     setForm(f => ({ ...f, latitud: String(p[1]), longitud: String(p[0]), verificada: false }))
@@ -64,7 +68,7 @@ export default function RegistrarOficina({ datos, actualizado }: { datos: Datos;
     } catch { setGps(false); setMensaje(''); setError('No se pudo iniciar el GPS. Usa las coordenadas o el mapa.') }
   }
   const enviar = async (e: React.FormEvent) => {
-    e.preventDefault(); cancelarGPS(); setOcupado(true); setError(''); setMensaje('')
+    e.preventDefault(); if (bloqueado || guardada) return; cancelarGPS(); setOcupado(true); setError(''); setMensaje('')
     try {
       if (oficinaId && !original) throw new Error('Recarga los datos antes de editar esta oficina.')
       const resultado = original ? await actualizarOficina(datos, form, original) : await crearOficina(datos, form)
@@ -77,22 +81,22 @@ export default function RegistrarOficina({ datos, actualizado }: { datos: Datos;
   return <form className="form-admin registro-gps" onSubmit={e => void enviar(e)} aria-label="Registrar ubicación de una carrera">
     <h2>Ubicaciones GPS de las direcciones de carrera</h2><p>Elige una facultad y después la carrera cuya oficina quieres ubicar. Aquí puedes registrar una ubicación nueva o corregir una ya guardada.</p>
     <div className="grilla-admin seleccion-gps">
-      <label>1. Facultad<select aria-label="Facultad de la carrera" disabled={ocupado} value={facultad} onChange={e => { if (puedeCambiar()) { setFacultad(e.target.value); cargar(0) } }}><option value="">Seleccionar facultad…</option>{facultades.map(f => <option key={f.id} value={f.codigo}>{f.codigo} · {f.nombre}</option>)}</select></label>
-      <label>2. Carrera<select aria-label="Carrera" disabled={!facultad || ocupado} value={form.unidadId || ''} onChange={e => elegirCarrera(Number(e.target.value))}><option value="">{facultad ? 'Seleccionar carrera…' : 'Primero elige una facultad'}</option>{carreras.map(c => <option key={c.id} value={c.id}>{c.nombre} · {oficinasDe(c.id).length ? 'GPS guardado' : 'GPS pendiente'}</option>)}</select></label>
+      <label>1. Facultad<select aria-label="Facultad de la carrera" disabled={bloqueado} value={facultad} onChange={e => { if (puedeCambiar()) { setFacultad(e.target.value); cargar(0) } }}><option value="">Seleccionar facultad…</option>{facultades.map(f => <option key={f.id} value={f.codigo}>{f.codigo} · {f.nombre}</option>)}</select></label>
+      <label>2. Carrera<select aria-label="Carrera" disabled={!facultad || bloqueado} value={form.unidadId || ''} onChange={e => elegirCarrera(Number(e.target.value))}><option value="">{facultad ? 'Seleccionar carrera…' : 'Primero elige una facultad'}</option>{carreras.map(c => <option key={c.id} value={c.id}>{c.nombre} · {oficinasDe(c.id).length ? 'GPS guardado' : 'GPS pendiente'}</option>)}</select></label>
     </div>
-    {!form.unidadId && facultad && <div className="carreras-gps">{carreras.map(c => <button type="button" key={c.id} disabled={ocupado} onClick={() => elegirCarrera(c.id)}><strong>{c.nombre}</strong><span>{c.codigo}</span><span>{oficinasDe(c.id).length ? 'Editar ubicación GPS' : 'Registrar ubicación GPS'}</span></button>)}{carreras.length === 0 && <p>No hay carreras disponibles de esta facultad.</p>}</div>}
+    {!form.unidadId && facultad && <div className="carreras-gps">{carreras.map(c => <button type="button" key={c.id} disabled={bloqueado} onClick={() => elegirCarrera(c.id)}><strong>{c.nombre}</strong><span>{c.codigo}</span><span>{oficinasDe(c.id).length ? 'Editar ubicación GPS' : 'Registrar ubicación GPS'}</span></button>)}{carreras.length === 0 && <p>No hay carreras disponibles de esta facultad.</p>}</div>}
     {!form.unidadId && <p className="ayuda-gps">Las coordenadas se guardan en la oficina de una carrera. Al seleccionarla aparecerán aquí el mapa, los campos GPS y el botón de guardar.</p>}
     {Boolean(form.unidadId) && <>
       <div className="cabecera-oficina"><h3>3. {original ? 'Editar la ubicación guardada' : 'Registrar la ubicación de la oficina'}</h3><p><strong>{datos.unidades.find(u => u.id === form.unidadId)?.nombre}</strong> · {facultad}</p></div>
-      {oficinas.length > 0 && <div className="oficinas-existentes"><label>Oficina de esta carrera<select aria-label="Oficina de esta carrera" value={oficinaId} disabled={ocupado} onChange={e => { if (puedeCambiar()) cargar(form.unidadId, oficinas.find(f => String(f.properties.id) === e.target.value)) }}>
+      {oficinas.length > 0 && <div className="oficinas-existentes"><label>Oficina de esta carrera<select aria-label="Oficina de esta carrera" value={oficinaId} disabled={bloqueado} onChange={e => { if (puedeCambiar()) cargar(form.unidadId, oficinas.find(f => String(f.properties.id) === e.target.value)) }}>
         {!oficinaId && <option value="">Nueva oficina adicional</option>}{oficinas.map(o => <option key={o.properties.id} value={o.properties.id}>{o.properties.codigo} · {o.properties.nombre}</option>)}
-      </select></label><button type="button" disabled={ocupado || !oficinaId} onClick={() => { if (puedeCambiar()) cargar(form.unidadId) }}>Añadir otra oficina de esta carrera</button></div>}
-      <fieldset disabled={ocupado || guardada}><legend>Ubicación de la oficina</legend>
+      </select></label><button type="button" disabled={bloqueado || !oficinaId} onClick={() => { if (puedeCambiar()) cargar(form.unidadId) }}>Añadir otra oficina de esta carrera</button></div>}
+      <fieldset disabled={bloqueado || guardada}><legend>Ubicación de la oficina</legend>
         <label>Sede de la oficina<select aria-label="Sede de la oficina" required value={form.sedeId || ''} onChange={e => { cancelarGPS(); setSucio(true); setError(''); setMensaje(''); setForm(f => ({ ...f, sedeId: Number(e.target.value), edificioId: null, latitud: '', longitud: '', verificada: false })) }}><option value="">Seleccionar sede…</option>{sedes.map(s => <option key={s.properties.id} value={s.properties.id}>{s.properties.nombre}</option>)}</select></label>
         <p>Escribe las coordenadas, pulsa el mapa o utiliza el GPS si estás físicamente en la oficina. Revisa el punto y luego guarda.</p>
         <div className="grilla-admin coordenadas-gps"><label>Latitud GPS<input required inputMode="decimal" placeholder="Latitud en grados decimales" value={form.latitud} onChange={e => cambiar('latitud', e.target.value)} /></label><label>Longitud GPS<input required inputMode="decimal" placeholder="Longitud en grados decimales" value={form.longitud} onChange={e => cambiar('longitud', e.target.value)} /></label></div>
         <button type="button" onClick={gps ? () => { cancelarGPS(); setMensaje('Lectura GPS cancelada. Puedes escribir las coordenadas o marcar el mapa.') } : ubicar}>{gps ? 'Cancelar lectura GPS' : 'Usar mi GPS para esta oficina'}</button>
-        {sede && <Suspense fallback={<p>Cargando mapa de ubicación…</p>}><EditorPunto key={`${form.sedeId}:${form.unidadId}:${oficinaId}`} punto={valido} mover={mover} sede={sede} edificio={edificios.find(f => f.properties.id === form.edificioId)} /></Suspense>}
+        {sede && <Suspense fallback={<p>Cargando mapa de ubicación…</p>}><EditorPunto key={`${form.sedeId}:${form.unidadId}:${oficinaId}`} punto={valido} mover={mover} bloqueado={bloqueado || guardada} sede={sede} edificio={edificios.find(f => f.properties.id === form.edificioId)} /></Suspense>}
         <p>Formato WGS84, grados decimales. Conserva los signos negativos. Si tienes coordenadas UTM, conviértelas antes de pegarlas.</p>
         <label>Nombre de oficina<input required maxLength={250} value={form.nombre} onChange={e => cambiar('nombre', e.target.value)} /></label><label>Código de oficina<input readOnly value={form.codigo} /></label>
         <details><summary>Edificio, piso, referencia y contacto (opcional)</summary><div className="grilla-admin">
@@ -103,7 +107,7 @@ export default function RegistrarOficina({ datos, actualizado }: { datos: Datos;
         {Boolean(original?.properties.verificado_en) && <p>Verificación anterior: {String(original?.properties.verificado_en)}. Si cambias el punto, debes verificarlo de nuevo.</p>}
         <div className="acciones-gps"><button className="boton-principal" type="submit">{ocupado ? 'Guardando ubicación…' : guardada ? 'Ubicación guardada' : 'Guardar ubicación'}</button></div>
       </fieldset>
-      {guardada && original && <button type="button" onClick={() => cargar(form.unidadId, original)}>Editar esta ubicación</button>}
+      {guardada && original && <button type="button" disabled={bloqueado} onClick={() => cargar(form.unidadId, original)}>Editar esta ubicación</button>}
     </>}
     {error && <p ref={aviso} tabIndex={-1} role="alert" className="aviso-gps">{error}</p>}{mensaje && <p role="status" className={guardada ? 'guardado-gps' : ''}>{mensaje}</p>}
   </form>
