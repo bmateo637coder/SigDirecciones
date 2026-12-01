@@ -9,7 +9,8 @@
     "lint": "correcto",
     "typescript": "correcto",
     "originales": { "archivos": 40, "sha256": "coinciden con revisión inicial" },
-    "publicacion_https": "pendiente de verificar el despliegue final"
+    "publicacion_https": { "pasaron": 2, "url_probada": "https://sig-uagrm-grupo10.pages.dev/", "incluye": "Versión 0.6.0, MapDir real anónimo, consulta de atributos, cruce entre capas, descarga GeoJSON bajo CSP, actualización conservando filtros, directorio, instalación Chromium, sensores controlados y copia sin conexión en celular" },
+    "npm_audit": { "produccion": 0, "todas_las_dependencias": 0 }
   },
   "mapdir_lectura_anonima": {
     "fecha": "2026-11-30",
@@ -29,5 +30,16 @@
     "respaldo_anterior_preservado": true,
     "originales_preservados": true
   },
-  "publicacion": { "proyecto": "sig-uagrm-grupo10", "url": "https://sig-uagrm-grupo10.pages.dev/", "estado": "preparada, pendiente de despliegue final" }
+  "publicacion": {
+    "proyecto": "sig-uagrm-grupo10",
+    "url": "https://sig-uagrm-grupo10.pages.dev/",
+    "despliegue": "https://961903c0.sig-uagrm-grupo10.pages.dev/",
+    "commit_codigo": "b98b3be04e126facc16dc1e1da27645c121d570a",
+    "estado": "publicada y verificada por HTTPS",
+    "archivos": 25,
+    "bytes": 1457346,
+    "zip_sha256": "638bf1bd93c329a5df012a3e76902b6b85401044503d9cb29e2940abd664da08",
+    "modulo_principal_kb": 346.44,
+    "credenciales_privadas_detectadas_en_paquete": 0
+  }
 }

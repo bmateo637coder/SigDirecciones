@@ -6,6 +6,8 @@ Repositorio compartido del proyecto de Sistemas de Información Geográfica para
 
 La consulta pública permite filtrar oficinas en el mapa y carreras en el directorio. Con conexión, recibe los cambios del equipo automáticamente cada 30 segundos y al volver a la página. Ver [filtros y actualización de datos](sig-uagrm-grupo10/plan/filtros-y-actualizacion-publica.md).
 
+La versión **0.6.0** añade consultas de atributos en todas las capas, condiciones Y/O y cruces por cercanía, intersección o edificio compartido. Los resultados se resaltan en el mapa y se pueden descargar como GeoJSON, sin iniciar sesión. Ver [guía de consultas entre capas](sig-uagrm-grupo10/plan/consultas-entre-capas.md).
+
 ## Qué carpeta usar
 
 - **`sig-uagrm-grupo10/`**: proyecto vigente. Contiene la web, el esquema SQL, scripts ETL, capas originales, documentación y pruebas.

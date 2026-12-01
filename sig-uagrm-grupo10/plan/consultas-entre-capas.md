@@ -41,3 +41,5 @@ Los ejemplos pueden devolver cero: se consultan únicamente los atributos regist
 `tests/e2e/consultas.spec.ts` recorre la consulta pública, cruces espaciales, cruce por edificio con fixtures, exportación, ficha, límites y celular. `tests/admin/sincronizacion.spec.ts` comprueba además altas, movimientos y bajas que modifican una consulta entre capas sin perder sus filtros.
 
 Los fixtures se interceptan en el navegador o se construyen en memoria. No se añaden oficinas ficticias a MapDir. Los resultados finales de las pruebas y la publicación se registran en `verificacion-consultas-capas.json`.
+
+Publicada y verificada el 30/11/2026 en https://sig-uagrm-grupo10.pages.dev/, despliegue https://961903c0.sig-uagrm-grupo10.pages.dev/. La consulta anónima de esta revisión devolvió cero ambientes; los edificios, áreas, vías y la entrada están disponibles. No se añadieron puntos para rellenar el mapa. Pasaron 79 pruebas unitarias, los 17 recorridos públicos (incluida la repetición de los corregidos), seis de administración/sincronización controlada y dos sobre el sitio HTTPS real. Build, lint, TypeScript, auditoría de dependencias y huellas de 40 originales correctos.
