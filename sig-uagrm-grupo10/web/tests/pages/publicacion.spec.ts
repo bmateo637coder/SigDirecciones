@@ -1,6 +1,7 @@
 import { test, expect, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import type { Datos } from '../../src/modelo'
+import { version } from '../../package.json'
 
 const datos = JSON.parse(readFileSync(new URL('../../public/datos/campus.json', import.meta.url), 'utf8')) as Datos
 const entrada = datos.features.find(f => f.properties.capa === 'punto_interes')!
@@ -32,7 +33,8 @@ test('Pages: cabeceras, búsqueda, directorio y recursos de instalación bajo CS
   expect(headers['content-security-policy']).toContain("script-src 'self'")
   await abrirMapa(page)
   if (process.env.SIG_REQUIERE_SUPABASE === '1') await expect(page.getByText('Conectado a Supabase', { exact: true })).toBeVisible()
-  await expect(page.getByText('Versión 0.7.0', { exact: true })).toBeVisible()
+  await expect(page.getByText(`Versión ${version}`, { exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Instalar Mapa UAGRM', exact: true })).toBeInViewport()
   const consulta = page.getByRole('region', { name: 'Consultar información de las capas' })
   await consulta.getByRole('button', { name: 'Edificios de 2 o más pisos' }).click()
   await expect(page.locator('.resultado-consulta').first()).toBeAttached()
@@ -87,8 +89,17 @@ test('Pages celular: sensores con permisos propios y capas sin conexión', async
   await context.grantPermissions(['geolocation'])
   await context.setGeolocation({ longitude: entrada.geometry.coordinates[0], latitude: entrada.geometry.coordinates[1], accuracy: 5 })
   await page.addInitScript(() => Object.defineProperty(DeviceOrientationEvent, 'requestPermission', { value: async () => 'granted', configurable: true }))
+  // Verificar la alternativa manual con recursos reales, sin depender de que
+  // Chromium decida ofrecer un diálogo nativo durante esta ejecución.
+  await page.addInitScript(() => window.addEventListener('beforeinstallprompt', evento => { evento.preventDefault(); evento.stopImmediatePropagation() }))
   await page.goto('/')
   await abrirMapa(page)
+  const instalar = page.getByRole('button', { name: 'Instalar Mapa UAGRM', exact: true })
+  await expect(instalar).toBeInViewport()
+  await instalar.click()
+  const ayuda = page.getByRole('dialog', { name: 'Instalar Mapa UAGRM' })
+  await expect(ayuda).toBeVisible()
+  await ayuda.getByRole('button', { name: 'Cerrar instrucciones de instalación' }).click()
   await page.getByRole('button', { name: 'Apuntar', exact: true }).click()
   await page.getByRole('button', { name: 'Activar GPS y brújula' }).click()
   await expect(page.getByText('Sin brújula: lo más cercano a mí.', { exact: false })).toBeVisible()
