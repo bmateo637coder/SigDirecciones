@@ -1,0 +1,12 @@
+{
+  "fecha": "2026-12-02T03:22:37.283Z",
+  "url": "https://sig-uagrm-grupo10.pages.dev/",
+  "version": "0.7.0",
+  "auth_real": true,
+  "reapertura_offline": true,
+  "formulario_gps_disponible": true,
+  "cierre_bloquea_acceso": true,
+  "escrituras_en_tablas": 0,
+  "oficinas_ficticias": false,
+  "gps_fisico_probado": false
+}

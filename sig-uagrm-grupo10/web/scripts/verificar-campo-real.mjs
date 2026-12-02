@@ -28,19 +28,26 @@ try {
     const clave = Object.keys(localStorage).find(k => k.endsWith(':sesion'))
     return clave ? JSON.parse(localStorage.getItem(clave)).access_token : ''
   })
-  etapa = 'instalación y reapertura sin conexión'
-  await page.evaluate(async () => { await navigator.serviceWorker.ready })
+  etapa = 'preparar service worker'
+  await expect(page.getByRole('button', { name: 'Recargar datos', exact: true })).toBeEnabled()
+  await page.evaluate(async () => { await Promise.race([navigator.serviceWorker.ready, new Promise((_resolve, reject) => setTimeout(() => reject(new Error('Preparación pendiente')), 30000))]) })
+  etapa = 'reapertura en línea'
   await page.reload({ waitUntil: 'domcontentloaded' })
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller))
+  await expect(page.getByRole('heading', { name: 'Captura de campo habilitada', exact: true }).or(page.getByRole('button', { name: 'Continuar sin conexión', exact: true }))).toBeVisible()
+  etapa = 'reapertura sin conexión'
   await context.setOffline(true)
   await page.reload({ waitUntil: 'domcontentloaded' })
   const continuar = page.getByRole('button', { name: 'Continuar sin conexión', exact: true })
-  if (await continuar.isVisible()) await continuar.click()
   const form = page.getByRole('form', { name: 'Registrar ubicación de una carrera' })
+  await expect(form.or(continuar)).toBeVisible()
+  if (await continuar.isVisible()) await continuar.click()
+  etapa = 'facultad y carrera sin conexión'
   await form.getByLabel('Facultad de la carrera').selectOption('FICCT')
   const carreras = form.getByLabel('Carrera', { exact: true })
   await carreras.selectOption(await carreras.locator('option').nth(1).getAttribute('value'))
   await expect(form.getByLabel('Latitud GPS')).toBeVisible()
+  etapa = 'formulario GPS habilitado sin conexión'
   await expect(form.getByRole('button', { name: 'Guardar en este teléfono' })).toBeEnabled()
   etapa = 'cerrar acceso local'
   await page.getByRole('button', { name: 'Cerrar sesión', exact: true }).click()

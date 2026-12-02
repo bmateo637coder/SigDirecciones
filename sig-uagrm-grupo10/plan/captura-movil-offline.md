@@ -43,4 +43,6 @@ Desde `web/`: `npm run typecheck`, `npm run lint`, `npm test -- --maxWorkers=2`,
 
 `test:campo` compila con un proyecto ficticio e intercepta sus peticiones. Ese `dist` es de prueba: recompilar siempre con **npm run release** para publicar. Reportes y capturas en `test-results/` y `../salidas/`, excluidos de Git.
 
+Verificación real de lectura: `npm run test:campo:real` usa SIG_ADMIN_EMAIL y SIG_ADMIN_PASSWORD del `.env` local para comprobar Auth, reapertura offline y bloqueo al salir sobre la URL HTTPS estable. No pulsa guardar ni modifica oficinas; revoca la sesión aislada al terminar y genera `plan/verificacion-campo-real.json`, sin credenciales. La compilación de publicación rechaza expresamente el proyecto ficticio de las pruebas.
+
 Referencias: [sesiones de Supabase](https://supabase.com/docs/reference/javascript/auth), [comprobación de usuario](https://supabase.com/docs/reference/javascript/auth-getuser), [transacción IndexedDB completa](https://developer.mozilla.org/en-US/docs/Web/API/IDBTransaction/complete_event), [Web Locks](https://developer.mozilla.org/en-US/docs/Web/API/Web_Locks_API).

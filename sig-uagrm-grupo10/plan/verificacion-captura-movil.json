@@ -1,0 +1,73 @@
+{
+  "version": "0.7.0",
+  "fecha_bolivia": "2026-12-01",
+  "alcance": [
+    "Captura GPS móvil sin conexión con habilitación previa del teléfono",
+    "Sesión persistente opcional, acceso local sin guardar contraseñas",
+    "Cola IndexedDB duradera por proyecto y cuenta",
+    "Corrección, respaldo y descarte confirmado de capturas pendientes",
+    "Sincronización con app visible al reconectar, recuperar foco y por intervalo",
+    "Idempotencia de inserciones, control de versiones y revisión de conflictos",
+    "Límites y edificios locales, controles táctiles y acceso rápido desde la PWA"
+  ],
+  "correcciones_verificadas": [
+    "La sesión normal sigue en memoria al desactivar recordar equipo",
+    "Una sesión persistente eliminada no reaparece desde una copia de memoria",
+    "El envío arranca al terminar el acceso o resolver un borrador, con espera entre reintentos",
+    "Un POST aplicado con respuesta perdida no duplica la oficina",
+    "Un cambio concurrente conserva la captura y no sobrescribe al compañero",
+    "Un fallo de almacenamiento conserva el formulario sin afirmar que quedó guardado",
+    "La fecha verificada corresponde a la captura, no al día de sincronización",
+    "Varias capturas usan dos lecturas completas por lote",
+    "El empaquetado rechaza compilaciones con el proyecto ficticio de pruebas"
+  ],
+  "pruebas": {
+    "unitarias": { "pasaron": 88, "archivos": 11 },
+    "visor": { "casos_distintos": 19, "suite_inicial_correctos": 18, "repeticion_mapa_correctos": 3, "resultado_final": "correcto" },
+    "administracion": { "casos_distintos": 11, "suite_inicial_correctos": 10, "repeticion_auth_correctos": 1, "resultado_final": "correcto" },
+    "captura_movil": {
+      "casos_distintos": 6,
+      "pasaron_suite_completa": 6,
+      "refuerzo_final_sesion_y_captura": 2,
+      "pantalla": "390x844, táctil, Chromium",
+      "incluye": ["service worker real", "corte de red", "recarga offline", "GPS controlado", "respaldo sin tokens", "respuesta HTTP perdida", "conflictos", "sesión vencida", "cambio de cuenta", "almacenamiento lleno", "envío en lote"]
+    },
+    "nota_plazos": "Dos recorridos largos agotaron el plazo global bajo carga de la máquina. Se conservaron sus comprobaciones, se ajustó el plazo de esos casos y pasaron al repetir. La compilación de la PWA se separó de la espera de arranque HTTP.",
+    "typescript": "correcto",
+    "lint": "correcto",
+    "empaquetado_python": { "pasaron": 5 },
+    "npm_audit_produccion": { "vulnerabilidades": 0 },
+    "https_publicado": { "pasaron": 2, "url": "https://sig-uagrm-grupo10.pages.dev/", "incluye": "Versión 0.7.0, MapDir anónimo real, filtros, búsqueda, directorio, CSP, GeoJSON, instalación, sensores controlados y capas offline" },
+    "auth_real_solo_lectura": { "resultado": "correcto", "evidencia": "verificacion-campo-real.json", "incluye": "Login real, habilitación, reapertura offline, formulario GPS disponible y cierre de acceso", "escrituras_en_tablas": 0 }
+  },
+  "seguridad": {
+    "migraciones_o_seed_repetidos": false,
+    "oficinas_ficticias_en_produccion": false,
+    "coordenadas_inventadas": false,
+    "credenciales_publicadas": false,
+    "originales_o_respaldos_modificados": false,
+    "archivos_del_usuario_eliminados": false,
+    "sincronizacion_exige_cuenta_propietaria_y_rls": true,
+    "cache_publica_separada_de_sesion_y_capturas": true
+  },
+  "limites": [
+    "Primera habilitación con internet en el mismo navegador o PWA instalada",
+    "Envío automático con la aplicación abierta y visible; no se promete envío con navegador cerrado",
+    "El navegador puede desalojar datos; conservar respaldos y evitar incógnito",
+    "Fotos y edición general siguen necesitando conexión",
+    "GPS e instalación en un teléfono físico pendientes; los sensores se probaron de forma controlada"
+  ],
+  "publicacion": {
+    "proveedor": "Cloudflare Pages",
+    "proyecto": "sig-uagrm-grupo10",
+    "url": "https://sig-uagrm-grupo10.pages.dev/",
+    "acceso_movil": "https://sig-uagrm-grupo10.pages.dev/#campo",
+    "despliegue": "https://1e774e31.sig-uagrm-grupo10.pages.dev/",
+    "commit_codigo": "8620fe746adbeefaa7a860e3732f53ce98b39bb0",
+    "estado": "publicada y verificada por HTTPS",
+    "archivos": 29,
+    "bytes": 1485064,
+    "zip_sha256": "a2e46cf0f42011ee037d8716dbbb678da255362f3aacffaede669848ffbf90f5",
+    "cambios_posteriores_al_build": "Documentación y comprobador real de lectura; sin cambios en la aplicación publicada"
+  }
+}

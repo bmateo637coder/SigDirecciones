@@ -126,11 +126,11 @@ npm run test
 npm run test:e2e
 ```
 
-48 pruebas de datos cubren copia validada, directorio, búsqueda, colores, enlaces, paginación, RPC y rutas. Catorce casos de rutas se contrastan con resultados de public.ruta() en PostgreSQL/PostGIS/pgRouting real, incluidos centros médicos y elementos de seguridad sintéticos dentro de transacciones revertidas. Nunca se exportan esos puntos de prueba a public/.
+88 pruebas de datos cubren copia validada, directorio, búsqueda, consultas de capas, paginación, RPC, rutas y envío seguro de capturas. Catorce casos de rutas se contrastan con resultados de public.ruta() en PostgreSQL/PostGIS/pgRouting real, incluidos centros médicos y elementos de seguridad sintéticos dentro de transacciones revertidas. Nunca se exportan esos puntos de prueba a public/.
 
 Para regenerar los resultados SQL de referencia, desde la raíz: `python scripts/probar_rutas_web.py`. Requiere el entorno PostgreSQL aislado de Fase 2 y no lee DATABASE_URL. Después ejecutar `npm run test` en web/. La comparación admite 0,2 m por la precisión de exportación y redondeo; también comprueba extremos, vértices curvos, servicios y mensajes de error.
 
-Nueve recorridos Chromium del visor verifican escritorio, celular, teclado, recuperación de errores, directorio, selección de extremos, GPS simulado y rutas. Playwright inicia y detiene su servidor; las capturas quedan en `../salidas/web/` y el reporte en `test-results/`. Si Chromium no está instalado, ejecutar una vez `npx playwright install chromium`. El GPS se controla en las pruebas del navegador; no se verificó un receptor de un teléfono físico.
+19 recorridos del visor, 11 de administración y 6 de captura móvil verifican los flujos locales, más dos casos HTTPS de Pages. Las suites de navegador se ejecutan en serie. Las capturas quedan en `../salidas/web/` y los reportes en `test-results/`. Si Chromium no está instalado, ejecutar una vez `npx playwright install chromium`. El GPS se controla en las pruebas del navegador; no se verificó un receptor físico. `npm run test:campo:real` comprueba Auth, apertura offline y cierre sobre el sitio real, con cero escrituras de oficinas y sin imprimir credenciales.
 
 La revisión de componentes aplica las guías de React: consultas independientes en paralelo, cancelación de efectos y solicitudes, claves estables, derivación de datos y carga diferida del mapa, directorio y planificador. GPS y brújula se solicitan solo por acción explícita. Los sensores se liberan al salir. Auth conserva la sesión en memoria por defecto; habilitar el teléfono permite conservarla para la captura local, sin guardar contraseñas. La sincronización vuelve a comprobar la cuenta y los permisos.
 
