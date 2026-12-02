@@ -1,14 +1,14 @@
 {
   "name": "sig-uagrm-grupo10",
   "private": true,
-  "version": "0.6.1",
+  "version": "0.7.0",
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build",
     "lint": "eslint . --max-warnings 0",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run tests/modelo.test.ts tests/datos.test.ts tests/directorio.test.ts tests/rutas.test.ts tests/apuntar.test.ts tests/administracion.test.ts tests/cabeceras.test.ts tests/ubicacion.test.ts tests/sincronizacion.test.ts tests/consultas.test.ts",
+    "test": "vitest run tests/modelo.test.ts tests/datos.test.ts tests/directorio.test.ts tests/rutas.test.ts tests/apuntar.test.ts tests/administracion.test.ts tests/cabeceras.test.ts tests/ubicacion.test.ts tests/sincronizacion.test.ts tests/consultas.test.ts tests/campo.test.ts",
     "test:e2e": "playwright test",
     "preview": "vite preview --host 127.0.0.1",
     "test:pwa": "playwright test --config playwright.pwa.config.ts",
@@ -17,7 +17,9 @@
     "pages:dev": "wrangler pages dev --ip 127.0.0.1 --port 8788",
     "test:pages": "playwright test --config playwright.pages.config.ts",
     "release": "npm run build && python ../scripts/preparar_publicacion.py",
-    "deploy": "npm run release && wrangler pages deploy --project-name sig-uagrm-grupo10 --branch master"
+    "deploy": "npm run release && wrangler pages deploy --project-name sig-uagrm-grupo10 --branch master",
+    "test:campo": "node scripts/probar-campo.mjs",
+    "test:campo:real": "node scripts/verificar-campo-real.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.119.2",

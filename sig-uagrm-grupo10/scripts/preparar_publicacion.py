@@ -37,6 +37,8 @@ def preparar():
             raise RuntimeError(f'Archivo mayor a 25 MiB: {nombre}')
         if path.suffix in ['.js', '.json', '.html', '.css']:
             texto = contenido.decode('utf8')
+            if 'https://fase5.supabase.test' in texto or 'sb_publishable_solo_prueba_sin_cuenta' in texto:
+                raise RuntimeError('El build contiene la configuración de pruebas de campo. Recompile con npm run release antes de publicar.')
             if re.search(r'sb_secret_[A-Za-z0-9_-]{16,}|postgres(?:ql)?://[^\s:]+:[^\s@]+@', texto):
                 raise RuntimeError(f'Posible credencial privada en {nombre}; no se generó el paquete.')
             for token in re.findall(r'eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+', texto):

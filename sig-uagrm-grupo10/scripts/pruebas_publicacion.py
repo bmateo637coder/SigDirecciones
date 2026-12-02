@@ -63,6 +63,12 @@ class Publicacion(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, 'puntos de prueba'):
             self.preparar()
 
+    def test_rechaza_build_del_fixture_de_campo(self):
+        (self.dist / 'sw.js').write_text('https://fase5.supabase.test', encoding='utf8')
+        with self.assertRaisesRegex(RuntimeError, 'configuración de pruebas'):
+            self.preparar()
+        self.assertFalse((self.root / 'salida/sig-uagrm-grupo10.zip').exists())
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

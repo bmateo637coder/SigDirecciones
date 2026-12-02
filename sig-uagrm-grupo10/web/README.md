@@ -2,7 +2,7 @@
 
 Visor React + Vite + TypeScript + react-leaflet y Tailwind. Incluye mapa, fichas, búsqueda, directorio, rutas, modo de apuntar, administración con sesión y PWA. ArcMap sigue siendo la herramienta de edición cartográfica; Leaflet dibuja la información en el navegador, según el prompt adoptado.
 
-La versión **0.6.1** protege borradores de GPS, datos y fotos al cambiar de sección; bloquea la navegación durante guardados y evita tratar aulas como oficinas. El buscador tiene plazo de 20 segundos, reintento y navegación con teclado. Las fichas muestran más atributos y la consulta permite recuperar coincidencias ocultas. Ver [revisión de fiabilidad](../plan/revision-fiabilidad.md).
+La versión **0.7.0** añade captura GPS móvil sin conexión, habilitación del teléfono, cola persistente, corrección de pendientes y sincronización con protección de conflictos y duplicados. Ver [guía de campo](../plan/captura-movil-offline.md). Conserva las mejoras de [fiabilidad 0.6.1](../plan/revision-fiabilidad.md) y las consultas públicas entre capas.
 
 ## Abrir en esta computadora
 
@@ -57,13 +57,13 @@ Editar un extremo, cambiar accesibilidad o radio, o limpiar el recorrido cancela
 
 La [guía de Fase 5](../plan/fase-5.md) explica los sensores, permisos y administración. En el menú, abrir **Apuntar** y pulsar **Activar GPS y brújula**. El cono tiene 30° y 80 m; sin rumbo absoluto se muestran lugares cercanos. La copia actual tiene una entrada y cero oficinas levantadas: no se fabrican resultados. Se indica la precisión y se liberan los sensores al salir o esconder la página.
 
-**Administrar** permite iniciar sesión solo cuando Supabase está configurado y la vista es remota. No ofrece registro público. Las cuentas se habilitan en Supabase Auth según `../supabase/README.md`; no hay contraseñas ni usuarios creados por el frontend. Se editan unidades y ambientes del Grupo 10, se verifican ambientes, se mueve su punto, se suben fotos y se consultan las tres vistas de calidad. La unidad no tiene geometría ni fecha de verificación en el modelo.
+**Administrar** y **Capturar GPS** permiten entrar con la cuenta del equipo cuando Supabase está configurado. Habilitar el teléfono permite continuar localmente sin conexión y guardar GPS pendientes; la primera entrada requiere internet. No hay registro público ni contraseñas creadas por el frontend. Se editan unidades y ambientes del Grupo 10, se suben fotos y se consultan vistas de calidad con conexión. La unidad no tiene geometría ni fecha de verificación.
 
-Los cambios requieren conexión, sesión y RLS; se comprueba `actualizado_en` para evitar sobrescribir otra edición. Un movimiento rechazado conserva la geometría anterior. Las fotos admiten JPEG/PNG/WebP hasta 10 MB, con ruta leída del grupo y UUID. Si ya hay una principal, subir las adicionales sin esa opción. La limpieza de un archivo cuya ficha falla es compensatoria y reporta cualquier fallo. Guardar una ubicación o sus atributos renueva automáticamente los datos del mapa y del directorio; después de subir fotos, **Recargar datos** permite actualizar sus fichas.
+Los cambios compartidos requieren conexión, sesión y RLS; se comprueba `actualizado_en` para evitar sobrescribir otra edición. El GPS de un teléfono habilitado se puede guardar localmente y sincronizar después. Un movimiento rechazado conserva la geometría anterior. Las fotos admiten JPEG/PNG/WebP hasta 10 MB, con ruta leída del grupo y UUID. Si ya hay una principal, subir las adicionales sin esa opción. La limpieza de un archivo cuya ficha falla es compensatoria y reporta cualquier fallo. Un envío confirmado renueva mapa y directorio; después de subir fotos, **Recargar datos** actualiza sus fichas.
 
 Para instalar y probar sin conexión, ejecutar `npm run build` y `npm run preview`, abrir `http://127.0.0.1:4173` y esperar el aviso de copia lista. El navegador puede ofrecer **Instalar Mapa UAGRM**; en Safari se usa Compartir → Añadir a pantalla de inicio. El servidor de desarrollo no habilita el service worker. La PWA precarga todos los módulos, capas públicas y directorio; las fotos remotas y mosaicos OSM requieren red.
 
-Al fallar Supabase se ofrece **Abrir copia pública de lectura**, con fecha visible y búsqueda/rutas locales. Una lectura remota correcta conserva su snapshot público por proyecto; si aún no existe, se puede abrir la copia del ETL entregado. Nunca se cambian RPC fallidas por datos locales sin esa elección. No se guardan sesiones, contraseñas ni GPS en la caché; no se encolan escrituras sin red. El navegador puede eliminar la caché por falta de espacio.
+Al fallar Supabase se ofrece **Abrir copia pública de lectura**; si el dispositivo está sin conexión al arrancar se abre su copia con fecha y origen visibles. La lectura remota correcta conserva el snapshot público por proyecto; si no existe queda la copia ETL de lectura. Las RPC fallidas no se reemplazan silenciosamente. La cola GPS usa IndexedDB separado de la caché pública. La sesión solo persiste al habilitar el equipo y nunca se guarda la contraseña. El navegador puede eliminar datos por falta de espacio: evita incógnito, conserva respaldos y no borres datos con pendientes.
 
 Pruebas adicionales, una después de otra desde `web/`:
 
@@ -132,7 +132,7 @@ Para regenerar los resultados SQL de referencia, desde la raíz: `python scripts
 
 Nueve recorridos Chromium del visor verifican escritorio, celular, teclado, recuperación de errores, directorio, selección de extremos, GPS simulado y rutas. Playwright inicia y detiene su servidor; las capturas quedan en `../salidas/web/` y el reporte en `test-results/`. Si Chromium no está instalado, ejecutar una vez `npx playwright install chromium`. El GPS se controla en las pruebas del navegador; no se verificó un receptor de un teléfono físico.
 
-La revisión de componentes aplica las guías de React: consultas independientes en paralelo, cancelación de efectos y solicitudes, claves estables, derivación de datos y carga diferida del mapa, directorio y planificador. GPS y brújula se solicitan solo por acción explícita. Los sensores se liberan al salir; la administración requiere Supabase Auth y conserva la sesión solo en memoria.
+La revisión de componentes aplica las guías de React: consultas independientes en paralelo, cancelación de efectos y solicitudes, claves estables, derivación de datos y carga diferida del mapa, directorio y planificador. GPS y brújula se solicitan solo por acción explícita. Los sensores se liberan al salir. Auth conserva la sesión en memoria por defecto; habilitar el teléfono permite conservarla para la captura local, sin guardar contraseñas. La sincronización vuelve a comprobar la cuenta y los permisos.
 
 Fase 5: brújula, administración y PWA. Ver [la entrega y configuración detallada](../plan/fase-5.md). Publicado en https://sig-uagrm-grupo10.pages.dev/. La verificación pública está en Fase 6.
 

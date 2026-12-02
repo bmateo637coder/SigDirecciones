@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test'
 
 test('mapa: sede inicial, búsqueda, ficha, filtros y cambio de sede', async ({ page }) => {
+  test.setTimeout(90000) // Varias sedes, teclado, mosaicos externos y captura en equipos lentos.
   const errors: string[] = []
   page.on('pageerror', e => errors.push(e.message))
   await page.setViewportSize({ width: 1440, height: 1000 })

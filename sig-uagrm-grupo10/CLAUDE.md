@@ -1,5 +1,7 @@
 # SIG UAGRM — Grupo 10
 
+Vigente 1/12/2026: captura móvil offline 0.7.0 autorizada expresamente. Ver `plan/captura-movil-offline.md` y `AGENTS.md`. Sustituye las restricciones históricas de administración solo en línea y sesión exclusivamente en memoria. El repositorio compartido y sus sincronizaciones se gestionan desde la raíz superior. MapDir ya está instalado: no repetir SQL ni seed.
+
 ## Fuente de verdad y estado
 
 Actualización MapDir (2026-11-28): esquema y carga aplicados a Supabase real, registro público cerrado y cero usuarios antes de habilitar permisos de edición. Leer `plan/mapdir.md` y `plan/verificacion-mapdir.json`. No repetir migraciones; `.env` contiene credenciales locales y nunca debe imprimirse. Los estados de Supabase pendiente descritos más abajo corresponden a entregas anteriores. Cuenta del equipo creada y Auth/Storage con sesión real verificados: plan/verificacion-admin-real.json. Quedan pendientes oficinas con coordenadas reales y prueba en teléfono físico.

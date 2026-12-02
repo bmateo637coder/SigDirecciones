@@ -8,6 +8,7 @@ import Buscador from './Buscador'
 import { useRutas, type LadoRuta } from './useRutas'
 import type { Mirada } from './PanelApuntar'
 import Pwa from './Pwa'
+import CampoOffline from './CampoOffline'
 import { carrerasDirectorio, filtrarOficinas, filtroInicial } from './directorio'
 import FiltrosOficinas from './FiltrosOficinas'
 import { useSincronizacion } from './useSincronizacion'
@@ -26,7 +27,7 @@ const iniciales = new Set<Capa>(capas)
 function Contenido({ datos, recargar, onDatos }: { datos: Datos; recargar: () => void; onDatos: (d: Datos) => void }) {
   const proteccion = useProteccionEdicion()
   const conectado = usaRemoto(datos)
-  const [vista, setVista] = useState<'mapa' | 'directorio' | 'admin'>('mapa')
+  const [vista, setVista] = useState<'mapa' | 'directorio' | 'admin'>(() => location.hash === '#campo' ? 'admin' : 'mapa')
   const [panelTipo, setPanelTipo] = useState<'explorar' | 'rutas' | 'apuntar'>('explorar')
   const [mirada, setMirada] = useState<Mirada | null>(null)
   const rutas = useRutas(datos)
@@ -110,12 +111,12 @@ function Contenido({ datos, recargar, onDatos }: { datos: Datos; recargar: () =>
       <span className="cabecera-lugar"><MapPin size={15} />Santa Cruz, Bolivia</span>
       <span className="etiqueta-proyecto">Proyecto SIG <span>2026</span></span>
     </header>
-    <Pwa />
+    <Pwa abrirCampo={() => { if (proteccion.puedeSalir()) { setVista('admin'); setPanel(false) } }} />
     {conectado && vista !== 'admin' && <div className="datos-vivos" aria-label="Actualización de datos públicos">
       <span role="status">{sincronizacion.error || (sincronizacion.ocupado ? 'Consultando cambios…' : `Actualización automática cada 30 s · Última consulta: ${new Date(sincronizacion.consultado).toLocaleTimeString('es-BO')}`)}</span>
       <button disabled={sincronizacion.ocupado} onClick={() => void sincronizacion.actualizar()}>Actualizar datos</button>
     </div>}
-    {remoto && datos.meta.origen.startsWith('Copia') && <p className="estado-pwa" role="status">{datos.meta.origen} · {datos.meta.generado_en}. Solo lectura; rutas y búsqueda locales. <button onClick={recargar}>Reconectar a Supabase</button></p>}
+    {remoto && datos.meta.origen.startsWith('Copia') && <p className="estado-pwa" role="status">{datos.meta.origen} · {new Date(datos.meta.generado_en).toLocaleString('es-BO')}. Capas sin actualizar; captura GPS en equipos habilitados. <button disabled={proteccion.ocupado} onClick={() => { if (proteccion.puedeSalir()) recargar() }}>Reconectar a Supabase</button></p>}
     {vista === 'admin' && <Suspense fallback={<main className="cargando">Cargando administración…</main>}><Admin datos={datos} onDatos={onDatos} /></Suspense>}
     {vista === 'directorio' && <Suspense fallback={<main className="cargando" role="status">Cargando directorio…</main>}><Directorio datos={datos} verMapa={seleccionar} /></Suspense>}
     <main className="espacio-mapa" id="contenido" hidden={vista !== 'mapa'}>
@@ -185,7 +186,8 @@ export default function App() {
       setError('La carga está tardando demasiado. Revisa la conexión y vuelve a intentar.' + (remoto ? ' También puedes abrir la copia pública de lectura.' : ''))
       controller.abort()
     }, 20000)
-    cargarDatos(controller.signal).then(data => {
+    const carga = !navigator.onLine && remoto ? cargarCopia() : cargarDatos(controller.signal)
+    carga.then(data => {
       if (!controller.signal.aborted) {
         if (!data.features.some(f => f.properties.capa === 'sede' && f.properties.codigo === 'CU')) throw new Error('La base no contiene la sede CU. Carga las sedes antes de abrir el mapa.')
         setDatos(data)
@@ -197,5 +199,5 @@ export default function App() {
   const abrirCopia = async () => { try { setDatos(await cargarCopia()); setError('') } catch (e) { setError(e instanceof Error ? e.message : 'No hay copia disponible.') } }
   if (error) return <main className="pantalla-estado"><MapPin size={42} /><h1>No pudimos abrir el mapa</h1><p role="alert">{error}</p><button className="boton-principal" onClick={recargar}>Volver a intentar</button>{remoto && <button className="boton-secundario" onClick={() => void abrirCopia()}>Abrir copia pública de lectura</button>}</main>
   if (!datos) return <main className="pantalla-estado" aria-busy="true"><div className="spinner" /><h1>Cargando el mapa de la UAGRM</h1><p>Preparando sedes y capas universitarias…</p></main>
-  return <ContextoEdicion.Provider value={proteccion}><Contenido datos={datos} recargar={recargar} onDatos={actualizarDatos} /></ContextoEdicion.Provider>
+  return <ContextoEdicion.Provider value={proteccion}><CampoOffline onDatos={actualizarDatos}><Contenido datos={datos} recargar={recargar} onDatos={actualizarDatos} /></CampoOffline></ContextoEdicion.Provider>
 }

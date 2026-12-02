@@ -5,6 +5,7 @@ import type { Datos, Lugar } from '../../src/modelo'
 const raw = JSON.parse(readFileSync(new URL('../../public/datos/campus.json', import.meta.url), 'utf8')) as Datos
 
 test('Auth → unidad → ambiente rechazado → foto → calidad → cerrar sesión; caché sin JWT', async ({ page }) => {
+  test.setTimeout(120000) // Incluye la compilación inicial de Vite y todo el recorrido de Auth/fotos.
   const unidad = { ...raw.unidades.find(u => u.codigo === 'FICCT-SIS')! }
   const edificio = raw.features.find(f => f.properties.capa === 'edificio' && f.properties.sede_id === 2) || raw.features.find(f => f.properties.capa === 'edificio')!
   const ambiente: Lugar = { id: 999999, capa: 'ambiente', codigo: 'PRUEBA-EDITOR', nombre: 'Ambiente exclusivo de prueba', tipo_ambiente_id: raw.tipos.find(t => t.capa === 'ambiente')!.id, unidad_id: unidad.id, edificio_id: edificio.properties.id, sede_id: edificio.properties.sede_id, grupo_id: 10, actualizado_en: '2026-11-27T12:00:00Z' }

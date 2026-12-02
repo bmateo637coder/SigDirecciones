@@ -1,5 +1,7 @@
 # Instrucciones del proyecto
 
+Captura móvil 0.7.0 solicitada el 1/12/2026: leer `plan/captura-movil-offline.md`. Sustituye la prohibición histórica de escrituras offline y sesiones persistentes. Solo el teléfono habilitado explícitamente conserva acceso; GPS se guarda en IndexedDB por proyecto/cuenta y se envía con Auth/RLS al volver internet. No guardar contraseñas ni subir fixtures a MapDir. Mantener idempotencia, versiones de actualización y bloqueo entre pestañas. No repetir migraciones ni seed. El envío necesita la app abierta. Para publicar después de `test:campo`, recompilar con `npm run release` para quitar la configuración ficticia del build.
+
 Seguir `CLAUDE.md` y `PROMPT_CLAUDE_CODE.md` como guía adoptada por el usuario.
 No modificar `docs/` ni `datos/`. Usar `docs/modelo-comun.md` como fuente del esquema.
 Trabajar por fases y detenerse al final de cada fase para revisión del usuario.

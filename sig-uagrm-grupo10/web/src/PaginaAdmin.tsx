@@ -5,6 +5,8 @@ import { camposAmbiente, camposUnidad, guardarAtributos, hoyLocal, leerCalidad, 
 import { listaTextos, type Datos, type Lugar } from './modelo'
 import { dentroSede } from './ubicacion'
 import { useProteccionEdicion, useProteccionFormulario } from './edicion'
+import { useCampo } from './contextoCampo'
+import { almacenamientoSesion, autorizarEquipo, olvidarEquipo, recordarEquipo } from './sesionCampo'
 
 const EditorPunto = lazy(() => import('./EditorPunto'))
 const RegistrarOficina = lazy(() => import('./RegistrarOficina'))
@@ -85,12 +87,14 @@ function Calidad() {
 }
 
 export default function PaginaAdmin({ datos, onDatos }: { datos: Datos; onDatos: (d: Datos) => void }) {
+  const campo = useCampo()
   const proteccion = useProteccionEdicion()
   const [session, setSession] = useState<Session | null>(null)
   const [mensaje, setMensaje] = useState(''), [ocupado, setOcupado] = useState(false)
   const [vista, setVista] = useState<'gps' | 'datos' | 'fotos' | 'calidad'>('gps')
   const [tabla, setTabla] = useState<TablaEditable>('unidad'), [id, setId] = useState('')
-  const [revision, setRevision] = useState(0), [actuales, setActuales] = useState(datos)
+  const [revision, setRevision] = useState(0)
+  const actuales = datos
   const [recarga, setRecarga] = useState(0)
   useProteccionFormulario(false, ocupado)
   useEffect(() => {
@@ -101,8 +105,18 @@ export default function PaginaAdmin({ datos, onDatos }: { datos: Datos; onDatos:
   const entrar = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault(); const form = e.currentTarget, values = new FormData(form); setOcupado(true); setMensaje('')
     try {
-      const { error } = await clienteEditor().auth.signInWithPassword({ email: String(values.get('email')).trim(), password: String(values.get('password')) })
+      if (!navigator.onLine) throw new Error('La primera entrada necesita internet. Si ya habilitaste este teléfono, usa Continuar sin conexión.')
+      const recordar = values.get('campo') === 'on'
+      if (recordar) recordarEquipo(true)
+      const { data, error } = await clienteEditor().auth.signInWithPassword({ email: String(values.get('email')).trim(), password: String(values.get('password')) })
       if (error) throw new Error('No se pudo iniciar sesión. Revisa el correo, la contraseña y la conexión.')
+      if (recordar && data.session) {
+        // Habilitar con los ids y polígonos actuales de la base, guardados también como copia pública.
+        const { cargarDatos } = await import('./datos')
+        onDatos(await cargarDatos(AbortSignal.timeout(20000)))
+        autorizarEquipo(data.session)
+      }
+      else recordarEquipo(false)
       setVista('gps'); form.reset()
     } catch (e) { setMensaje(textoError(e)) } finally { setOcupado(false) }
   }
@@ -110,9 +124,10 @@ export default function PaginaAdmin({ datos, onDatos }: { datos: Datos; onDatos:
     if (!proteccion.puedeSalir()) return
     setOcupado(true)
     try {
+      olvidarEquipo(); campo.bloquear()
       const { error } = await clienteEditor().auth.signOut({ scope: 'local' })
       if (error) throw error
-      setMensaje('Sesión cerrada.'); setVista('gps'); setId('')
+      setMensaje('Sesión cerrada y acceso sin conexión bloqueado. Los pendientes se conservan para la misma cuenta.'); setSession(null); setVista('gps'); setId('')
     } catch { setMensaje('No se pudo cerrar la sesión. Vuelve a intentarlo.') } finally { setOcupado(false) }
   }
   const actualizado = async (guardado = true) => {
@@ -121,7 +136,7 @@ export default function PaginaAdmin({ datos, onDatos }: { datos: Datos; onDatos:
     try {
       const { cargarDatos } = await import('./datos')
       const nuevos = await cargarDatos(AbortSignal.timeout(20000))
-      setActuales(nuevos); onDatos(nuevos); setRevision(n => n + 1)
+      onDatos(nuevos); setRevision(n => n + 1)
       if (!guardado) setRecarga(n => n + 1)
       setMensaje(guardado ? 'Guardado. El mapa y el directorio ya están actualizados.' : 'Datos actualizados.')
     } catch {
@@ -131,16 +146,30 @@ export default function PaginaAdmin({ datos, onDatos }: { datos: Datos; onDatos:
   }
   const registros = (tabla === 'unidad' ? actuales.unidades : actuales.features.filter(f => f.properties.capa === 'ambiente').map(f => f.properties)).filter(l => l.grupo_id === 10)
   const registro = registros.find(l => String(l.id) === id)
+  const habilitar = async () => {
+    if (!session || !campo.online || !usaRemoto(datos)) return
+    try {
+      recordarEquipo(true); almacenamientoSesion.setItem('sesion', JSON.stringify(session)); autorizarEquipo(session)
+      setMensaje('Teléfono habilitado. Abre la aplicación una vez instalada antes de salir a campo. No borres los datos del navegador mientras haya pendientes.')
+    } catch { setMensaje('No se pudo habilitar el almacenamiento. Revisa los permisos del navegador.') }
+  }
+  const conectado = campo.online && Boolean(session) && usaRemoto(actuales)
   return <main className="pagina-admin"><span className="eyebrow">Grupo 10 · Acceso restringido</span><h1>Administración de direcciones de carrera</h1>
-    {!usaRemoto(datos) ? <div className="form-admin"><h2>Vista local de lectura</h2><p>Estás usando la copia de lectura. Vuelve a conectar con Supabase desde el mapa para iniciar sesión y guardar ubicaciones.</p></div>
-      : !session ? <form className="form-admin" onSubmit={e => void entrar(e)}><h2>Iniciar sesión</h2><p>Ingresa con la cuenta del equipo para registrar las ubicaciones de las oficinas.</p><fieldset disabled={ocupado}><legend>Credenciales</legend><label>Correo electrónico<input name="email" type="email" autoComplete="username" required /></label><label>Contraseña<input name="password" type="password" autoComplete="current-password" required /></label><button className="boton-principal" type="submit">{ocupado ? 'Ingresando…' : 'Ingresar'}</button></fieldset></form>
+    {!remoto ? <div className="form-admin"><h2>Vista local de lectura</h2><p>Esta instalación no tiene configurado MapDir. La captura de campo requiere abrir la aplicación publicada.</p></div>
+      : !campo.acceso ? <div>
+        {campo.habilitado && <section className="tarjeta-campo"><h2>Tu teléfono está habilitado</h2><p>Acceso local de {campo.habilitado.email}. Puedes capturar oficinas sin internet; la sincronización comprobará tu cuenta.</p><button className="boton-principal" onClick={campo.continuar}>Continuar sin conexión</button></section>}
+        <form className="form-admin" onSubmit={e => void entrar(e)}><h2>Iniciar sesión</h2><p>Con internet, ingresa con la cuenta del equipo. Habilita este teléfono antes de salir a registrar oficinas.</p><fieldset disabled={ocupado || !campo.online}><legend>Credenciales</legend><label>Correo electrónico<input name="email" type="email" autoComplete="username" required /></label><label>Contraseña<input name="password" type="password" autoComplete="current-password" required /></label><label className="control-capa"><input name="campo" type="checkbox" />Habilitar este teléfono para trabajar sin conexión</label><p className="texto-suave">Solo en tu dispositivo personal. Se conserva la sesión, sin guardar tu contraseña. Quien tenga acceso al teléfono podrá abrir la captura local.</p><button className="boton-principal" type="submit">{ocupado ? 'Ingresando…' : 'Ingresar'}</button></fieldset>{!campo.online && !campo.habilitado && <p role="alert">Conecta este teléfono a internet e inicia sesión una primera vez para habilitar el modo de campo.</p>}</form>
+      </div>
         : <>
-          <div className="barra-admin"><p>Sesión: {session.user.email}</p><button disabled={ocupado || proteccion.ocupado} onClick={() => { if (proteccion.puedeSalir()) void actualizado(false).catch(() => {}) }}>Recargar datos</button><button disabled={ocupado || proteccion.ocupado} onClick={() => void salir()}>Cerrar sesión</button></div>
+          <div className="barra-admin"><p>{conectado ? 'Sesión' : 'Acceso local'}: {campo.acceso.email}</p><button disabled={ocupado || proteccion.ocupado || !campo.online} onClick={() => { if (proteccion.puedeSalir()) void actualizado(false).catch(() => {}) }}>Recargar datos</button><button disabled={ocupado || proteccion.ocupado} onClick={() => void salir()}>Cerrar sesión</button></div>
+          <section className="tarjeta-campo" aria-label="Modo de campo"><h2>{campo.disponible ? 'Captura de campo habilitada' : 'Prepara tu teléfono para salir a campo'}</h2><p>{campo.disponible ? 'Guarda el GPS en este equipo. Los pendientes se enviarán al recuperar internet, con la aplicación abierta y tu sesión válida. Fotos y edición general necesitan conexión.' : 'Habilita este dispositivo con internet para conservar el acceso y capturar ubicaciones cuando pierdas la conexión.'}</p>{!campo.disponible && <button disabled={!conectado || proteccion.ocupado} onClick={() => void habilitar()}>Habilitar este teléfono</button>}{!session && campo.online && <button disabled={proteccion.ocupado} onClick={() => { if (proteccion.puedeSalir()) campo.bloquear() }}>Iniciar sesión para sincronizar</button>}{!campo.online && <p role="status">Sin conexión · trabajando con la copia del {new Date(datos.meta.generado_en).toLocaleDateString('es-BO')}. El mapa base necesita internet; los límites y edificios siguen disponibles.</p>}</section>
           {(proteccion.sucio || proteccion.ocupado) && <p className="mensaje-borrador" role="status">{proteccion.ocupado ? 'Operación en curso. Espera a que termine antes de cambiar de sección.' : 'Hay cambios sin guardar. Guarda el formulario antes de cambiar de sección.'}</p>}
           <nav className="admin-secciones" aria-label="Secciones de administración">
             {([['gps', 'Ubicaciones GPS'], ['datos', 'Datos de carreras'], ['fotos', 'Fotos'], ['calidad', 'Control de calidad']] as const).map(([clave, nombre]) => <button key={clave} type="button" disabled={proteccion.ocupado} aria-pressed={vista === clave} onClick={() => { if (clave === vista || !proteccion.puedeSalir()) return; setVista(clave); setMensaje('') }}>{nombre}</button>)}
           </nav>
           {vista === 'gps' && <Suspense fallback={<p role="status">Cargando registro de ubicaciones…</p>}><RegistrarOficina key={recarga} datos={actuales} actualizado={actualizado} /></Suspense>}
+          {vista !== 'gps' && !conectado && <p role="status">Esta sección necesita conexión y una sesión vigente. Puedes seguir registrando oficinas en Ubicaciones GPS.</p>}
+          <fieldset className="secciones-online" disabled={!conectado}>
           {vista === 'datos' && <section aria-label="Datos de carreras"><h2>Información y contacto</h2><p>Para colocar coordenadas, utiliza la pestaña <strong>Ubicaciones GPS</strong>. Aquí puedes modificar responsables, horarios y otros datos.</p>
             <label>Qué quieres editar<select aria-label="Tabla" disabled={proteccion.ocupado} value={tabla} onChange={e => { if (!proteccion.puedeSalir()) return; setTabla(e.target.value as TablaEditable); setId('') }}><option value="unidad">Información de carreras</option><option value="ambiente">Detalles avanzados de oficinas</option></select></label>
             <label>Registro<select aria-label="Registro" disabled={proteccion.ocupado} value={id} onChange={e => { if (proteccion.puedeSalir()) setId(e.target.value) }}><option value="">Seleccionar…</option>{registros.map(l => <option key={l.id} value={l.id}>{l.codigo} · {l.nombre}</option>)}</select></label>
@@ -149,6 +178,7 @@ export default function PaginaAdmin({ datos, onDatos }: { datos: Datos; onDatos:
           </section>}
           {vista === 'fotos' && <Fotos key={recarga} datos={actuales} />}
           {vista === 'calidad' && <Calidad />}
+          </fieldset>
         </>}
     {mensaje && <p className="mensaje-admin" role="status">{mensaje}</p>}
   </main>

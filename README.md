@@ -4,6 +4,8 @@ Repositorio compartido del proyecto de Sistemas de Información Geográfica para
 
 **Aplicación actual:** [Mapa UAGRM](https://sig-uagrm-grupo10.pages.dev/).
 
+La versión **0.7.0** incorpora captura GPS desde el celular sin conexión, guardado local duradero y sincronización al recuperar internet, con revisión de conflictos. Ver [cómo usar el modo de campo](sig-uagrm-grupo10/plan/captura-movil-offline.md).
+
 La consulta pública permite filtrar oficinas en el mapa y carreras en el directorio. Con conexión, recibe los cambios del equipo automáticamente cada 30 segundos y al volver a la página. Ver [filtros y actualización de datos](sig-uagrm-grupo10/plan/filtros-y-actualizacion-publica.md).
 
 La versión **0.6.0** añade consultas de atributos en todas las capas, condiciones Y/O y cruces por cercanía, intersección o edificio compartido. Los resultados se resaltan en el mapa y se pueden descargar como GeoJSON, sin iniciar sesión. Ver [guía de consultas entre capas](sig-uagrm-grupo10/plan/consultas-entre-capas.md).

@@ -1,4 +1,23 @@
 @import "tailwindcss";
+
+.tarjeta-campo, .pendientes-campo { background: #edf5ef; border: 1px solid #bdd5c7; border-radius: 14px; padding: 1rem; margin-block: 1rem; overflow-wrap: anywhere; }
+.tarjeta-campo h2, .pendientes-campo h2 { font-size: 1.1rem; margin: 0 0 .5rem; }
+.tarjeta-campo p, .pendientes-campo p { margin-block: .5rem; }
+.cabecera-pendientes, .acciones-pendiente { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
+.pendiente-campo { display: grid; gap: .4rem; background: white; padding: 1rem; margin-top: .8rem; border-radius: 10px; border: 1px solid #cbd8d0; }
+.pendiente-campo > span { font-weight: 650; color: #43554c; }
+.secciones-online { border: 0; padding: 0; margin: 0; min-width: 0; }
+.estado-pwa .acceso-campo { color: #123b35; background: #e0eee5; font-weight: 700; min-height: 44px; text-decoration: none; margin: 0 10px 0 0; padding-inline: 10px; border-radius: 8px; }
+@media (max-width: 760px) {
+  .pagina-admin .tarjeta-campo, .pagina-admin .pendientes-campo { padding: .85rem; }
+  .registro-gps input, .registro-gps select, .pagina-admin input, .pagina-admin select { font-size: 16px; min-height: 48px; }
+  .pagina-admin input[type="checkbox"] { min-height: 24px; min-width: 24px; }
+  .pagina-admin button { min-height: 48px; touch-action: manipulation; }
+  .registro-gps .acciones-gps { position: sticky; bottom: max(.5rem, env(safe-area-inset-bottom)); z-index: 450; background: #fff; padding: .6rem; box-shadow: 0 2px 15px #123b3520; border-radius: 12px; }
+  .registro-gps .acciones-gps button { width: 100%; }
+  .cabecera-pendientes { align-items: stretch; }
+  .cabecera-pendientes > *, .acciones-pendiente > * { flex: 1 1 100%; }
+}
 .mensaje-borrador{padding:12px 16px;margin:10px 0;border:1px solid #dacb9b;border-radius:8px;background:#fff9e8;font-size:.875rem;line-height:1.5}
 .navegacion button:disabled,.admin-secciones button:disabled{opacity:.5;cursor:wait}
 .consulta-capas{margin-top:22px;padding:18px 0 0;border-top:1px solid var(--borde)}

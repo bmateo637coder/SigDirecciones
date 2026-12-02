@@ -27,6 +27,7 @@ export default defineConfig(({ mode }) => {
       name: 'Mapa UAGRM — Direcciones de carrera', short_name: 'Mapa UAGRM', lang: 'es-BO',
       description: 'Sedes, direcciones de carrera y recorridos universitarios.',
       theme_color: '#123b35', background_color: '#f7f8f5', display: 'standalone', start_url: '/', scope: '/',
+      shortcuts: [{ name: 'Capturar ubicación de oficina', short_name: 'Capturar GPS', url: '/#campo', icons: [{ src: '/icon-192.png', sizes: '192x192' }] }],
       icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }],
     },
     // Solo recursos públicos propios. Nunca Auth, escrituras, GPS, RPC ni mosaicos OSM.

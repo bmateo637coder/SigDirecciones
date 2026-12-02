@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js'
+import { almacenamientoSesion } from './sesionCampo'
 import { capas, preparar, buscarLocal, type Datos, type Elemento, type Leyenda, type Lugar, type Resultado, type Capa, type Foto } from './modelo'
 import type { SolicitudRuta, RutaCalculada } from './rutas'
 import { cercanosLocal, type Cercano, type Posicion } from './apuntar'
@@ -26,7 +27,13 @@ let editor: NonNullable<ReturnType<typeof crearCliente>> | undefined
 export function clienteEditor() {
   if (!remoto) throw new Error('Configure las dos variables públicas de Supabase para administrar. La copia local es de lectura.')
   supabase() // Aplica también el control de claves privadas.
-  editor ??= createClient(url!, key!, { auth: { persistSession: false, autoRefreshToken: true, detectSessionInUrl: false, storageKey: 'uagrm-editor' } })
+  editor ??= createClient(url!, key!, {
+    auth: { persistSession: true, storage: almacenamientoSesion, autoRefreshToken: true, detectSessionInUrl: false, storageKey: 'sesion' },
+    global: { fetch: (input, init) => {
+      if (!navigator.onLine) return Promise.reject(new TypeError('Sin conexión'))
+      return fetch(input, { ...init, signal: init?.signal ? AbortSignal.any([init.signal, AbortSignal.timeout(20000)]) : AbortSignal.timeout(20000) })
+    } },
+  })
   return editor
 }
 

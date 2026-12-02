@@ -32,7 +32,7 @@ test('Pages: cabeceras, búsqueda, directorio y recursos de instalación bajo CS
   expect(headers['content-security-policy']).toContain("script-src 'self'")
   await abrirMapa(page)
   if (process.env.SIG_REQUIERE_SUPABASE === '1') await expect(page.getByText('Conectado a Supabase', { exact: true })).toBeVisible()
-  await expect(page.getByText('Versión 0.6.1', { exact: true })).toBeVisible()
+  await expect(page.getByText('Versión 0.7.0', { exact: true })).toBeVisible()
   const consulta = page.getByRole('region', { name: 'Consultar información de las capas' })
   await consulta.getByRole('button', { name: 'Edificios de 2 o más pisos' }).click()
   await expect(page.locator('.resultado-consulta').first()).toBeAttached()
@@ -103,7 +103,7 @@ test('Pages celular: sensores con permisos propios y capas sin conexión', async
   const remoto = await page.getByText('Conectado a Supabase', { exact: true }).count() > 0
   await context.setOffline(true)
   await page.reload()
-  if (remoto) await page.getByRole('button', { name: 'Abrir copia pública de lectura' }).click()
+  if (remoto) await expect(page.getByText('Copia pública de Supabase', { exact: false })).toBeVisible()
   await page.getByRole('button', { name: 'Directorio', exact: true }).click()
   await expect(page.getByRole('article')).toHaveCount(98)
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
