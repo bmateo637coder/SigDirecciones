@@ -1,0 +1,45 @@
+{
+  "fecha_utc": "2026-12-02",
+  "version": "0.7.1",
+  "estado": "publicado_y_verificado",
+  "url_principal": "https://sig-uagrm-grupo10.pages.dev/",
+  "despliegue": "https://4085e49d.sig-uagrm-grupo10.pages.dev/",
+  "commit_codigo_publicado": "12b4a4d9d84a25ad66ffbe70aa717b6c38c05ea4",
+  "verificaciones": {
+    "unitarias_aprobadas": 88,
+    "lint": true,
+    "typescript_y_build": true,
+    "visor_casos_existentes_aprobados": 19,
+    "instalacion_casos_distintos_aprobados": 5,
+    "detalle_ejecucion_visor": "La suite completa aprobó 23 casos. El caso restante cerraba por error la sección Android que ya estaba abierta; se corrigió esa interacción de la prueba y su repetición focalizada aprobó. Los 24 casos distintos quedaron verificados.",
+    "instalacion": [
+      "Acceso visible en pantalla de 360 px sin beforeinstallprompt",
+      "Instrucciones de iPhone con agente de usuario simulado",
+      "Oferta recibida antes de cargar datos conservada y usada una sola vez",
+      "Cancelación, error, oferta nueva y confirmación appinstalled simulados",
+      "Apertura en modo instalado sin ofrecer reinstalación",
+      "Diálogo con Escape, retorno de foco y sin desbordamiento horizontal"
+    ],
+    "pages_https_aprobadas": 2,
+    "pages": [
+      "Versión 0.7.1 y botón visibles en el enlace principal",
+      "Cabeceras, CSP, consulta real de MapDir, filtros, búsqueda y directorio",
+      "Manifest y service worker; cero errores de instalabilidad según Chromium CDP",
+      "Ayuda manual de instalación en celular y sensores controlados",
+      "Recarga real sin conexión con copia pública y directorio de 98 carreras"
+    ],
+    "telefono_fisico_instalacion_probada": false
+  },
+  "paquete": {
+    "archivos": 29,
+    "bytes_sin_comprimir": 1490846,
+    "zip_sha256": "b83dba126fde7995de52321b3fe5f7f100bef1ed0f80aac21495bc30b4eb340e"
+  },
+  "seguridad": {
+    "escaneo_credenciales_aprobado": true,
+    "escrituras_en_oficinas": 0,
+    "migraciones_o_seed": false,
+    "originales_modificados": false,
+    "respaldos_eliminados": false
+  }
+}

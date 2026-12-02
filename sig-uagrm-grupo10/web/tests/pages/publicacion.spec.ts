@@ -1,8 +1,8 @@
 import { test, expect, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import type { Datos } from '../../src/modelo'
-import { version } from '../../package.json'
 
+const { version } = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')) as { version: string }
 const datos = JSON.parse(readFileSync(new URL('../../public/datos/campus.json', import.meta.url), 'utf8')) as Datos
 const entrada = datos.features.find(f => f.properties.capa === 'punto_interes')!
 
