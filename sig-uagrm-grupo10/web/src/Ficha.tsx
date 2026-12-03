@@ -13,7 +13,7 @@ function Imagen({ src, alt }: { src: string; alt: string }) {
   const [fallo, setFallo] = useState(false)
   return fallo ? <p className="foto-fallida">La foto no está disponible.</p> : <img src={src} alt={alt} loading="lazy" onError={() => setFallo(true)} />
 }
-export default function Ficha({ lugar, cerrar, reenfocar, comoLlegar, oficinas = [], verOficina }: { lugar: Lugar; cerrar: () => void; reenfocar: () => void; comoLlegar: () => void; oficinas?: Lugar[]; verOficina?: (lugar: Lugar) => void }) {
+export default function Ficha({ lugar, cerrar, reenfocar, comoLlegar, oficinas = [], referencias = [], verOficina }: { lugar: Lugar; cerrar: () => void; reenfocar: () => void; comoLlegar: () => void; oficinas?: Lugar[]; referencias?: Lugar[]; verOficina?: (lugar: Lugar) => void }) {
   const title = useRef<HTMLHeadingElement>(null)
   useEffect(() => { title.current?.focus({ preventScroll: true }) }, [lugar.id, lugar.capa])
   const verificado = typeof lugar.verificado_en === 'string' && Boolean(lugar.verificado_en)
@@ -21,15 +21,17 @@ export default function Ficha({ lugar, cerrar, reenfocar, comoLlegar, oficinas =
   const servicios = listaTextos(lugar.servicios)
   const correo = texto(lugar.correo)
   const office = lugar.capa === 'unidad'
+  const aproximada = lugar.referencia_aproximada === true
   return <aside className="ficha" aria-label="Ficha del lugar" onKeyDown={e => { if (e.key === 'Escape') cerrar() }}>
     <div className="ficha-superior"><span className="eyebrow">Información del lugar</span><button className="icon-button" onClick={cerrar} aria-label="Cerrar ficha"><X size={20} /></button></div>
     <div className="ficha-icono" style={lugar.color ? { color: lugar.color } : undefined}>{lugar.capa === 'edificio' ? <Building2 size={26} /> : <Icono nombre={lugar.icono} size={26} />}</div>
     <span className="codigo">{lugar.codigo}</span>
     <h2 ref={title} tabIndex={-1}>{lugar.nombre || texto(lugar.tipo_nombre) || lugar.codigo}</h2>
     <p className="tipo-lugar">{texto(lugar.tipo_nombre) || (office ? 'Unidad académica' : lugar.capa === 'edificio' ? 'Edificio universitario' : lugar.tipo || 'Infraestructura universitaria')}</p>
-    <div className={`estado ${verificado ? 'verificado' : ''}`}>{verificado ? <Check size={15} /> : <span className="punto" />}{office ? oficinas.length ? `${oficinas.length} oficinas con GPS` : 'Ubicación pendiente' : verificado ? `Verificado en campo · ${lugar.verificado_en}` : 'Sin verificar en campo'}</div>
+    <div className={`estado ${verificado ? 'verificado' : ''}`}>{verificado ? <Check size={15} /> : <span className="punto" />}{aproximada ? 'Referencia aproximada · oficina exacta pendiente' : office ? oficinas.length ? `${oficinas.length} oficinas con GPS` : 'Ubicación pendiente' : verificado ? `Verificado en campo · ${lugar.verificado_en}` : 'Sin verificar en campo'}</div>
     {office && (oficinas.length ? <div className="carrera-mapa">{oficinas.map(o => <button key={o.id} className="boton-principal" onClick={() => verOficina?.(o)}>Ver oficina en el mapa · {o.codigo}</button>)}</div>
-      : <p className="nota-ficha">Ubicación de la oficina pendiente de levantamiento. Esta carrera no tiene un punto en el mapa.</p>)}
+      : <p className="nota-ficha">Ubicación de la oficina pendiente de levantamiento. {referencias.length ? 'Puedes consultar el módulo de referencia; la oficina exacta aún no tiene GPS registrado.' : 'Esta carrera no tiene un punto en el mapa.'}</p>)}
+    {office && !oficinas.length && referencias.map(r => <button key={r.codigo} className="boton-secundario" onClick={() => verOficina?.(r)}>Ver módulo aproximado · {String(r.edificio)}</button>)}
     <dl className="datos-ficha">
       <Dato label="Sede" value={lugar.sede_nombre || lugar.sede} />
       <Dato label="Unidad" value={lugar.unidad_nombre} />
@@ -67,6 +69,6 @@ export default function Ficha({ lugar, cerrar, reenfocar, comoLlegar, oficinas =
       return src ? <figure key={`${f.id}:${src}`}><Imagen src={src} alt={f.descripcion || `Foto de ${f.tipo} de ${lugar.nombre || lugar.codigo}`} /><figcaption>{f.descripcion || f.tipo}{f.principal ? ' · Principal' : ''}</figcaption></figure> : null
     })}</div>}
     {!office && <button className="boton-principal" onClick={reenfocar}><MapPin size={18} />Centrar este lugar</button>}
-    {!office && <button className="boton-secundario boton-como-llegar" onClick={comoLlegar}><Route size={18} />Cómo llegar</button>}
+    {!office && !aproximada && <button className="boton-secundario boton-como-llegar" onClick={comoLlegar}><Route size={18} />Cómo llegar</button>}
   </aside>
 }

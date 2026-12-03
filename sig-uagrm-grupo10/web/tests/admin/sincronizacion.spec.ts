@@ -2,6 +2,12 @@ import { test, expect, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import type { Datos } from '../../src/modelo'
 
+async function actualizarDatos(page: Page) {
+  const menu = page.getByLabel('Actualización de datos públicos')
+  if (await menu.getAttribute('open') === null) await menu.locator('summary').first().click()
+  await page.getByRole('button', { name: 'Actualizar datos', exact: true }).click()
+}
+
 const raw = JSON.parse(readFileSync(new URL('../../public/datos/campus.json', import.meta.url), 'utf8')) as Datos
 const entrada = raw.features.find(f => f.properties.capa === 'punto_interes')!
 if (entrada.geometry.type !== 'Point') throw new Error('Falta referencia de prueba')
@@ -95,15 +101,16 @@ test('visitante: altas, filtros, movimientos y bajas de otro usuario sin recarga
   await page.getByLabel('Carrera o director(a)').fill('sistemas')
   await expect(page.getByRole('article')).toHaveCount(1)
   remoto.fallar = true
-  await page.getByRole('button', { name: 'Actualizar datos', exact: true }).click()
+  await page.getByLabel('Actualización de datos públicos').locator('summary').first().click()
+  await actualizarDatos(page)
   await expect(page.getByLabel('Actualización de datos públicos')).toContainText('Se conserva la última consulta', { timeout: 25000 })
   await expect(page.getByRole('article')).toHaveCount(1)
   remoto.fallar = false; remoto.pausarUna = true
-  await page.getByRole('button', { name: 'Actualizar datos', exact: true }).click()
+  await actualizarDatos(page)
   await expect(page.getByLabel('Actualización de datos públicos')).toContainText('Consultando cambios')
   await expect(page.getByLabel('Actualización de datos públicos')).toContainText('Se conserva la última consulta', { timeout: 25000 })
   remoto.oficinas = []
-  await page.getByRole('button', { name: 'Actualizar datos', exact: true }).click()
+  await actualizarDatos(page)
   await expect(page.getByRole('article')).toHaveCount(0)
   remoto.liberar()
   await expect(page.getByLabel('Facultad', { exact: true })).toHaveValue('FICCT')
@@ -158,14 +165,14 @@ test('la consulta entre capas se conserva y se recalcula con altas, cambios y ba
   await expect(consulta.getByRole('status')).toHaveText('1 de 1 elementos coinciden', { timeout: 25000 })
   await expect(page.locator('.resultado-consulta')).toHaveCount(1)
   remoto.oficinas[0].geojson.coordinates[0] += .001
-  await page.getByRole('button', { name: 'Actualizar datos', exact: true }).click()
+  await actualizarDatos(page)
   await expect(consulta.getByRole('status')).toHaveText('0 de 1 elementos coinciden')
   await expect(page.locator('.resultado-consulta')).toHaveCount(0)
   await expect(consulta.getByLabel('Capa de resultados')).toHaveValue('ambiente')
   await expect(consulta.getByLabel('Cruzar con otra capa')).toBeChecked()
   await expect(consulta.getByLabel('Distancia máxima (metros)')).toHaveValue('20')
   remoto.oficinas = []
-  await page.getByRole('button', { name: 'Actualizar datos', exact: true }).click()
+  await actualizarDatos(page)
   await expect(consulta.getByRole('status')).toHaveText('0 de 0 elementos coinciden')
   expect(remoto.escrituras).toBe(0)
 })

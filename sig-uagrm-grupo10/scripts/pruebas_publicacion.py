@@ -24,6 +24,7 @@ class Publicacion(unittest.TestCase):
             path.parent.mkdir(exist_ok=True)
             path.write_text('{}', encoding='utf8')
         (self.dist / 'datos/campus.json').write_text(json.dumps({'features': [], 'unidades': [{'tipo': 'carrera'}] * 98}), encoding='utf8')
+        (self.dist / 'datos/referencias-modulos.json').write_text(json.dumps({'type': 'FeatureCollection', 'features': []}), encoding='utf8')
         self.addCleanup(patch.stopall)
         patch.object(publicacion, 'DIST', self.dist).start()
         patch.object(publicacion, 'SALIDA', self.root / 'salida').start()
@@ -68,6 +69,18 @@ class Publicacion(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, 'configuración de pruebas'):
             self.preparar()
         self.assertFalse((self.root / 'salida/sig-uagrm-grupo10.zip').exists())
+
+    def test_referencias_no_se_publican_como_gps_verificado(self):
+        f = {'type': 'Feature', 'geometry': {'type': 'Point', 'coordinates': [-63, -17]}, 'properties': {'codigo': 'REF-CARRERA', 'referencia_aproximada': True, 'verificado_en': None}}
+        archivo = self.dist / 'datos/referencias-modulos.json'
+        archivo.write_text(json.dumps({'type': 'FeatureCollection', 'features': [f]}), encoding='utf8')
+        self.preparar()
+        for cambios in [{'verificado_en': '2026-12-03'}, {'referencia_aproximada': False}, {'codigo': 'OFICINA-FICTICIA'}]:
+            with self.subTest(cambios=cambios):
+                copia = {**f, 'properties': {**f['properties'], **cambios}}
+                archivo.write_text(json.dumps({'type': 'FeatureCollection', 'features': [copia]}), encoding='utf8')
+                with self.assertRaisesRegex(RuntimeError, 'GPS verificado'):
+                    self.preparar()
 
 
 if __name__ == '__main__':

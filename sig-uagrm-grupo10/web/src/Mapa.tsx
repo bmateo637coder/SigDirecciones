@@ -10,16 +10,29 @@ import { cono } from './apuntar'
 import type { Mirada } from './PanelApuntar'
 import type { LadoRuta } from './useRutas'
 import { claveLugar, visibleEnConsulta, type Consulta, type ResultadoConsulta } from './consultas'
+import { esOficinaCarrera } from './directorio'
 
 interface Props {
   mirada?: Mirada | null;
   datos: Datos; sede: string; visibles: Set<Capa>; categorias: Set<string>
   oficinasOcultas: ReadonlySet<number>
+  referenciasOficinas: Elemento[]
   consulta: Consulta; resultadoConsulta: ResultadoConsulta; clavesConsulta: ReadonlySet<string>
   encuadreConsulta: { features: Elemento[] } | null
   seleccionado: Lugar | null; enfocar: number; onSelect: (lugar: Lugar) => void
   ruta?: RutaCalculada | null; origen?: Extremo | null; destino?: Extremo | null
   eligiendo?: LadoRuta | null; onElegirPunto?: (lon: number, lat: number) => void
+}
+
+function ContadorPuntos({ features, datos }: { features: Elemento[]; datos: Datos }) {
+  const map = useMap()
+  const [limites, setLimites] = useState(() => map.getBounds())
+  useMapEvents({ moveend: () => setLimites(map.getBounds()), zoomend: () => setLimites(map.getBounds()) })
+  const puntos = features.flatMap(f => f.geometry.type === 'Point' ? [{ f, p: f.geometry.coordinates }] : f.geometry.type === 'MultiPoint' ? f.geometry.coordinates.map(p => ({ f, p })) : [])
+  const visibles = puntos.filter(({ p }) => limites.contains([p[1], p[0]]))
+  const oficinas = visibles.filter(({ f }) => esOficinaCarrera(datos, f)).length
+  const aproximadas = visibles.filter(({ f }) => f.properties.referencia_aproximada === true).length
+  return <div className="contador-puntos" role="status" aria-label="Puntos en el mapa"><strong>{visibles.length}<span> {visibles.length === 1 ? 'punto' : 'puntos'} en vista</span></strong><small>{oficinas} {oficinas === 1 ? 'oficina' : 'oficinas'} GPS{aproximadas > 0 ? ` · ${aproximadas} ${aproximadas === 1 ? 'aproximada' : 'aproximadas'}` : ''}</small><small>{puntos.length} {puntos.length === 1 ? 'punto' : 'puntos'} en las capas activas</small></div>
 }
 
 function EncuadrarConsulta({ encuadre }: { encuadre: Props['encuadreConsulta'] }) {
@@ -91,7 +104,7 @@ function estilo(feature?: Feature<Geometry, Lugar>): PathOptions {
   return { color: p?.color || 'currentColor', weight: p?.capa === 'via' ? 3 : 1.5, fillOpacity: 0.26 }
 }
 
-export default function Mapa({ datos, sede, visibles, categorias, oficinasOcultas, consulta, resultadoConsulta, clavesConsulta, encuadreConsulta, seleccionado, enfocar, onSelect, ruta, origen, destino, eligiendo, onElegirPunto, mirada }: Props) {
+export default function Mapa({ datos, sede, visibles, categorias, oficinasOcultas, referenciasOficinas, consulta, resultadoConsulta, clavesConsulta, encuadreConsulta, seleccionado, enfocar, onSelect, ruta, origen, destino, eligiendo, onElegirPunto, mirada }: Props) {
   const [tilesFallidos, setTilesFallidos] = useState(false)
   const [tilesCargados, setTilesCargados] = useState(false)
   const [tilesLentos, setTilesLentos] = useState(false)
@@ -101,11 +114,14 @@ export default function Mapa({ datos, sede, visibles, categorias, oficinasOculta
     return () => clearTimeout(timer)
   }, [tilesCargados])
   const polygon = datos.features.find(f => f.properties.capa === 'sede' && f.properties.codigo === sede)
-  const selected = seleccionado ? datos.features.find(f => f.properties.capa === seleccionado.capa && f.properties.id === seleccionado.id) : undefined
+  const selected = seleccionado ? [...datos.features, ...referenciasOficinas].find(f => f.properties.capa === seleccionado.capa && f.properties.id === seleccionado.id) : undefined
   const collection = useMemo(() => ({ type: 'FeatureCollection' as const, features: datos.features.filter(f => {
     const p = f.properties
     return p.sede === sede && visibles.has(p.capa as Capa) && visibleEnConsulta(p, consulta, resultadoConsulta, clavesConsulta) && (p.capa !== 'ambiente' || categorias.has(p.categoria || 'sin_categoria') && !oficinasOcultas.has(p.id))
   }) }), [datos, sede, visibles, categorias, oficinasOcultas, consulta, resultadoConsulta, clavesConsulta])
+  const aproximadas = referenciasOficinas.filter(f => f.properties.sede === sede && visibles.has('ambiente') && (!resultadoConsulta.activa || !consulta.solo))
+  const referenciasCruce = consulta.cruce && consulta.mostrarReferencias ? resultadoConsulta.referencias : []
+  const puntosContados = [...new Map([...collection.features, ...aproximadas, ...referenciasCruce].map(f => [claveLugar(f.properties), f])).values()]
   // React Leaflet no vuelve a cargar data en GeoJSON. La key debe incluir también
   // cambios reales de geometría/atributos, no solo cambios de filtros.
   const contenido = useMemo(() => JSON.stringify(collection), [collection])
@@ -114,7 +130,7 @@ export default function Mapa({ datos, sede, visibles, categorias, oficinasOculta
   const enlace = (feature: Feature<Geometry, Lugar>, layer: Layer) => {
     const p = feature.properties
     const label = document.createElement('span')
-    label.textContent = `${p.nombre || p.tipo_nombre || p.codigo} · ${p.codigo}`
+    label.textContent = `${p.referencia_aproximada ? 'Referencia aproximada · ' : ''}${p.nombre || p.tipo_nombre || p.codigo} · ${p.codigo}`
     layer.bindTooltip(label, { sticky: true, direction: 'top' })
     layer.on('click', event => {
       if (eligiendo) {
@@ -143,7 +159,9 @@ export default function Mapa({ datos, sede, visibles, categorias, oficinasOculta
         eventHandlers={{ tileerror: () => setTilesFallidos(true), loading: () => { setTilesLentos(false); setTilesCargados(false) }, load: () => setTilesCargados(true) }} />
       <GeoJSON key={key} data={collection} style={f => ({ ...estilo(f), ...(f && esResultado(f.properties) ? { className: 'resultado-consulta', color: '#1264b8', weight: 4 } : {}) })} onEachFeature={enlace}
         pointToLayer={(f, latlng) => L.circleMarker(latlng, { radius: esResultado(f.properties) ? 9 : 7, className: esResultado(f.properties) ? 'resultado-consulta' : '', color: esResultado(f.properties) ? '#1264b8' : f.properties.color || 'currentColor', fillOpacity: 0.9, weight: 3 })} />
-      {selected && collection.features.includes(selected) && <GeoJSON key={`seleccion:${JSON.stringify(selected)}`} data={selected}
+      <GeoJSON key={`aproximadas:${JSON.stringify(aproximadas)}`} data={{ type: 'FeatureCollection', features: aproximadas } as FeatureCollection<Geometry, Lugar>} onEachFeature={enlace} pointToLayer={(_, ll) => L.circleMarker(ll, { radius: 8, className: 'referencia-aproximada', color: '#b56d17', fillColor: '#fff8ec', fillOpacity: 1, dashArray: '3 3', weight: 3 })} />
+      <GeoJSON key={`referencias:${JSON.stringify(referenciasCruce)}`} data={{ type: 'FeatureCollection', features: referenciasCruce } as FeatureCollection<Geometry, Lugar>} interactive={false} style={{ className: 'referencia-cruce', color: '#a45b18', dashArray: '6 5', weight: 3, fillOpacity: .08 }} pointToLayer={(_, ll) => L.circleMarker(ll, { interactive: false, radius: 11, className: 'referencia-cruce', color: '#a45b18', fillOpacity: .15, weight: 3 })} />
+      {selected && [...collection.features, ...aproximadas].includes(selected) && <GeoJSON key={`seleccion:${JSON.stringify(selected)}`} data={selected}
         interactive={false} style={{ className: 'elemento-seleccionado', weight: 4, fillOpacity: 0.15 }}
         pointToLayer={(_, ll) => L.circleMarker(ll, { className: 'elemento-seleccionado', radius: 13, weight: 4, fillOpacity: 0.12 })} />}
       <Encuadre polygon={polygon} seleccionado={seleccionado} selected={selected} enfocar={enfocar} />
@@ -155,6 +173,7 @@ export default function Mapa({ datos, sede, visibles, categorias, oficinasOculta
         {mirada.rumbo !== null && <GeoJSON key={`${mirada.posicion.lon}:${mirada.posicion.lat}:${mirada.rumbo}`} data={cono(mirada.posicion, mirada.rumbo)} interactive={false} style={{ className: 'cono-vision', weight: 2, fillOpacity: .2 }} />}
       </>}
       <Recorrido ruta={ruta} origen={origen} destino={destino} />
+      <ContadorPuntos features={puntosContados} datos={datos} />
       <ZoomControl position="bottomright" zoomInTitle="Acercar" zoomOutTitle="Alejar" />
       <ScaleControl position="bottomleft" imperial={false} />
     </MapContainer>

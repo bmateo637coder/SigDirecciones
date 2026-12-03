@@ -1,0 +1,254 @@
+{
+  "type": "FeatureCollection",
+  "origen": "Referencias documentales de módulos, no GPS de oficinas",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.19473479909146,
+          -17.7742048
+        ]
+      },
+      "properties": {
+        "id": -181,
+        "capa": "ambiente",
+        "codigo": "REF-FP-EI",
+        "nombre": "Electricidad Industrial",
+        "unidad_id": 181,
+        "unidad_codigo": "FP-EI",
+        "sede_id": 5,
+        "edificio_id": 353,
+        "edificio": "M222",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "referencia": "Referencia documental: M222 · CU. Punto interior del módulo; oficina exacta pendiente de levantamiento.",
+        "fuente_pendiente": true,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "modulo_documental": "M222",
+        "fuente_edificio": "Código de módulo en la capa de edificios"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.19542098464731,
+          -17.775536600000002
+        ]
+      },
+      "properties": {
+        "id": -200,
+        "capa": "ambiente",
+        "codigo": "REF-FCET-AMB",
+        "nombre": "Ingeniería Ambiental",
+        "unidad_id": 200,
+        "unidad_codigo": "FCET-AMB",
+        "sede_id": 5,
+        "edificio_id": 194,
+        "edificio": "CU-E001",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "referencia": "Referencia documental: M244 · CU. Punto interior del módulo; oficina exacta pendiente de levantamiento.",
+        "fuente_pendiente": false,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "modulo_documental": "M244",
+        "fuente_edificio": "export.geojson: relation/3366925, addr:housenumber=244; correspondencia geométrica exacta"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.19542098464731,
+          -17.775536600000002
+        ]
+      },
+      "properties": {
+        "id": -201,
+        "capa": "ambiente",
+        "codigo": "REF-FCET-CIV",
+        "nombre": "Ingeniería Civil",
+        "unidad_id": 201,
+        "unidad_codigo": "FCET-CIV",
+        "sede_id": 5,
+        "edificio_id": 194,
+        "edificio": "CU-E001",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "referencia": "Referencia documental: M244 · CU. Punto interior del módulo; oficina exacta pendiente de levantamiento.",
+        "fuente_pendiente": false,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "modulo_documental": "M244",
+        "fuente_edificio": "export.geojson: relation/3366925, addr:housenumber=244; correspondencia geométrica exacta"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.19542098464731,
+          -17.775536600000002
+        ]
+      },
+      "properties": {
+        "id": -202,
+        "capa": "ambiente",
+        "codigo": "REF-FCET-ELM",
+        "nombre": "Ingeniería Electromecánica",
+        "unidad_id": 202,
+        "unidad_codigo": "FCET-ELM",
+        "sede_id": 5,
+        "edificio_id": 194,
+        "edificio": "CU-E001",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "referencia": "Referencia documental: M244 · CU. Punto interior del módulo; oficina exacta pendiente de levantamiento.",
+        "fuente_pendiente": false,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "modulo_documental": "M244",
+        "fuente_edificio": "export.geojson: relation/3366925, addr:housenumber=244; correspondencia geométrica exacta"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.19542098464731,
+          -17.775536600000002
+        ]
+      },
+      "properties": {
+        "id": -204,
+        "capa": "ambiente",
+        "codigo": "REF-FCET-PET",
+        "nombre": "Ingeniería Petrolera",
+        "unidad_id": 204,
+        "unidad_codigo": "FCET-PET",
+        "sede_id": 5,
+        "edificio_id": 194,
+        "edificio": "CU-E001",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "referencia": "Referencia documental: M244 · CU. Punto interior del módulo; oficina exacta pendiente de levantamiento.",
+        "fuente_pendiente": false,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "modulo_documental": "M244",
+        "fuente_edificio": "export.geojson: relation/3366925, addr:housenumber=244; correspondencia geométrica exacta"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.19447372232365,
+          -17.7753974
+        ]
+      },
+      "properties": {
+        "id": -205,
+        "capa": "ambiente",
+        "codigo": "REF-FCET-QUI",
+        "nombre": "Ingeniería Química",
+        "unidad_id": 205,
+        "unidad_codigo": "FCET-QUI",
+        "sede_id": 5,
+        "edificio_id": 279,
+        "edificio": "M224",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "referencia": "Referencia documental: M224 · CU. Punto interior del módulo; oficina exacta pendiente de levantamiento.",
+        "fuente_pendiente": false,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "modulo_documental": "M224",
+        "fuente_edificio": "Código de módulo en la capa de edificios"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.19542098464731,
+          -17.775536600000002
+        ]
+      },
+      "properties": {
+        "id": -206,
+        "capa": "ambiente",
+        "codigo": "REF-FCET-ALI",
+        "nombre": "Ingeniería de Alimentos",
+        "unidad_id": 206,
+        "unidad_codigo": "FCET-ALI",
+        "sede_id": 5,
+        "edificio_id": 194,
+        "edificio": "CU-E001",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "referencia": "Referencia documental: M244 · CU. Punto interior del módulo; oficina exacta pendiente de levantamiento.",
+        "fuente_pendiente": false,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "modulo_documental": "M244",
+        "fuente_edificio": "export.geojson: relation/3366925, addr:housenumber=244; correspondencia geométrica exacta"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.19305632198862,
+          -17.77910785
+        ]
+      },
+      "properties": {
+        "id": -211,
+        "capa": "ambiente",
+        "codigo": "REF-FCJPSRRII-DER",
+        "nombre": "Derecho",
+        "unidad_id": 211,
+        "unidad_codigo": "FCJPSRRII-DER",
+        "sede_id": 4,
+        "edificio_id": 319,
+        "edificio": "M185",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "referencia": "Referencia documental: M185 · CAMPUS. Punto interior del módulo; oficina exacta pendiente de levantamiento.",
+        "fuente_pendiente": false,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "modulo_documental": "M185",
+        "fuente_edificio": "Código de módulo en la capa de edificios"
+      }
+    }
+  ]
+}

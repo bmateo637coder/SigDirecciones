@@ -1,0 +1,66 @@
+import { describe, it, expect } from 'vitest'
+import { consultarCapas, consultaInicial, opcionesCampo, type Consulta } from '../src/consultas'
+import { referenciasDisponibles } from '../src/referencias'
+import { carrerasDirectorio, filtrarOficinas, esOficinaCarrera } from '../src/directorio'
+import type { Datos, Elemento, Lugar } from '../src/modelo'
+
+const f = (capa: Lugar['capa'], id: number, props: Partial<Lugar> = {}, x = 0): Elemento => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [x, 0] }, properties: { id, capa, codigo: `${capa}-${id}`, sede: 'CU', ...props } })
+const d = (features: Elemento[]): Datos => ({ features, unidades: [], tipos: [], leyenda: [], meta: { origen: 'Fixture', generado_en: '' } })
+const consultar = (datos: Datos, q: Partial<Consulta>) => consultarCapas(datos, 'CU', { ...consultaInicial(), ...q })
+
+describe('consultas finales', () => {
+  it('selecciona varias opciones, sin incluir nulos ni aceptar un JSON inválido', () => {
+    const datos = d([f('edificio', 1, { uso: 'academico' }), f('edificio', 2, { uso: 'administrativo' }), f('edificio', 3, { uso: null })])
+    const condiciones = [{ campo: 'uso', operador: 'uno_de' as const, valor: '["academico","administrativo"]' }]
+    expect(consultar(datos, { capa: 'edificio', condiciones }).resultados).toHaveLength(2)
+    expect(consultar(datos, { capa: 'edificio', condiciones: [{ ...condiciones[0], valor: 'academico' }] }).errores).toHaveLength(1)
+  })
+  it('acepta rangos inclusivos y rechaza rangos invertidos, incompletos o fechas inexistentes', () => {
+    const datos = d([f('edificio', 1, { pisos: 2 }), f('edificio', 2, { pisos: 4 }), f('edificio', 3, { pisos: null })])
+    const c = { campo: 'pisos', operador: 'entre' as const, valor: '2', hasta: '4' }
+    expect(consultar(datos, { capa: 'edificio', condiciones: [c] }).resultados).toHaveLength(2)
+    for (const hasta of ['', '1', 'NaN']) expect(consultar(datos, { capa: 'edificio', condiciones: [{ ...c, hasta }] }).errores).toHaveLength(1)
+    expect(consultar(d([]), { capa: 'ambiente', condiciones: [{ campo: 'verificado_en', operador: 'igual', valor: '2026-02-31' }] }).errores).toHaveLength(1)
+  })
+  it('no contiene no convierte un dato desconocido en una coincidencia', () => {
+    const r = consultar(d([f('edificio', 1, { nombre: 'Laboratorio' }), f('edificio', 2, { nombre: null })]), { capa: 'edificio', condiciones: [{ campo: 'nombre', operador: 'no_contiene', valor: 'oficina' }] })
+    expect(r.resultados.map(f => f.properties.id)).toEqual([1])
+  })
+  it('cruza con alguno, ninguno o todos; todos con conjunto vacío no devuelve coincidencias', () => {
+    const datos = d([f('ambiente', 1, {}, 0), f('ambiente', 2, {}, 1), f('punto_interes', 3, {}, 0), f('punto_interes', 4, {}, .00001)])
+    const cruce = { capa: 'punto_interes' as const, relacion: 'cerca' as const, metros: '10', texto: '', modo: 'todas' as const, condiciones: [] }
+    expect(consultar(datos, { capa: 'ambiente', cruce }).resultados.map(f => f.properties.id)).toEqual([1])
+    expect(consultar(datos, { capa: 'ambiente', cruce: { ...cruce, coincidencia: 'ninguna' } }).resultados.map(f => f.properties.id)).toEqual([2])
+    expect(consultar(datos, { capa: 'ambiente', cruce: { ...cruce, coincidencia: 'todas' } }).resultados.map(f => f.properties.id)).toEqual([1])
+    expect(consultar(datos, { capa: 'ambiente', cruce: { ...cruce, coincidencia: 'todas', texto: 'inexistente' } }).resultados).toHaveLength(0)
+  })
+  it('los conteos de las opciones responden a los demás criterios', () => {
+    const datos = d([f('edificio', 1, { uso: 'academico', pisos: 1 }), f('edificio', 2, { uso: 'academico', pisos: 3 })])
+    expect(opcionesCampo(datos, 'CU', 'edificio', 'uso', { texto: '', modo: 'todas', condiciones: [{ campo: 'pisos', operador: 'mayor', valor: '2' }] }).find(o => o.valor === 'academico')?.cantidad).toBe(1)
+  })
+  it('todos en la misma capa considera otros elementos y no exige relacionarse consigo mismo', () => {
+    const datos = d([f('ambiente', 1, {}, 0), f('ambiente', 2, {}, .00001)])
+    const cruce = { capa: 'ambiente' as const, relacion: 'cerca' as const, metros: '10', texto: '', modo: 'todas' as const, condiciones: [], coincidencia: 'todas' as const }
+    expect(consultar(datos, { capa: 'ambiente', cruce }).resultados).toHaveLength(2)
+    expect(consultar(d([f('ambiente', 1)]), { capa: 'ambiente', cruce }).resultados).toHaveLength(0)
+  })
+})
+
+describe('oficinas y referencias separadas', () => {
+  const edificio: Elemento = { ...f('edificio', 10), geometry: { type: 'Polygon', coordinates: [[[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]]] } }
+  const datos = d([edificio])
+  datos.unidades = [{ id: 30, capa: 'unidad', codigo: 'CARRERA', tipo: 'carrera', nombre: 'Carrera' }]
+  const referencia = { ...f('ambiente', -30, { unidad_id: 30, unidad_codigo: 'CARRERA', edificio_id: 10, referencia_aproximada: true, tipo: 'OFICINA', grupo_id: 10 }), geometry: { type: 'Point' as const, coordinates: [.5, .5] } }
+  it('conserva una referencia interior y la elimina al registrar GPS real o cambiar el polígono', () => {
+    expect(referenciasDisponibles(datos, [referencia])).toHaveLength(1)
+    expect(referenciasDisponibles({ ...datos, features: [edificio, f('ambiente', 1, { unidad_id: 30, tipo: 'OFICINA', grupo_id: 10 })] }, [referencia])).toHaveLength(0)
+    expect(referenciasDisponibles(datos, [{ ...referencia, geometry: { type: 'Point', coordinates: [2, 2] } }])).toHaveLength(0)
+    expect(esOficinaCarrera(datos, referencia)).toBe(false)
+  })
+  it('combina edificio, rango de piso, teléfono y estado sin inventar pisos desconocidos', () => {
+    const copia = { ...datos, features: [f('sede', 100, { codigo: 'CU' }), edificio, f('ambiente', 1, { unidad_id: 30, tipo: 'OFICINA', grupo_id: 10, edificio_id: 10, piso: 0, telefono: '123', verificado_en: '2026-12-03' }), f('ambiente', 2, { unidad_id: 30, tipo: 'OFICINA', grupo_id: 10, piso: null })] }
+    const carreras = carrerasDirectorio(copia, [])
+    expect(filtrarOficinas(carreras, '', '', { edificio: '10', pisoMin: '0', pisoMax: '1', contacto: 'telefono', ubicacion: 'verificada' }).map(f => f.properties.id)).toEqual([1])
+    expect(filtrarOficinas(carreras, '', '', { ubicacion: 'pendiente' }).map(f => f.properties.id)).toEqual([2])
+  })
+})

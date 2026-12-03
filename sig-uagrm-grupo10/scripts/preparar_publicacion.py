@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 import base64
 import hashlib
 import json
+import math
 from pathlib import Path
 import re
 import zipfile
@@ -17,7 +18,7 @@ def preparar():
         raise RuntimeError('Ejecute npm run build en web/ antes de preparar la publicación.')
     archivos = sorted(p for p in DIST.rglob('*') if p.is_file())
     nombres = {p.relative_to(DIST).as_posix() for p in archivos}
-    requeridos = {'index.html', 'manifest.webmanifest', 'sw.js', '_headers', 'icon-192.png', 'icon-512.png', 'datos/campus.json', 'datos/ubicaciones.json'}
+    requeridos = {'index.html', 'manifest.webmanifest', 'sw.js', '_headers', 'icon-192.png', 'icon-512.png', 'datos/campus.json', 'datos/ubicaciones.json', 'datos/referencias-modulos.json'}
     if not requeridos <= nombres:
         raise RuntimeError(f'Faltan archivos de publicación: {sorted(requeridos - nombres)}')
     if len(archivos) > 20000:
@@ -55,6 +56,17 @@ def preparar():
         raise RuntimeError('La copia pública contiene puntos de prueba.')
     if sum(u.get('tipo') == 'carrera' for u in datos['unidades']) != 98:
         raise RuntimeError('La copia pública no conserva las 98 carreras.')
+    referencias = json.loads((DIST / 'datos/referencias-modulos.json').read_text(encoding='utf8'))
+    if referencias.get('type') != 'FeatureCollection' or not isinstance(referencias.get('features'), list):
+        raise RuntimeError('El archivo de referencias no es una colección válida.')
+    for f in referencias['features']:
+        p, g = f.get('properties', {}), f.get('geometry', {})
+        coords = g.get('coordinates', [])
+        if (p.get('referencia_aproximada') is not True or p.get('verificado_en') is not None
+                or not str(p.get('codigo', '')).startswith('REF-') or g.get('type') != 'Point'
+                or len(coords) != 2 or not all(isinstance(v, (float, int)) and not isinstance(v, bool) and math.isfinite(v) for v in coords)
+                or abs(coords[0]) > 180 or abs(coords[1]) > 90):
+            raise RuntimeError('Una referencia aproximada tiene formato inválido o se presenta como GPS verificado.')
     SALIDA.mkdir(parents=True, exist_ok=True)
     destino = SALIDA / 'sig-uagrm-grupo10.zip'
     with zipfile.ZipFile(destino, 'w', compression=zipfile.ZIP_DEFLATED) as paquete:

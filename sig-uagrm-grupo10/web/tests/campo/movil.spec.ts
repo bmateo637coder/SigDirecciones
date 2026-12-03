@@ -64,6 +64,7 @@ test('sin habilitación previa, el visitante sin red no puede crear oficinas', a
   await page.reload()
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller))
   await context.setOffline(true)
+  await page.getByLabel('Estado de la aplicación').locator('summary').first().click()
   await page.getByRole('button', { name: 'Capturar GPS', exact: true }).click()
   await expect(page.getByRole('alert')).toContainText('primera vez')
   await expect(page.getByRole('button', { name: 'Ingresar', exact: true })).toBeDisabled()

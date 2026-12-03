@@ -11,7 +11,7 @@ export default function Pwa({ abrirCampo }: { abrirCampo: () => void }) {
   const [sinRed, setSinRed] = useState(!navigator.onLine)
   const registro = useRef<ServiceWorkerRegistration | undefined>(undefined)
   const [comprobando, setComprobando] = useState(false), [aviso, setAviso] = useState('')
-  const { offlineReady: [lista, setLista], needRefresh: [actualizacion, setActualizacion], updateServiceWorker } = useRegisterSW({
+  const { needRefresh: [actualizacion, setActualizacion], updateServiceWorker } = useRegisterSW({
     onRegisteredSW: (_url, r) => { registro.current = r; void r?.update().catch(() => {}) },
   })
   const buscar = async () => {
@@ -30,17 +30,14 @@ export default function Pwa({ abrirCampo }: { abrirCampo: () => void }) {
     window.addEventListener('focus', revisarVersion)
     return () => { window.removeEventListener('online', red); window.removeEventListener('offline', red); window.removeEventListener('focus', revisarVersion) }
   }, [])
-  return <div className="estado-pwa" aria-label="Estado de la aplicación">
-    <div className="pwa-accesos"><InstalarApp />
+  return <details className="opciones-aplicacion" aria-label="Estado de la aplicación"><summary>Opciones{actualizacion || sinRed || campo.pendientes.length > 0 ? ' ·' : ''}</summary>
+    <div className="panel-opciones"><h2>Aplicación</h2><InstalarApp />
     {remoto && <button className="acceso-campo" disabled={campo.sincronizando} onClick={abrirCampo}>Capturar GPS{campo.pendientes.length > 0 ? ` · ${campo.pendientes.length} pendientes` : ''}</button>}
-    </div>
-    <div className="pwa-avisos">
     {campo.sincronizando && <span role="status">Enviando ubicaciones pendientes…</span>}
     <span className="version-app">Versión {version}</span><button disabled={comprobando || sinRed} onClick={() => void buscar()}>{comprobando ? 'Buscando actualización…' : 'Buscar actualización'}</button>
     {aviso && <span role="status">{aviso}</span>}
     {sinRed && <span role="status">Sin conexión. Capas locales disponibles. Puedes guardar GPS si habilitaste este teléfono; el mapa base y el envío necesitan internet.</span>}
-    {lista && <span role="status">Copia local lista para usar sin conexión.<button onClick={() => setLista(false)}>Entendido</button></span>}
     {actualizacion && <span>Hay una nueva versión. Guarda tus cambios antes de actualizar.<button onClick={() => void updateServiceWorker(true)}>Actualizar aplicación</button><button onClick={() => setActualizacion(false)}>Más tarde</button></span>}
     </div>
-  </div>
+  </details>
 }

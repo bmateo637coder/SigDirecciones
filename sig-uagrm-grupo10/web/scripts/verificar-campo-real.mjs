@@ -18,7 +18,9 @@ page.setDefaultTimeout(30000)
 page.on('request', req => { if (new URL(req.url()).pathname.startsWith('/rest/v1/') && !['GET', 'HEAD', 'OPTIONS'].includes(req.method())) escrituras++ })
 try {
   await page.goto(new URL('/#campo', url).href, { waitUntil: 'domcontentloaded' })
+  await page.getByLabel('Estado de la aplicación').locator('summary').first().click()
   await expect(page.getByText(`Versión ${version}`, { exact: true })).toBeVisible()
+  await page.getByLabel('Estado de la aplicación').locator('summary').first().click()
   etapa = 'inicio de sesión real'
   await page.getByLabel('Correo electrónico').fill(env.SIG_ADMIN_EMAIL)
   await page.getByLabel('Contraseña', { exact: true }).fill(env.SIG_ADMIN_PASSWORD)

@@ -1,4 +1,7 @@
 import { test, expect, type Page } from '@playwright/test'
+async function abrirOpciones(page: Page) {
+  await page.getByLabel('Estado de la aplicación').locator('summary').first().click()
+}
 
 async function ofrecer(page: Page, resultado: 'accepted' | 'dismissed' | 'error') {
   await page.evaluate(resultado => {
@@ -15,11 +18,13 @@ async function ofrecer(page: Page, resultado: 'accepted' | 'dismissed' | 'error'
   }, resultado)
 }
 
-test('instalación siempre visible en celular sin oferta automática; diálogo accesible', async ({ page }) => {
+test('instalación disponible en Opciones, sin ocupar el mapa; diálogo accesible', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 780 })
   await page.addInitScript(() => Object.defineProperty(navigator, 'userAgent', { value: 'Mozilla/5.0 (Linux; Android 14) Chrome/131.0.0.0 Mobile Safari/537.36' }))
   await page.goto('/')
   const instalar = page.getByRole('button', { name: 'Instalar Mapa UAGRM', exact: true })
+  await expect(instalar).not.toBeVisible()
+  await abrirOpciones(page)
   await expect(instalar).toBeInViewport()
   await instalar.click()
   const dialogo = page.getByRole('dialog', { name: 'Instalar Mapa UAGRM' })
@@ -40,6 +45,7 @@ test('iPhone muestra los pasos de Compartir y Añadir a pantalla de inicio', asy
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile/15E148 Safari/604.1' })
   const page = await context.newPage()
   await page.goto('http://127.0.0.1:5173/')
+  await abrirOpciones(page)
   await page.getByRole('button', { name: 'Instalar Mapa UAGRM', exact: true }).click()
   const pasos = page.getByRole('dialog').locator('details', { has: page.locator('summary', { hasText: 'iPhone o iPad' }) })
   await expect(pasos).toHaveAttribute('open', '')
@@ -56,6 +62,7 @@ test('conserva la oferta recibida durante la carga y la usa una sola vez', async
   await expect(page.getByRole('heading', { name: 'Cargando el mapa de la UAGRM' })).toBeVisible()
   await ofrecer(page, 'accepted')
   liberar()
+  await abrirOpciones(page)
   const instalar = page.getByRole('button', { name: 'Instalar Mapa UAGRM', exact: true })
   await instalar.click()
   await expect(page.locator('.aviso-instalacion')).toContainText('Solicitud aceptada.')
@@ -69,6 +76,7 @@ test('cancelar o fallar no oculta el acceso; una oferta nueva permite instalar',
   const errores: string[] = []
   page.on('pageerror', error => errores.push(error.message))
   await page.goto('/')
+  await abrirOpciones(page)
   const instalar = page.getByRole('button', { name: 'Instalar Mapa UAGRM', exact: true })
   await expect(instalar).toBeVisible()
   for (const resultado of ['dismissed', 'error'] as const) {
@@ -93,6 +101,8 @@ test('cancelar o fallar no oculta el acceso; una oferta nueva permite instalar',
 test('una app abierta desde el inicio como instalada no ofrece reinstalar', async ({ page }) => {
   await page.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: true }))
   await page.goto('/')
+  await expect(page.getByText('App instalada', { exact: true })).not.toBeVisible()
+  await abrirOpciones(page)
   await expect(page.getByText('App instalada', { exact: true })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Instalar Mapa UAGRM', exact: true })).toHaveCount(0)
 })

@@ -1,0 +1,308 @@
+{
+  "fecha_confirmacion_usuario": "2026-12-03",
+  "oficinas_confirmadas_y_verificadas": 34,
+  "coordenadas_existentes_conservadas": true,
+  "vinculos_interiores_a_edificio": 30,
+  "referencias_de_modulo_aproximadas": 8,
+  "oficinas_fuera_de_poligonos_disponibles": [
+    {
+      "carrera": "FCEE-CI",
+      "nombre": "Dirección de Comercio Internacional"
+    },
+    {
+      "carrera": "FCFB-FAR",
+      "nombre": "Dirección de Farmacia"
+    },
+    {
+      "carrera": "FP-OFI",
+      "nombre": "Dirección de Licenciatura en Ofimática"
+    },
+    {
+      "carrera": "FCET-IND",
+      "nombre": "Dirección de Ingeniería Industrial"
+    }
+  ],
+  "carreras_pendientes": [
+    {
+      "carrera": "FAICHI-CP",
+      "referencia": "San Ignacio de Velasco",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FAICHI-AGP",
+      "referencia": "San Ignacio de Velasco",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FAICHI-ZOO",
+      "referencia": "San Ignacio de Velasco",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FINI-ADM",
+      "referencia": "Yapacaní",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FINI-EDU",
+      "referencia": "Yapacaní",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FINI-CP",
+      "referencia": "Yapacaní",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FINI-DER",
+      "referencia": "Yapacaní",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FINI-ENF",
+      "referencia": "Yapacaní",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FINI-AGP",
+      "referencia": "Yapacaní",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FINI-COMR",
+      "referencia": "Yapacaní",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FINI-FIN",
+      "referencia": "Yapacaní",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FINI-IND",
+      "referencia": "Yapacaní",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FINI-SIS",
+      "referencia": "Yapacaní",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FINI-MVZ",
+      "referencia": "Yapacaní",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FIVC-CP",
+      "referencia": "Vallegrande",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FIVC-AGP",
+      "referencia": "Vallegrande",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FIVC-SIS",
+      "referencia": "Vallegrande",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FICH-ADM",
+      "referencia": "Camiri",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FICH-EDU",
+      "referencia": "Camiri",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FICH-CP",
+      "referencia": "Camiri",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FICH-DER",
+      "referencia": "Camiri",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FICH-ENF",
+      "referencia": "Camiri",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FICH-IND",
+      "referencia": "Camiri",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FICH-INF",
+      "referencia": "Camiri",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FICH-PGN",
+      "referencia": "Camiri",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FICH-AGP",
+      "referencia": "Camiri",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FICH-SIS",
+      "referencia": "Camiri",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FICH-MSA",
+      "referencia": "Camiri",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FICH-ODO",
+      "referencia": "Camiri",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FINE-EDU",
+      "referencia": "San Julián",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FINE-CP",
+      "referencia": "San Julián",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FINE-DER",
+      "referencia": "San Julián",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FINE-ENF",
+      "referencia": "San Julián",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FINE-AGI",
+      "referencia": "San Julián",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FINE-AGP",
+      "referencia": "San Julián",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FINOR-EDU",
+      "referencia": "Montero",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FINOR-CP",
+      "referencia": "Montero",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FINOR-DER",
+      "referencia": "Montero",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FINOR-ENF",
+      "referencia": "Montero",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FINOR-COMR",
+      "referencia": "Montero",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FINOR-IND",
+      "referencia": "Montero",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FINOR-PET",
+      "referencia": "Montero",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FINOR-SIS",
+      "referencia": "Montero",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FINOR-MED",
+      "referencia": "Montero",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FINOR-MVZ",
+      "referencia": "Montero",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FP-ELN",
+      "referencia": "Por levantar",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FP-AGM",
+      "referencia": "M219 · CU",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FCA-BIO",
+      "referencia": "VALLECITO",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FCA-CAMB",
+      "referencia": "VALLECITO",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FCA-AGR",
+      "referencia": "VALLECITO",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FCA-AGRC",
+      "referencia": "Montero",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FCA-FOR",
+      "referencia": "VALLECITO",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FCHDA-ARQ",
+      "referencia": "Av. San Martín / calle Seoane (por levantar)",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FCHDA-ART",
+      "referencia": "Av. San Martín / calle Seoane (por levantar)",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FCHDA-DI",
+      "referencia": "Av. San Martín / calle Seoane (por levantar)",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    },
+    {
+      "carrera": "FCHDA-PT",
+      "referencia": "Av. San Martín / calle Seoane (por levantar)",
+      "motivo": "Sin módulo identificado inequívocamente en las capas disponibles"
+    }
+  ],
+  "oficinas_ficticias_insertadas": 0
+}

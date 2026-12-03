@@ -2,12 +2,12 @@ import { normalizar, texto, type Datos, type Elemento, type Lugar } from './mode
 
 export interface Ubicacion { unidad: string; ubicacion: string; pendiente: boolean }
 export interface Carrera { unidad: Lugar; facultad?: Lugar; referencia?: Ubicacion; ambientes: Elemento[] }
-export interface FiltroOficinas { texto: string; facultad: string; verificacion: string }
-export const filtroInicial: FiltroOficinas = { texto: '', facultad: '', verificacion: '' }
+export interface FiltroOficinas { texto: string; facultad: string; verificacion: string; edificio?: string; contacto?: string; pisoMin?: string; pisoMax?: string }
+export const filtroInicial: FiltroOficinas = { texto: '', facultad: '', verificacion: '', edificio: '', contacto: '', pisoMin: '', pisoMax: '' }
 
 export function esOficinaCarrera(datos: Datos, f: Elemento): boolean {
   const p = f.properties
-  if (p.capa !== 'ambiente' || p.grupo_id !== 10 || f.geometry.type !== 'Point') return false
+  if (p.capa !== 'ambiente' || p.grupo_id !== 10 || p.referencia_aproximada === true || f.geometry.type !== 'Point') return false
   const tipo = p.tipo ?? datos.tipos.find(t => t.capa === 'ambiente' && t.id === p.tipo_ambiente_id)?.codigo
   return tipo === 'OFICINA' && datos.unidades.some(u => u.tipo === 'carrera' && u.id === p.unidad_id)
 }
@@ -32,10 +32,15 @@ export function carrerasDirectorio(datos: Datos, referencias: Ubicacion[]): Carr
   })).sort((a, b) => texto(a.unidad.nombre).localeCompare(texto(b.unidad.nombre), 'es') || a.unidad.codigo.localeCompare(b.unidad.codigo))
 }
 
-export interface FiltrosCarreras { sede?: string; ubicacion?: string; contacto?: string }
+export interface FiltrosCarreras { sede?: string; ubicacion?: string; contacto?: string; edificio?: string; pisoMin?: string; pisoMax?: string }
 export function ambientesVisibles(carrera: Carrera, filtros: FiltrosCarreras = {}): Elemento[] {
   return carrera.ambientes.filter(a => (!filtros.sede || a.properties.sede === filtros.sede) &&
-    (filtros.ubicacion !== 'verificada' || Boolean(a.properties.verificado_en)))
+    (filtros.ubicacion !== 'verificada' || Boolean(a.properties.verificado_en)) &&
+    (filtros.ubicacion !== 'pendiente' || !a.properties.verificado_en) &&
+    (!filtros.edificio || String(a.properties.edificio_id) === filtros.edificio) &&
+    (!filtros.pisoMin?.trim() || a.properties.piso != null && Number(a.properties.piso) >= Number(filtros.pisoMin)) &&
+    (!filtros.pisoMax?.trim() || a.properties.piso != null && Number(a.properties.piso) <= Number(filtros.pisoMax)) &&
+    (filtros.contacto !== 'telefono' || Boolean(texto(a.properties.telefono).trim())))
 }
 function coincideTexto(carrera: Carrera, query: string, ambientes: Elemento[]): boolean {
   const c = carrera

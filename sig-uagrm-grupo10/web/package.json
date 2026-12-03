@@ -1,14 +1,14 @@
 {
   "name": "sig-uagrm-grupo10",
   "private": true,
-  "version": "0.7.1",
+  "version": "0.8.0",
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build",
     "lint": "eslint . --max-warnings 0",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run tests/modelo.test.ts tests/datos.test.ts tests/directorio.test.ts tests/rutas.test.ts tests/apuntar.test.ts tests/administracion.test.ts tests/cabeceras.test.ts tests/ubicacion.test.ts tests/sincronizacion.test.ts tests/consultas.test.ts tests/campo.test.ts",
+    "test": "vitest run tests/modelo.test.ts tests/datos.test.ts tests/directorio.test.ts tests/rutas.test.ts tests/apuntar.test.ts tests/administracion.test.ts tests/cabeceras.test.ts tests/ubicacion.test.ts tests/sincronizacion.test.ts tests/consultas.test.ts tests/campo.test.ts tests/final.test.ts",
     "test:e2e": "playwright test",
     "preview": "vite preview --host 127.0.0.1",
     "test:pwa": "playwright test --config playwright.pwa.config.ts",
