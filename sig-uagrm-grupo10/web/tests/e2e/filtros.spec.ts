@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test'
 
 test('filtros dinámicos combinados, referencia documental, vacío y limpieza en celular', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
+  await page.route('**/datos/referencias-modulos.json', r => r.fulfill({ json: { features: [] } }))
   await page.goto('/')
   await page.getByRole('button', { name: 'Directorio', exact: true }).click()
   await expect(page.getByRole('article')).toHaveCount(98)
@@ -18,10 +19,10 @@ test('filtros dinámicos combinados, referencia documental, vacío y limpieza en
   await page.getByLabel('Carrera o director(a)').fill('San Ignacio de Velasco')
   await expect(page.getByRole('article').filter({ hasText: 'FAICHI-CP' })).toBeVisible()
   await page.getByRole('button', { name: 'Limpiar filtros' }).click()
-  await page.getByLabel('Sede con oficina GPS').selectOption('CU')
+  await page.getByLabel('Sede', { exact: true }).selectOption('CU')
   await expect(page.getByRole('article')).toHaveCount(0)
   await page.getByLabel('Estado de ubicación').selectOption('sin')
-  await expect(page.getByLabel('Sede con oficina GPS')).toHaveValue('')
+  await expect(page.getByLabel('Sede', { exact: true })).toHaveValue('')
   await expect(page.getByRole('article')).toHaveCount(98)
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
 })

@@ -1,8 +1,28 @@
-import type { Datos, Elemento, Lugar } from './modelo'
+import { preparar, type Datos, type Elemento, type Lugar } from './modelo'
 import { dentroSede } from './ubicacion'
 
 export function etiquetaReferencia(lugar: Lugar): string {
-  return lugar.dato_simulado === true ? 'Ver ubicación simulada' : 'Ver módulo aproximado'
+  return lugar.referencia_aproximada === true ? 'Ver ubicación en el mapa' : 'Ver oficina en el mapa'
+}
+
+// Las capas complementarias son de consulta. Nunca llegan al editor ni a MapDir.
+export function conCartografiaComplementaria(datos: Datos, capas: Elemento[]): Datos {
+  if (!capas.length) return datos
+  const features = [...datos.features]
+  const idsSede = new Map<number, number>()
+  for (const f of capas.filter(f => f.properties.capa === 'sede')) {
+    const p = f.properties
+    const existente = features.find(e => e.properties.capa === 'sede' && e.properties.codigo === p.codigo)
+    if (existente) { idsSede.set(p.id, existente.properties.id); continue }
+    if (p.id >= 0 || !['Polygon', 'MultiPolygon'].includes(f.geometry.type) || features.some(e => e.properties.capa === 'sede' && e.properties.id === p.id)) continue
+    features.push(f); idsSede.set(p.id, p.id)
+  }
+  for (const f of capas.filter(f => f.properties.capa === 'edificio')) {
+    const p = f.properties, sedeId = idsSede.get(Number(p.sede_id))
+    if (sedeId == null || p.id >= 0 || !['Polygon', 'MultiPolygon'].includes(f.geometry.type) || features.some(e => e.properties.capa === 'edificio' && (e.properties.codigo === p.codigo || e.properties.id === p.id))) continue
+    features.push({ ...f, properties: { ...p, sede_id: sedeId } })
+  }
+  return preparar({ ...datos, features })
 }
 
 // Referencias documentales o simuladas; nunca oficinas GPS ni filas de MapDir.

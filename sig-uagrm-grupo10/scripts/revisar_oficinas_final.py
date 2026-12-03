@@ -100,7 +100,11 @@ if __name__ == '__main__':
     modo.add_argument('--referencias', action='store_true', help='Regenerar solo referencias documentales, sin escrituras en MapDir')
     args = parser.parse_args()
     try:
-        ejecutar(args.aplicar, args.referencias)
+        if args.referencias:
+            from completar_referencias_oficinas import generar
+            generar()
+        else:
+            ejecutar(args.aplicar, False)
     except Exception as error:
         print('REVISIÓN CANCELADA:', type(error).__name__)
         raise SystemExit(1) from None

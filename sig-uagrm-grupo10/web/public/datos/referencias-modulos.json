@@ -1,36 +1,36 @@
 {
   "type": "FeatureCollection",
-  "origen": "Referencias documentales y puntos simulados para pruebas, nunca GPS verificado de oficinas",
+  "origen": "Ubicaciones aproximadas de oficinas y cartografía complementaria de facultades",
+  "atribucion": "Polígonos OSM: © OpenStreetMap contributors, ODbL; digitalización aproximada de cubiertas: Esri World Imagery. Puntos de referencia autorizados para el proyecto.",
   "features": [
     {
       "type": "Feature",
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -63.19473479909146,
-          -17.7742048
+          -60.967528742655134,
+          -16.384428785885593
         ]
       },
       "properties": {
-        "id": -181,
+        "id": -136,
+        "codigo": "REF-FAICHI-AGP",
         "capa": "ambiente",
-        "codigo": "REF-FP-EI",
-        "nombre": "Electricidad Industrial",
-        "unidad_id": 181,
-        "unidad_codigo": "FP-EI",
-        "sede_id": 5,
-        "edificio_id": 353,
-        "edificio": "M222",
         "tipo": "OFICINA",
         "grupo_id": 10,
+        "nombre": "Ingeniería Agropecuaria",
+        "unidad_id": 136,
+        "unidad_codigo": "FAICHI-AGP",
+        "edificio_id": -20000,
+        "edificio": "CHIQ-E001",
+        "sede_id": -10000,
         "referencia_aproximada": true,
         "verificado_en": null,
-        "referencia": "Referencia documental: M222 · CU. Punto interior del módulo; oficina exacta pendiente de levantamiento.",
-        "fuente_pendiente": true,
         "color": "#b56d17",
         "icono": "map-pin",
-        "modulo_documental": "M222",
-        "fuente_edificio": "Código de módulo en la capa de edificios"
+        "referencia": "Ubicación aproximada dentro de Módulo 1. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
       }
     },
     {
@@ -38,30 +38,29 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -63.19542098464731,
-          -17.775536600000002
+          -60.96761057677987,
+          -16.384583040823223
         ]
       },
       "properties": {
-        "id": -200,
+        "id": -135,
+        "codigo": "REF-FAICHI-CP",
         "capa": "ambiente",
-        "codigo": "REF-FCET-AMB",
-        "nombre": "Ingeniería Ambiental",
-        "unidad_id": 200,
-        "unidad_codigo": "FCET-AMB",
-        "sede_id": 5,
-        "edificio_id": 194,
-        "edificio": "CU-E001",
         "tipo": "OFICINA",
         "grupo_id": 10,
+        "nombre": "Contaduría Pública",
+        "unidad_id": 135,
+        "unidad_codigo": "FAICHI-CP",
+        "edificio_id": -20001,
+        "edificio": "CHIQ-E002",
+        "sede_id": -10000,
         "referencia_aproximada": true,
         "verificado_en": null,
-        "referencia": "Referencia documental: M244 · CU. Punto interior del módulo; oficina exacta pendiente de levantamiento.",
-        "fuente_pendiente": false,
         "color": "#b56d17",
         "icono": "map-pin",
-        "modulo_documental": "M244",
-        "fuente_edificio": "export.geojson: relation/3366925, addr:housenumber=244; correspondencia geométrica exacta"
+        "referencia": "Ubicación aproximada dentro de Módulo 2. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
       }
     },
     {
@@ -69,30 +68,29 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -63.19542098464731,
-          -17.775536600000002
+          -60.96773358444318,
+          -16.38471203048766
         ]
       },
       "properties": {
-        "id": -201,
+        "id": -137,
+        "codigo": "REF-FAICHI-ZOO",
         "capa": "ambiente",
-        "codigo": "REF-FCET-CIV",
-        "nombre": "Ingeniería Civil",
-        "unidad_id": 201,
-        "unidad_codigo": "FCET-CIV",
-        "sede_id": 5,
-        "edificio_id": 194,
-        "edificio": "CU-E001",
         "tipo": "OFICINA",
         "grupo_id": 10,
+        "nombre": "Zootecnia",
+        "unidad_id": 137,
+        "unidad_codigo": "FAICHI-ZOO",
+        "edificio_id": -20002,
+        "edificio": "CHIQ-E003",
+        "sede_id": -10000,
         "referencia_aproximada": true,
         "verificado_en": null,
-        "referencia": "Referencia documental: M244 · CU. Punto interior del módulo; oficina exacta pendiente de levantamiento.",
-        "fuente_pendiente": false,
         "color": "#b56d17",
         "icono": "map-pin",
-        "modulo_documental": "M244",
-        "fuente_edificio": "export.geojson: relation/3366925, addr:housenumber=244; correspondencia geométrica exacta"
+        "referencia": "Ubicación aproximada dentro de Módulo 3. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
       }
     },
     {
@@ -100,30 +98,29 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -63.19542098464731,
-          -17.775536600000002
+          -63.14841875390492,
+          -17.698926888625245
         ]
       },
       "properties": {
-        "id": -202,
+        "id": -190,
+        "codigo": "REF-FCA-AGR",
         "capa": "ambiente",
-        "codigo": "REF-FCET-ELM",
-        "nombre": "Ingeniería Electromecánica",
-        "unidad_id": 202,
-        "unidad_codigo": "FCET-ELM",
-        "sede_id": 5,
-        "edificio_id": 194,
-        "edificio": "CU-E001",
         "tipo": "OFICINA",
         "grupo_id": 10,
+        "nombre": "Ingeniería Agronómica",
+        "unidad_id": 190,
+        "unidad_codigo": "FCA-AGR",
+        "edificio_id": 374,
+        "edificio": "VALLECITO-E016",
+        "sede_id": 6,
         "referencia_aproximada": true,
         "verificado_en": null,
-        "referencia": "Referencia documental: M244 · CU. Punto interior del módulo; oficina exacta pendiente de levantamiento.",
-        "fuente_pendiente": false,
         "color": "#b56d17",
         "icono": "map-pin",
-        "modulo_documental": "M244",
-        "fuente_edificio": "export.geojson: relation/3366925, addr:housenumber=244; correspondencia geométrica exacta"
+        "referencia": "Ubicación aproximada dentro de Facultad de Ciencias Agrícolas. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
       }
     },
     {
@@ -131,30 +128,329 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -63.19542098464731,
-          -17.775536600000002
+          -63.14827731240512,
+          -17.69891341395762
         ]
       },
       "properties": {
-        "id": -204,
+        "id": -192,
+        "codigo": "REF-FCA-FOR",
         "capa": "ambiente",
-        "codigo": "REF-FCET-PET",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Ingeniería Forestal",
+        "unidad_id": 192,
+        "unidad_codigo": "FCA-FOR",
+        "edificio_id": 374,
+        "edificio": "VALLECITO-E016",
+        "sede_id": 6,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad de Ciencias Agrícolas. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.26893542845762,
+          -17.3385374392868
+        ]
+      },
+      "properties": {
+        "id": -191,
+        "codigo": "REF-FCA-AGRC",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Ingeniería Agrícola (Montero)",
+        "unidad_id": 191,
+        "unidad_codigo": "FCA-AGRC",
+        "edificio_id": -20500,
+        "edificio": "NORTE-E001",
+        "sede_id": -10005,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad Integral del Norte - Edificio 1. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.268723687078094,
+          -17.3384296419458
+        ]
+      },
+      "properties": {
+        "id": -174,
+        "codigo": "REF-FINOR-COMR",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Ingeniería Comercial",
+        "unidad_id": 174,
+        "unidad_codigo": "FINOR-COMR",
+        "edificio_id": -20500,
+        "edificio": "NORTE-E001",
+        "sede_id": -10005,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad Integral del Norte - Edificio 1. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.26883661581384,
+          -17.338470065948677
+        ]
+      },
+      "properties": {
+        "id": -171,
+        "codigo": "REF-FINOR-CP",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Contaduría Pública",
+        "unidad_id": 171,
+        "unidad_codigo": "FINOR-CP",
+        "edificio_id": -20500,
+        "edificio": "NORTE-E001",
+        "sede_id": -10005,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad Integral del Norte - Edificio 1. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.269034241101394,
+          -17.33856438862205
+        ]
+      },
+      "properties": {
+        "id": -172,
+        "codigo": "REF-FINOR-DER",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Derecho",
+        "unidad_id": 172,
+        "unidad_codigo": "FINOR-DER",
+        "edificio_id": -20500,
+        "edificio": "NORTE-E001",
+        "sede_id": -10005,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad Integral del Norte - Edificio 1. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.26896366064155,
+          -17.338604812624926
+        ]
+      },
+      "properties": {
+        "id": -170,
+        "codigo": "REF-FINOR-EDU",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Ciencias de la Educación",
+        "unidad_id": 170,
+        "unidad_codigo": "FINOR-EDU",
+        "edificio_id": -20500,
+        "edificio": "NORTE-E001",
+        "sede_id": -10005,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad Integral del Norte - Edificio 1. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.268766035354,
+          -17.338497015283924
+        ]
+      },
+      "properties": {
+        "id": -173,
+        "codigo": "REF-FINOR-ENF",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Enfermería",
+        "unidad_id": 173,
+        "unidad_codigo": "FINOR-ENF",
+        "edificio_id": -20500,
+        "edificio": "NORTE-E001",
+        "sede_id": -10005,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad Integral del Norte - Edificio 1. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.26885073190581,
+          -17.338550913954425
+        ]
+      },
+      "properties": {
+        "id": -175,
+        "codigo": "REF-FINOR-IND",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Ingeniería Industrial",
+        "unidad_id": 175,
+        "unidad_codigo": "FINOR-IND",
+        "edificio_id": -20500,
+        "edificio": "NORTE-E001",
+        "sede_id": -10005,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad Integral del Norte - Edificio 1. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.26865310661825,
+          -17.338443116613426
+        ]
+      },
+      "properties": {
+        "id": -178,
+        "codigo": "REF-FINOR-MED",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Medicina",
+        "unidad_id": 178,
+        "unidad_codigo": "FINOR-MED",
+        "edificio_id": -20500,
+        "edificio": "NORTE-E001",
+        "sede_id": -10005,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad Integral del Norte - Edificio 1. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.26890719627368,
+          -17.338470065948677
+        ]
+      },
+      "properties": {
+        "id": -179,
+        "codigo": "REF-FINOR-MVZ",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Medicina Veterinaria y Zootecnia",
+        "unidad_id": 179,
+        "unidad_codigo": "FINOR-MVZ",
+        "edificio_id": -20500,
+        "edificio": "NORTE-E001",
+        "sede_id": -10005,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad Integral del Norte - Edificio 1. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.268794267537935,
+          -17.338416167278176
+        ]
+      },
+      "properties": {
+        "id": -176,
+        "codigo": "REF-FINOR-PET",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
         "nombre": "Ingeniería Petrolera",
-        "unidad_id": 204,
-        "unidad_codigo": "FCET-PET",
-        "sede_id": 5,
-        "edificio_id": 194,
-        "edificio": "CU-E001",
-        "tipo": "OFICINA",
-        "grupo_id": 10,
+        "unidad_id": 176,
+        "unidad_codigo": "FINOR-PET",
+        "edificio_id": -20500,
+        "edificio": "NORTE-E001",
+        "sede_id": -10005,
         "referencia_aproximada": true,
         "verificado_en": null,
-        "referencia": "Referencia documental: M244 · CU. Punto interior del módulo; oficina exacta pendiente de levantamiento.",
-        "fuente_pendiente": false,
         "color": "#b56d17",
         "icono": "map-pin",
-        "modulo_documental": "M244",
-        "fuente_edificio": "export.geojson: relation/3366925, addr:housenumber=244; correspondencia geométrica exacta"
+        "referencia": "Ubicación aproximada dentro de Facultad Integral del Norte - Edificio 1. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
       }
     },
     {
@@ -162,30 +458,29 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -63.19447372232365,
-          -17.7753974
+          -63.26869545489416,
+          -17.338362268607675
         ]
       },
       "properties": {
-        "id": -205,
+        "id": -177,
+        "codigo": "REF-FINOR-SIS",
         "capa": "ambiente",
-        "codigo": "REF-FCET-QUI",
-        "nombre": "Ingeniería Química",
-        "unidad_id": 205,
-        "unidad_codigo": "FCET-QUI",
-        "sede_id": 5,
-        "edificio_id": 279,
-        "edificio": "M224",
         "tipo": "OFICINA",
         "grupo_id": 10,
+        "nombre": "Ingeniería en Sistemas",
+        "unidad_id": 177,
+        "unidad_codigo": "FINOR-SIS",
+        "edificio_id": -20500,
+        "edificio": "NORTE-E001",
+        "sede_id": -10005,
         "referencia_aproximada": true,
         "verificado_en": null,
-        "referencia": "Referencia documental: M224 · CU. Punto interior del módulo; oficina exacta pendiente de levantamiento.",
-        "fuente_pendiente": false,
         "color": "#b56d17",
         "icono": "map-pin",
-        "modulo_documental": "M224",
-        "fuente_edificio": "Código de módulo en la capa de edificios"
+        "referencia": "Ubicación aproximada dentro de Facultad Integral del Norte - Edificio 1. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
       }
     },
     {
@@ -193,8 +488,68 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -63.19542098464731,
-          -17.775536600000002
+          -63.14835347351101,
+          -17.699259539820087
+        ]
+      },
+      "properties": {
+        "id": -188,
+        "codigo": "REF-FCA-BIO",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Biología",
+        "unidad_id": 188,
+        "unidad_codigo": "FCA-BIO",
+        "edificio_id": 373,
+        "edificio": "VALLECITO-E015",
+        "sede_id": 6,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad de Ciencias Agrícolas. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.14845248273615,
+          -17.69919216648196
+        ]
+      },
+      "properties": {
+        "id": -189,
+        "codigo": "REF-FCA-CAMB",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Ciencias Ambientales",
+        "unidad_id": 189,
+        "unidad_codigo": "FCA-CAMB",
+        "edificio_id": 373,
+        "edificio": "VALLECITO-E015",
+        "sede_id": 6,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad de Ciencias Agrícolas. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.19541619749517,
+          -17.775564232554768
         ]
       },
       "properties": {
@@ -211,12 +566,14 @@
         "grupo_id": 10,
         "referencia_aproximada": true,
         "verificado_en": null,
-        "referencia": "Referencia documental: M244 · CU. Punto interior del módulo; oficina exacta pendiente de levantamiento.",
+        "referencia": "Ubicación aproximada dentro de Facultad Tecnología / Facultad Económicas. La posición exacta del despacho queda pendiente de comprobación.",
         "fuente_pendiente": false,
         "color": "#b56d17",
         "icono": "map-pin",
         "modulo_documental": "M244",
-        "fuente_edificio": "export.geojson: relation/3366925, addr:housenumber=244; correspondencia geométrica exacta"
+        "fuente_edificio": "export.geojson: relation/3366925, addr:housenumber=244; correspondencia geométrica exacta",
+        "asignacion_estimada": false,
+        "procedencia_oficina": "Referencia documental de módulo; punto interior calculado."
       }
     },
     {
@@ -224,8 +581,293 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -63.19305632198862,
-          -17.77910785
+          -63.19579825293096,
+          -17.775537283219517
+        ]
+      },
+      "properties": {
+        "id": -200,
+        "capa": "ambiente",
+        "codigo": "REF-FCET-AMB",
+        "nombre": "Ingeniería Ambiental",
+        "unidad_id": 200,
+        "unidad_codigo": "FCET-AMB",
+        "sede_id": 5,
+        "edificio_id": 194,
+        "edificio": "CU-E001",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "referencia": "Ubicación aproximada dentro de Facultad Tecnología / Facultad Económicas. La posición exacta del despacho queda pendiente de comprobación.",
+        "fuente_pendiente": false,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "modulo_documental": "M244",
+        "fuente_edificio": "export.geojson: relation/3366925, addr:housenumber=244; correspondencia geométrica exacta",
+        "asignacion_estimada": false,
+        "procedencia_oficina": "Referencia documental de módulo; punto interior calculado."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.19564260071638,
+          -17.775604656557643
+        ]
+      },
+      "properties": {
+        "id": -201,
+        "capa": "ambiente",
+        "codigo": "REF-FCET-CIV",
+        "nombre": "Ingeniería Civil",
+        "unidad_id": 201,
+        "unidad_codigo": "FCET-CIV",
+        "sede_id": 5,
+        "edificio_id": 194,
+        "edificio": "CU-E001",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "referencia": "Ubicación aproximada dentro de Facultad Tecnología / Facultad Económicas. La posición exacta del despacho queda pendiente de comprobación.",
+        "fuente_pendiente": false,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "modulo_documental": "M244",
+        "fuente_edificio": "export.geojson: relation/3366925, addr:housenumber=244; correspondencia geométrica exacta",
+        "asignacion_estimada": false,
+        "procedencia_oficina": "Referencia documental de módulo; punto interior calculado."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.195501098703126,
+          -17.77561813122527
+        ]
+      },
+      "properties": {
+        "id": -202,
+        "capa": "ambiente",
+        "codigo": "REF-FCET-ELM",
+        "nombre": "Ingeniería Electromecánica",
+        "unidad_id": 202,
+        "unidad_codigo": "FCET-ELM",
+        "sede_id": 5,
+        "edificio_id": 194,
+        "edificio": "CU-E001",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "referencia": "Ubicación aproximada dentro de Facultad Tecnología / Facultad Económicas. La posición exacta del despacho queda pendiente de comprobación.",
+        "fuente_pendiente": false,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "modulo_documental": "M244",
+        "fuente_edificio": "export.geojson: relation/3366925, addr:housenumber=244; correspondencia geométrica exacta",
+        "asignacion_estimada": false,
+        "procedencia_oficina": "Referencia documental de módulo; punto interior calculado."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.195600150112405,
+          -17.775469909881394
+        ]
+      },
+      "properties": {
+        "id": -204,
+        "capa": "ambiente",
+        "codigo": "REF-FCET-PET",
+        "nombre": "Ingeniería Petrolera",
+        "unidad_id": 204,
+        "unidad_codigo": "FCET-PET",
+        "sede_id": 5,
+        "edificio_id": 194,
+        "edificio": "CU-E001",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "referencia": "Ubicación aproximada dentro de Facultad Tecnología / Facultad Económicas. La posición exacta del despacho queda pendiente de comprobación.",
+        "fuente_pendiente": false,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "modulo_documental": "M244",
+        "fuente_edificio": "export.geojson: relation/3366925, addr:housenumber=244; correspondencia geométrica exacta",
+        "asignacion_estimada": false,
+        "procedencia_oficina": "Referencia documental de módulo; punto interior calculado."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.19446058847977,
+          -17.775444284776462
+        ]
+      },
+      "properties": {
+        "id": -205,
+        "capa": "ambiente",
+        "codigo": "REF-FCET-QUI",
+        "nombre": "Ingeniería Química",
+        "unidad_id": 205,
+        "unidad_codigo": "FCET-QUI",
+        "sede_id": 5,
+        "edificio_id": 279,
+        "edificio": "M224",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "referencia": "Ubicación aproximada dentro de Módulo 224. La posición exacta del despacho queda pendiente de comprobación.",
+        "fuente_pendiente": false,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "modulo_documental": "M224",
+        "fuente_edificio": "Código de módulo en la capa de edificios",
+        "asignacion_estimada": false,
+        "procedencia_oficina": "Referencia documental de módulo; punto interior calculado."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1913283074535,
+          -17.769579717939212
+        ]
+      },
+      "properties": {
+        "id": -218,
+        "codigo": "REF-FCHDA-ARQ",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Arquitectura",
+        "unidad_id": 218,
+        "unidad_codigo": "FCHDA-ARQ",
+        "edificio_id": -20100,
+        "edificio": "HABITAT-E001",
+        "sede_id": -10001,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad de Ciencias del Hábitat, Diseño y Arte - Edificio 1. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.19169620081329,
+          -17.769876160626957
+        ]
+      },
+      "properties": {
+        "id": -219,
+        "codigo": "REF-FCHDA-ART",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Arte",
+        "unidad_id": 219,
+        "unidad_codigo": "FCHDA-ART",
+        "edificio_id": -20100,
+        "edificio": "HABITAT-E001",
+        "sede_id": -10001,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad de Ciencias del Hábitat, Diseño y Arte - Edificio 1. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.191894297237795,
+          -17.77002438197083
+        ]
+      },
+      "properties": {
+        "id": -220,
+        "codigo": "REF-FCHDA-DI",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Diseño Integral",
+        "unidad_id": 220,
+        "unidad_codigo": "FCHDA-DI",
+        "edificio_id": -20100,
+        "edificio": "HABITAT-E001",
+        "sede_id": -10001,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad de Ciencias del Hábitat, Diseño y Arte - Edificio 1. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.19145565515497,
+          -17.769700989947836
+        ]
+      },
+      "properties": {
+        "id": -221,
+        "codigo": "REF-FCHDA-PT",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Planificación Territorial",
+        "unidad_id": 221,
+        "unidad_codigo": "FCHDA-PT",
+        "edificio_id": -20100,
+        "edificio": "HABITAT-E001",
+        "sede_id": -10001,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad de Ciencias del Hábitat, Diseño y Arte - Edificio 1. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.19284740395223,
+          -17.779233218944
         ]
       },
       "properties": {
@@ -242,12 +884,14 @@
         "grupo_id": 10,
         "referencia_aproximada": true,
         "verificado_en": null,
-        "referencia": "Referencia documental: M185 · CAMPUS. Punto interior del módulo; oficina exacta pendiente de levantamiento.",
+        "referencia": "Ubicación aproximada dentro de Módulo 185. La posición exacta del despacho queda pendiente de comprobación.",
         "fuente_pendiente": false,
         "color": "#b56d17",
         "icono": "map-pin",
         "modulo_documental": "M185",
-        "fuente_edificio": "Código de módulo en la capa de edificios"
+        "fuente_edificio": "Código de módulo en la capa de edificios",
+        "asignacion_estimada": false,
+        "procedencia_oficina": "Referencia documental de módulo; punto interior calculado."
       }
     },
     {
@@ -255,32 +899,989 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -63.19372705,
-          -17.775435995
+          -63.52804777241145,
+          -20.032918959669
+        ]
+      },
+      "properties": {
+        "id": -152,
+        "codigo": "REF-FICH-ADM",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Administración de Empresas",
+        "unidad_id": 152,
+        "unidad_codigo": "FICH-ADM",
+        "edificio_id": -20200,
+        "edificio": "CHACO-E001",
+        "sede_id": -10002,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad Integral del Chaco - Bloque académico. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.52803342996576,
+          -20.033094130348122
+        ]
+      },
+      "properties": {
+        "id": -160,
+        "codigo": "REF-FICH-AGP",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Ingeniería en Agropecuaria",
+        "unidad_id": 160,
+        "unidad_codigo": "FICH-AGP",
+        "edificio_id": -20200,
+        "edificio": "CHACO-E001",
+        "sede_id": -10002,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad Integral del Chaco - Bloque académico. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.52806211485713,
+          -20.032784212992752
+        ]
+      },
+      "properties": {
+        "id": -154,
+        "codigo": "REF-FICH-CP",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Contaduría Pública",
+        "unidad_id": 154,
+        "unidad_codigo": "FICH-CP",
+        "edificio_id": -20200,
+        "edificio": "CHACO-E001",
+        "sede_id": -10002,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad Integral del Chaco - Bloque académico. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.52803342996576,
+          -20.03302675701
+        ]
+      },
+      "properties": {
+        "id": -155,
+        "codigo": "REF-FICH-DER",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Derecho",
+        "unidad_id": 155,
+        "unidad_codigo": "FICH-DER",
+        "edificio_id": -20200,
+        "edificio": "CHACO-E001",
+        "sede_id": -10002,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad Integral del Chaco - Bloque académico. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.52804777241145,
+          -20.032851586330874
+        ]
+      },
+      "properties": {
+        "id": -153,
+        "codigo": "REF-FICH-EDU",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Ciencias de la Educación",
+        "unidad_id": 153,
+        "unidad_codigo": "FICH-EDU",
+        "edificio_id": -20200,
+        "edificio": "CHACO-E001",
+        "sede_id": -10002,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad Integral del Chaco - Bloque académico. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.52804777241145,
+          -20.032972858339498
+        ]
+      },
+      "properties": {
+        "id": -156,
+        "codigo": "REF-FICH-ENF",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Enfermería",
+        "unidad_id": 156,
+        "unidad_codigo": "FICH-ENF",
+        "edificio_id": -20200,
+        "edificio": "CHACO-E001",
+        "sede_id": -10002,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad Integral del Chaco - Bloque académico. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.52807645730282,
+          -20.032824636995624
+        ]
+      },
+      "properties": {
+        "id": -157,
+        "codigo": "REF-FICH-IND",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Ingeniería Industrial",
+        "unidad_id": 157,
+        "unidad_codigo": "FICH-IND",
+        "edificio_id": -20200,
+        "edificio": "CHACO-E001",
+        "sede_id": -10002,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad Integral del Chaco - Bloque académico. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.52803342996576,
+          -20.032811162328
+        ]
+      },
+      "properties": {
+        "id": -158,
+        "codigo": "REF-FICH-INF",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Ingeniería Informática",
+        "unidad_id": 158,
+        "unidad_codigo": "FICH-INF",
+        "edificio_id": -20200,
+        "edificio": "CHACO-E001",
+        "sede_id": -10002,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad Integral del Chaco - Bloque académico. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.52807645730282,
+          -20.032878535666125
+        ]
+      },
+      "properties": {
+        "id": -162,
+        "codigo": "REF-FICH-MSA",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Monitoreo Socioambiental",
+        "unidad_id": 162,
+        "unidad_codigo": "FICH-MSA",
+        "edificio_id": -20200,
+        "edificio": "CHACO-E001",
+        "sede_id": -10002,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad Integral del Chaco - Bloque académico. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.52806211485713,
+          -20.033053706345246
+        ]
+      },
+      "properties": {
+        "id": -163,
+        "codigo": "REF-FICH-ODO",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Odontología",
+        "unidad_id": 163,
+        "unidad_codigo": "FICH-ODO",
+        "edificio_id": -20200,
+        "edificio": "CHACO-E001",
+        "sede_id": -10002,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad Integral del Chaco - Bloque académico. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.5280047450744,
+          -20.033121079683372
+        ]
+      },
+      "properties": {
+        "id": -159,
+        "codigo": "REF-FICH-PGN",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Ingeniería del Petróleo y Gas Natural",
+        "unidad_id": 159,
+        "unidad_codigo": "FICH-PGN",
+        "edificio_id": -20200,
+        "edificio": "CHACO-E001",
+        "sede_id": -10002,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad Integral del Chaco - Bloque académico. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.52801908752008,
+          -20.032945909004248
+        ]
+      },
+      "properties": {
+        "id": -161,
+        "codigo": "REF-FICH-SIS",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Ingeniería en Sistemas",
+        "unidad_id": 161,
+        "unidad_codigo": "FICH-SIS",
+        "edificio_id": -20200,
+        "edificio": "CHACO-E001",
+        "sede_id": -10002,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad Integral del Chaco - Bloque académico. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -62.62100743953216,
+          -16.910015349708022
+        ]
+      },
+      "properties": {
+        "id": -168,
+        "codigo": "REF-FINE-AGI",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Ingeniería Agroindustrial",
+        "unidad_id": 168,
+        "unidad_codigo": "FINE-AGI",
+        "edificio_id": -20300,
+        "edificio": "NORESTE-E001",
+        "sede_id": -10003,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad Integral del Noreste - Bloque académico. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -62.621049690361424,
+          -16.910082723046145
+        ]
+      },
+      "properties": {
+        "id": -169,
+        "codigo": "REF-FINE-AGP",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Ingeniería Agropecuaria",
+        "unidad_id": 169,
+        "unidad_codigo": "FINE-AGP",
+        "edificio_id": -20300,
+        "edificio": "NORESTE-E001",
+        "sede_id": -10003,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad Integral del Noreste - Bloque académico. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -62.6210919411907,
+          -16.91015009638427
+        ]
+      },
+      "properties": {
+        "id": -165,
+        "codigo": "REF-FINE-CP",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Contaduría Pública",
+        "unidad_id": 165,
+        "unidad_codigo": "FINE-CP",
+        "edificio_id": -20300,
+        "edificio": "NORESTE-E001",
+        "sede_id": -10003,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad Integral del Noreste - Bloque académico. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -62.621106024800454,
+          -16.910190520387143
+        ]
+      },
+      "properties": {
+        "id": -166,
+        "codigo": "REF-FINE-DER",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Derecho",
+        "unidad_id": 166,
+        "unidad_codigo": "FINE-DER",
+        "edificio_id": -20300,
+        "edificio": "NORESTE-E001",
+        "sede_id": -10003,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad Integral del Noreste - Bloque académico. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -62.62107785758094,
+          -16.910109672381395
+        ]
+      },
+      "properties": {
+        "id": -164,
+        "codigo": "REF-FINE-EDU",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Ciencias de la Educación",
+        "unidad_id": 164,
+        "unidad_codigo": "FINE-EDU",
+        "edificio_id": -20300,
+        "edificio": "NORESTE-E001",
+        "sede_id": -10003,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad Integral del Noreste - Bloque académico. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -62.62103560675167,
+          -16.91004229904327
+        ]
+      },
+      "properties": {
+        "id": -167,
+        "codigo": "REF-FINE-ENF",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Enfermería",
+        "unidad_id": 167,
+        "unidad_codigo": "FINE-ENF",
+        "edificio_id": -20300,
+        "edificio": "NORESTE-E001",
+        "sede_id": -10003,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad Integral del Noreste - Bloque académico. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.87982576096591,
+          -17.396227277514505
+        ]
+      },
+      "properties": {
+        "id": -138,
+        "codigo": "REF-FINI-ADM",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Administración de Empresas",
+        "unidad_id": 138,
+        "unidad_codigo": "FINI-ADM",
+        "edificio_id": -20400,
+        "edificio": "ICHILO-E001",
+        "sede_id": -10004,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad Integral de Ichilo - Edificio 1. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.87986812259776,
+          -17.396415922861255
+        ]
+      },
+      "properties": {
+        "id": -143,
+        "codigo": "REF-FINI-AGP",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Ingeniería Agropecuaria",
+        "unidad_id": 143,
+        "unidad_codigo": "FINI-AGP",
+        "edificio_id": -20400,
+        "edificio": "ICHILO-E001",
+        "sede_id": -10004,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad Integral de Ichilo - Edificio 1. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.87978339933405,
+          -17.39609253083826
+        ]
+      },
+      "properties": {
+        "id": -144,
+        "codigo": "REF-FINI-COMR",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Ingeniería Comercial",
+        "unidad_id": 144,
+        "unidad_codigo": "FINI-COMR",
+        "edificio_id": -20400,
+        "edificio": "ICHILO-E001",
+        "sede_id": -10004,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad Integral de Ichilo - Edificio 1. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.87993872531753,
+          -17.396308125520257
+        ]
+      },
+      "properties": {
+        "id": -140,
+        "codigo": "REF-FINI-CP",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Contaduría Pública",
+        "unidad_id": 140,
+        "unidad_codigo": "FINI-CP",
+        "edificio_id": -20400,
+        "edificio": "ICHILO-E001",
+        "sede_id": -10004,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad Integral de Ichilo - Edificio 1. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.87975515824615,
+          -17.396335074855507
+        ]
+      },
+      "properties": {
+        "id": -141,
+        "codigo": "REF-FINI-DER",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Derecho",
+        "unidad_id": 141,
+        "unidad_codigo": "FINI-DER",
+        "edificio_id": -20400,
+        "edificio": "ICHILO-E001",
+        "sede_id": -10004,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad Integral de Ichilo - Edificio 1. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.879910484229626,
+          -17.396132954841132
+        ]
+      },
+      "properties": {
+        "id": -139,
+        "codigo": "REF-FINI-EDU",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Ciencias de la Educación",
+        "unidad_id": 139,
+        "unidad_codigo": "FINI-EDU",
+        "edificio_id": -20400,
+        "edificio": "ICHILO-E001",
+        "sede_id": -10004,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad Integral de Ichilo - Edificio 1. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.87971279661429,
+          -17.396186853511633
+        ]
+      },
+      "properties": {
+        "id": -142,
+        "codigo": "REF-FINI-ENF",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Enfermería",
+        "unidad_id": 142,
+        "unidad_codigo": "FINI-ENF",
+        "edificio_id": -20400,
+        "edificio": "ICHILO-E001",
+        "sede_id": -10004,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad Integral de Ichilo - Edificio 1. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.8797692787901,
+          -17.39642939752888
+        ]
+      },
+      "properties": {
+        "id": -145,
+        "codigo": "REF-FINI-FIN",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Ingeniería Financiera",
+        "unidad_id": 145,
+        "unidad_codigo": "FINI-FIN",
+        "edificio_id": -20400,
+        "edificio": "ICHILO-E001",
+        "sede_id": -10004,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad Integral de Ichilo - Edificio 1. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.87996696640543,
+          -17.39640244819363
+        ]
+      },
+      "properties": {
+        "id": -146,
+        "codigo": "REF-FINI-IND",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Ingeniería Industrial",
+        "unidad_id": 146,
+        "unidad_codigo": "FINI-IND",
+        "edificio_id": -20400,
+        "edificio": "ICHILO-E001",
+        "sede_id": -10004,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad Integral de Ichilo - Edificio 1. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.87993872531753,
+          -17.396213802846884
+        ]
+      },
+      "properties": {
+        "id": -148,
+        "codigo": "REF-FINI-MVZ",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Medicina Veterinaria y Zootecnia",
+        "unidad_id": 148,
+        "unidad_codigo": "FINI-MVZ",
+        "edificio_id": -20400,
+        "edificio": "ICHILO-E001",
+        "sede_id": -10004,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad Integral de Ichilo - Edificio 1. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.87985400205381,
+          -17.396335074855507
+        ]
+      },
+      "properties": {
+        "id": -147,
+        "codigo": "REF-FINI-SIS",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Ingeniería en Sistemas",
+        "unidad_id": 147,
+        "unidad_codigo": "FINI-SIS",
+        "edificio_id": -20400,
+        "edificio": "ICHILO-E001",
+        "sede_id": -10004,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad Integral de Ichilo - Edificio 1. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -64.10102229179405,
+          -18.486555734725346
+        ]
+      },
+      "properties": {
+        "id": -150,
+        "codigo": "REF-FIVC-AGP",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Ingeniería Agropecuaria",
+        "unidad_id": 150,
+        "unidad_codigo": "FIVC-AGP",
+        "edificio_id": -20600,
+        "edificio": "VALLES-E001",
+        "sede_id": -10006,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad Integral de los Valles Cruceños - Edificio 1. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -64.10111960324676,
+          -18.486255076412927
+        ]
+      },
+      "properties": {
+        "id": -149,
+        "codigo": "REF-FIVC-CP",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Contaduría Pública",
+        "unidad_id": 149,
+        "unidad_codigo": "FIVC-CP",
+        "edificio_id": -20601,
+        "edificio": "VALLES-E002",
+        "sede_id": -10006,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad Integral de los Valles Cruceños - Edificio 2. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -64.10084771639939,
+          -18.48597745201189
+        ]
+      },
+      "properties": {
+        "id": -151,
+        "codigo": "REF-FIVC-SIS",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Ingeniería en Sistemas",
+        "unidad_id": 151,
+        "unidad_codigo": "FIVC-SIS",
+        "edificio_id": -20602,
+        "edificio": "VALLES-E003",
+        "sede_id": -10006,
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "referencia": "Ubicación aproximada dentro de Facultad Integral de los Valles Cruceños - Edificio 3. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.19376084278474,
+          -17.7756161849526
         ]
       },
       "properties": {
         "id": -183,
-        "capa": "ambiente",
         "codigo": "REF-FP-AGM",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
         "nombre": "Ingeniería en Agrimensura",
         "unidad_id": 183,
         "unidad_codigo": "FP-AGM",
-        "sede_id": 5,
         "edificio_id": 284,
         "edificio": "M202",
-        "tipo": "OFICINA",
-        "grupo_id": 10,
+        "sede_id": 5,
         "referencia_aproximada": true,
-        "dato_simulado": true,
         "verificado_en": null,
-        "fuente_pendiente": true,
         "color": "#b56d17",
         "icono": "map-pin",
-        "modulo_documental": null,
-        "referencia": "UBICACIÓN SIMULADA PARA PRUEBAS. Punto inventado dentro de un edificio de la facultad. La asignación de esta carrera a este edificio no está comprobada; no es GPS de una oficina real.",
-        "fuente_facultad": "https://www.uagrm.edu.bo/carreras/fp-cia",
-        "fuente_edificio": "Edificio de la facultad identificado en cartografía; asignación de oficina ficticia autorizada por el usuario. No sustituye la referencia documental M219 de Agrimensura/Electrónica."
+        "referencia": "Ubicación aproximada dentro de Módulo 202. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
       }
     },
     {
@@ -288,32 +1889,29 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -63.19372705,
-          -17.775489765
+          -63.19369009179771,
+          -17.775292792929605
         ]
       },
       "properties": {
         "id": -182,
-        "capa": "ambiente",
         "codigo": "REF-FP-ELN",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
         "nombre": "Electrónica",
         "unidad_id": 182,
         "unidad_codigo": "FP-ELN",
-        "sede_id": 5,
         "edificio_id": 284,
         "edificio": "M202",
-        "tipo": "OFICINA",
-        "grupo_id": 10,
+        "sede_id": 5,
         "referencia_aproximada": true,
-        "dato_simulado": true,
         "verificado_en": null,
-        "fuente_pendiente": true,
         "color": "#b56d17",
         "icono": "map-pin",
-        "modulo_documental": null,
-        "referencia": "UBICACIÓN SIMULADA PARA PRUEBAS. Punto inventado dentro de un edificio de la facultad. La asignación de esta carrera a este edificio no está comprobada; no es GPS de una oficina real.",
-        "fuente_facultad": "https://www.uagrm.edu.bo/facultades/fp",
-        "fuente_edificio": "Edificio de la facultad identificado en cartografía; asignación de oficina ficticia autorizada por el usuario. No sustituye la referencia documental M219 de Agrimensura/Electrónica."
+        "referencia": "Ubicación aproximada dentro de Módulo 202. La posición exacta del despacho queda pendiente de comprobación.",
+        "asignacion_estimada": true,
+        "procedencia_oficina": "Asignación interior estimada autorizada para el proyecto; no levantamiento GPS ni confirmación de oficina exacta."
       }
     },
     {
@@ -321,131 +1919,1884 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -63.1483575,
-          -17.69925276
+          -63.19469436989425,
+          -17.77422253194782
         ]
       },
       "properties": {
-        "id": -188,
+        "id": -181,
         "capa": "ambiente",
-        "codigo": "REF-FCA-BIO",
-        "nombre": "Biología",
-        "unidad_id": 188,
-        "unidad_codigo": "FCA-BIO",
-        "sede_id": 6,
-        "edificio_id": 373,
-        "edificio": "VALLECITO-E015",
+        "codigo": "REF-FP-EI",
+        "nombre": "Electricidad Industrial",
+        "unidad_id": 181,
+        "unidad_codigo": "FP-EI",
+        "sede_id": 5,
+        "edificio_id": 353,
+        "edificio": "M222",
         "tipo": "OFICINA",
         "grupo_id": 10,
         "referencia_aproximada": true,
-        "dato_simulado": true,
         "verificado_en": null,
+        "referencia": "Ubicación aproximada dentro de Módulo 222. La posición exacta del despacho queda pendiente de comprobación.",
         "fuente_pendiente": true,
         "color": "#b56d17",
         "icono": "map-pin",
-        "modulo_documental": null,
-        "referencia": "UBICACIÓN SIMULADA PARA PRUEBAS. Punto inventado dentro de un edificio de la facultad. La asignación de esta carrera a este edificio no está comprobada; no es GPS de una oficina real.",
-        "fuente_facultad": "https://www.uagrm.edu.bo/facultades/fca",
-        "fuente_edificio": "Edificio de la facultad identificado en cartografía; asignación de oficina ficticia autorizada por el usuario. No sustituye la referencia documental M219 de Agrimensura/Electrónica."
+        "modulo_documental": "M222",
+        "fuente_edificio": "Código de módulo en la capa de edificios",
+        "asignacion_estimada": false,
+        "procedencia_oficina": "Referencia documental de módulo; punto interior calculado."
+      }
+    }
+  ],
+  "capas_complementarias": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -60.967532397924565,
+              -16.384896255981953
+            ],
+            [
+              -60.96753816559421,
+              -16.384904495110423
+            ],
+            [
+              -60.96754473167947,
+              -16.384912113231948
+            ],
+            [
+              -60.96755202976487,
+              -16.3849190332898
+            ],
+            [
+              -60.96755998603082,
+              -16.384925185288115
+            ],
+            [
+              -60.9675685200003,
+              -16.384930506999886
+            ],
+            [
+              -60.96757754535283,
+              -16.3849349445964
+            ],
+            [
+              -60.967586970797655,
+              -16.384938453191694
+            ],
+            [
+              -60.96759670099711,
+              -16.3849409972966
+            ],
+            [
+              -60.96760663753095,
+              -16.38494255117768
+            ],
+            [
+              -60.96761667989188,
+              -16.384943099117542
+            ],
+            [
+              -60.967626726502175,
+              -16.38494263557382
+            ],
+            [
+              -60.96763667574112,
+              -16.384941165235226
+            ],
+            [
+              -60.967646426972905,
+              -16.384938702974118
+            ],
+            [
+              -60.96765588156456,
+              -16.384935273696087
+            ],
+            [
+              -60.96766494388359,
+              -16.38493091208802
+            ],
+            [
+              -60.96791804388359,
+              -16.384793012088018
+            ],
+            [
+              -60.96792641087024,
+              -16.384787906336317
+            ],
+            [
+              -60.96793423781001,
+              -16.384782005982114
+            ],
+            [
+              -60.96794144950547,
+              -16.38477536771316
+            ],
+            [
+              -60.96794797667012,
+              -16.38476805530674
+            ],
+            [
+              -60.96795375659411,
+              -16.38476013901692
+            ],
+            [
+              -60.96795873374675,
+              -16.384751694899578
+            ],
+            [
+              -60.96796286030994,
+              -16.38474280408172
+            ],
+            [
+              -60.96796609663767,
+              -16.38473355198202
+            ],
+            [
+              -60.96796841163685,
+              -16.384724027490183
+            ],
+            [
+              -60.96796978306611,
+              -16.384714322112924
+            ],
+            [
+              -60.96798898306611,
+              -16.384504722112926
+            ],
+            [
+              -60.967989394691514,
+              -16.384494569627392
+            ],
+            [
+              -60.96798877394775,
+              -16.38448442777967
+            ],
+            [
+              -60.967987127243525,
+              -16.384474401276634
+            ],
+            [
+              -60.9679844715798,
+              -16.3844645936343
+            ],
+            [
+              -60.96798083437429,
+              -16.38445510610912
+            ],
+            [
+              -60.967976253178364,
+              -16.38444603665258
+            ],
+            [
+              -60.967838953178365,
+              -16.38420543665258
+            ],
+            [
+              -60.96783351665866,
+              -16.384196936864594
+            ],
+            [
+              -60.967827251299916,
+              -16.384189028171765
+            ],
+            [
+              -60.967820220884846,
+              -16.384181791086284
+            ],
+            [
+              -60.96781249698457,
+              -16.384175299283225
+            ],
+            [
+              -60.96780415823006,
+              -16.384169618850542
+            ],
+            [
+              -60.96779528951161,
+              -16.384164807616248
+            ],
+            [
+              -60.96778598111468,
+              -16.384160914559747
+            ],
+            [
+              -60.96777632780074,
+              -16.38415797931318
+            ],
+            [
+              -60.967766427842605,
+              -16.384156031757993
+            ],
+            [
+              -60.967756382023964,
+              -16.38415509172071
+            ],
+            [
+              -60.96774629261339,
+              -16.384155168771112
+            ],
+            [
+              -60.967736262323264,
+              -16.384156262124815
+            ],
+            [
+              -60.96772639326408,
+              -16.38415836065124
+            ],
+            [
+              -60.967716785904976,
+              -16.38416144298694
+            ],
+            [
+              -60.967707538050924,
+              -16.384165477753076
+            ],
+            [
+              -60.96737043805093,
+              -16.384333277753075
+            ],
+            [
+              -60.96736217041751,
+              -16.384337893962442
+            ],
+            [
+              -60.96735437647078,
+              -16.3843432714661
+            ],
+            [
+              -60.96734712609371,
+              -16.384349362047654
+            ],
+            [
+              -60.96734048429548,
+              -16.38435611109703
+            ],
+            [
+              -60.96733451062853,
+              -16.384363458100125
+            ],
+            [
+              -60.96732925865466,
+              -16.384371337181395
+            ],
+            [
+              -60.967324775464704,
+              -16.384379677694515
+            ],
+            [
+              -60.96732110125637,
+              -16.384388404855812
+            ],
+            [
+              -60.96730110125637,
+              -16.384443004855815
+            ],
+            [
+              -60.96729817578547,
+              -16.384452398570435
+            ],
+            [
+              -60.967296187575435,
+              -16.38446203429953
+            ],
+            [
+              -60.96729515587218,
+              -16.384471818768997
+            ],
+            [
+              -60.967295090662624,
+              -16.38448165726492
+            ],
+            [
+              -60.967295992577995,
+              -16.384491454550414
+            ],
+            [
+              -60.967297852887725,
+              -16.3845011157875
+            ],
+            [
+              -60.967300653583976,
+              -16.38451054745516
+            ],
+            [
+              -60.96730436755594,
+              -16.38451965825461
+            ],
+            [
+              -60.96730895885226,
+              -16.384528359993084
+            ],
+            [
+              -60.96743315885225,
+              -16.384738059993083
+            ],
+            [
+              -60.967434497924565,
+              -16.384740255981953
+            ],
+            [
+              -60.967532397924565,
+              -16.384896255981953
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": -10000,
+        "codigo": "CHIQ",
+        "capa": "sede",
+        "nombre": "Facultad Integral Chiquitana - San Ignacio de Velasco",
+        "municipio": "San Ignacio de Velasco",
+        "fuente": "https://www.uagrm.edu.bo/facultades/faichi",
+        "procedencia": "entorno_consulta_derivado",
+        "capa_complementaria": true,
+        "referencia": "Entorno de consulta de la facultad; perímetro aproximado derivado de sus edificios, sin delimitación catastral."
       }
     },
     {
       "type": "Feature",
       "geometry": {
-        "type": "Point",
+        "type": "Polygon",
         "coordinates": [
-          -63.14839226,
-          -17.699234105
+          [
+            [
+              -60.9678057,
+              -16.384354
+            ],
+            [
+              -60.9677521,
+              -16.384255
+            ],
+            [
+              -60.967415,
+              -16.3844228
+            ],
+            [
+              -60.967434,
+              -16.384458
+            ],
+            [
+              -60.967395,
+              -16.3844774
+            ],
+            [
+              -60.9674481,
+              -16.384532
+            ],
+            [
+              -60.9678057,
+              -16.384354
+            ]
+          ]
         ]
       },
       "properties": {
-        "id": -189,
-        "capa": "ambiente",
-        "codigo": "REF-FCA-CAMB",
-        "nombre": "Ciencias Ambientales",
-        "unidad_id": 189,
-        "unidad_codigo": "FCA-CAMB",
-        "sede_id": 6,
-        "edificio_id": 373,
-        "edificio": "VALLECITO-E015",
-        "tipo": "OFICINA",
-        "grupo_id": 10,
-        "referencia_aproximada": true,
-        "dato_simulado": true,
-        "verificado_en": null,
-        "fuente_pendiente": true,
-        "color": "#b56d17",
-        "icono": "map-pin",
-        "modulo_documental": null,
-        "referencia": "UBICACIÓN SIMULADA PARA PRUEBAS. Punto inventado dentro de un edificio de la facultad. La asignación de esta carrera a este edificio no está comprobada; no es GPS de una oficina real.",
-        "fuente_facultad": "https://www.uagrm.edu.bo/facultades/fca",
-        "fuente_edificio": "Edificio de la facultad identificado en cartografía; asignación de oficina ficticia autorizada por el usuario. No sustituye la referencia documental M219 de Agrimensura/Electrónica."
+        "id": -20000,
+        "codigo": "CHIQ-E001",
+        "capa": "edificio",
+        "nombre": "Módulo 1",
+        "sede_id": -10000,
+        "fuente": "https://www.openstreetmap.org/way/911365648",
+        "procedencia": "huella_osm",
+        "capa_complementaria": true,
+        "referencia": "Edificio de referencia de la facultad. Huella cartográfica OSM."
       }
     },
     {
       "type": "Feature",
       "geometry": {
-        "type": "Point",
+        "type": "Polygon",
         "coordinates": [
-          -63.14839455,
-          -17.698925449999997
+          [
+            [
+              -60.9678173,
+              -16.3844192
+            ],
+            [
+              -60.9675203,
+              -16.3845727
+            ],
+            [
+              -60.9675404,
+              -16.3846084
+            ],
+            [
+              -60.9674897,
+              -16.3846346
+            ],
+            [
+              -60.9675192,
+              -16.3846871
+            ],
+            [
+              -60.9678894,
+              -16.3844956
+            ],
+            [
+              -60.9678173,
+              -16.3844192
+            ]
+          ]
         ]
       },
       "properties": {
-        "id": -190,
-        "capa": "ambiente",
-        "codigo": "REF-FCA-AGR",
-        "nombre": "Ingeniería Agronómica",
-        "unidad_id": 190,
-        "unidad_codigo": "FCA-AGR",
-        "sede_id": 6,
-        "edificio_id": 374,
-        "edificio": "VALLECITO-E016",
-        "tipo": "OFICINA",
-        "grupo_id": 10,
-        "referencia_aproximada": true,
-        "dato_simulado": true,
-        "verificado_en": null,
-        "fuente_pendiente": true,
-        "color": "#b56d17",
-        "icono": "map-pin",
-        "modulo_documental": null,
-        "referencia": "UBICACIÓN SIMULADA PARA PRUEBAS. Punto inventado dentro de un edificio de la facultad. La asignación de esta carrera a este edificio no está comprobada; no es GPS de una oficina real.",
-        "fuente_facultad": "https://www.uagrm.edu.bo/facultades/fca",
-        "fuente_edificio": "Edificio de la facultad identificado en cartografía; asignación de oficina ficticia autorizada por el usuario. No sustituye la referencia documental M219 de Agrimensura/Electrónica."
+        "id": -20001,
+        "codigo": "CHIQ-E002",
+        "capa": "edificio",
+        "nombre": "Módulo 2",
+        "sede_id": -10000,
+        "fuente": "https://www.openstreetmap.org/way/911365647",
+        "procedencia": "huella_osm",
+        "capa_complementaria": true,
+        "referencia": "Edificio de referencia de la facultad. Huella cartográfica OSM."
       }
     },
     {
       "type": "Feature",
       "geometry": {
-        "type": "Point",
+        "type": "Polygon",
         "coordinates": [
-          -63.1484491,
-          -17.698925449999997
+          [
+            [
+              -60.9678097,
+              -16.3846029
+            ],
+            [
+              -60.9676026,
+              -16.3847156
+            ],
+            [
+              -60.9676301,
+              -16.3847621
+            ],
+            [
+              -60.967584,
+              -16.3847872
+            ],
+            [
+              -60.9676171,
+              -16.3848431
+            ],
+            [
+              -60.9678702,
+              -16.3847052
+            ],
+            [
+              -60.9678097,
+              -16.3846029
+            ]
+          ]
         ]
       },
       "properties": {
-        "id": -192,
-        "capa": "ambiente",
-        "codigo": "REF-FCA-FOR",
-        "nombre": "Ingeniería Forestal",
-        "unidad_id": 192,
-        "unidad_codigo": "FCA-FOR",
-        "sede_id": 6,
-        "edificio_id": 374,
-        "edificio": "VALLECITO-E016",
-        "tipo": "OFICINA",
-        "grupo_id": 10,
-        "referencia_aproximada": true,
-        "dato_simulado": true,
-        "verificado_en": null,
-        "fuente_pendiente": true,
-        "color": "#b56d17",
-        "icono": "map-pin",
-        "modulo_documental": null,
-        "referencia": "UBICACIÓN SIMULADA PARA PRUEBAS. Punto inventado dentro de un edificio de la facultad. La asignación de esta carrera a este edificio no está comprobada; no es GPS de una oficina real.",
-        "fuente_facultad": "https://www.uagrm.edu.bo/facultades/fca",
-        "fuente_edificio": "Edificio de la facultad identificado en cartografía; asignación de oficina ficticia autorizada por el usuario. No sustituye la referencia documental M219 de Agrimensura/Electrónica."
+        "id": -20002,
+        "codigo": "CHIQ-E003",
+        "capa": "edificio",
+        "nombre": "Módulo 3",
+        "sede_id": -10000,
+        "fuente": "https://www.openstreetmap.org/way/911365646",
+        "procedencia": "huella_osm",
+        "capa_complementaria": true,
+        "referencia": "Edificio de referencia de la facultad. Huella cartográfica OSM."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -63.1919367,
+              -17.7703334
+            ],
+            [
+              -63.1918992,
+              -17.7703487
+            ],
+            [
+              -63.1918429,
+              -17.7703053
+            ],
+            [
+              -63.190829,
+              -17.7695378
+            ],
+            [
+              -63.1913024,
+              -17.768949
+            ],
+            [
+              -63.1913212,
+              -17.7689631
+            ],
+            [
+              -63.1913064,
+              -17.7690154
+            ],
+            [
+              -63.1913346,
+              -17.7690703
+            ],
+            [
+              -63.1913708,
+              -17.7691048
+            ],
+            [
+              -63.1914191,
+              -17.7691201
+            ],
+            [
+              -63.1914808,
+              -17.7691316
+            ],
+            [
+              -63.1915277,
+              -17.7691099
+            ],
+            [
+              -63.1923337,
+              -17.7696731
+            ],
+            [
+              -63.1923323,
+              -17.769728
+            ],
+            [
+              -63.192197,
+              -17.7700381
+            ],
+            [
+              -63.1919367,
+              -17.7703334
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": -10001,
+        "codigo": "HABITAT",
+        "capa": "sede",
+        "nombre": "Facultad de Ciencias del Hábitat, Diseño y Arte - Santa Cruz de la Sierra",
+        "municipio": "Santa Cruz de la Sierra",
+        "fuente": "https://www.openstreetmap.org/way/411738469",
+        "procedencia": "perimetro_osm",
+        "capa_complementaria": true,
+        "referencia": "Entorno de consulta de la facultad; perímetro cartográfico OSM."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -63.1920747,
+              -17.770064
+            ],
+            [
+              -63.1919755,
+              -17.7701827
+            ],
+            [
+              -63.1916807,
+              -17.7699594
+            ],
+            [
+              -63.1916521,
+              -17.7699937
+            ],
+            [
+              -63.1915897,
+              -17.7699464
+            ],
+            [
+              -63.1916149,
+              -17.7699163
+            ],
+            [
+              -63.1913249,
+              -17.7696967
+            ],
+            [
+              -63.1912956,
+              -17.7697318
+            ],
+            [
+              -63.1912247,
+              -17.769678
+            ],
+            [
+              -63.1912595,
+              -17.7696363
+            ],
+            [
+              -63.1910511,
+              -17.7694785
+            ],
+            [
+              -63.1911321,
+              -17.7693815
+            ],
+            [
+              -63.1912866,
+              -17.7694986
+            ],
+            [
+              -63.1913204,
+              -17.7694582
+            ],
+            [
+              -63.191356,
+              -17.7694851
+            ],
+            [
+              -63.1913732,
+              -17.7694644
+            ],
+            [
+              -63.1914559,
+              -17.769527
+            ],
+            [
+              -63.1914165,
+              -17.7695743
+            ],
+            [
+              -63.1916876,
+              -17.7697796
+            ],
+            [
+              -63.1917009,
+              -17.7697897
+            ],
+            [
+              -63.1917272,
+              -17.7697582
+            ],
+            [
+              -63.1917886,
+              -17.7698048
+            ],
+            [
+              -63.1917669,
+              -17.7698309
+            ],
+            [
+              -63.1920747,
+              -17.770064
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": -20100,
+        "codigo": "HABITAT-E001",
+        "capa": "edificio",
+        "nombre": "Facultad de Ciencias del Hábitat, Diseño y Arte - Edificio 1",
+        "sede_id": -10001,
+        "fuente": "https://www.openstreetmap.org/way/411738470",
+        "procedencia": "huella_osm",
+        "capa_complementaria": true,
+        "referencia": "Edificio de referencia de la facultad. Huella cartográfica OSM."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -63.5280263,
+              -20.0339152
+            ],
+            [
+              -63.5275006,
+              -20.03389
+            ],
+            [
+              -63.5275006,
+              -20.0335069
+            ],
+            [
+              -63.5274094,
+              -20.0334263
+            ],
+            [
+              -63.5274201,
+              -20.0333154
+            ],
+            [
+              -63.5275006,
+              -20.03326
+            ],
+            [
+              -63.5275167,
+              -20.0331542
+            ],
+            [
+              -63.5275703,
+              -20.0331138
+            ],
+            [
+              -63.5276347,
+              -20.032751
+            ],
+            [
+              -63.5275435,
+              -20.0327308
+            ],
+            [
+              -63.527565,
+              -20.0323982
+            ],
+            [
+              -63.5275864,
+              -20.0323276
+            ],
+            [
+              -63.5276186,
+              -20.0321411
+            ],
+            [
+              -63.5276508,
+              -20.0320101
+            ],
+            [
+              -63.5281752,
+              -20.0317467
+            ],
+            [
+              -63.5280263,
+              -20.0339152
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": -10002,
+        "codigo": "CHACO",
+        "capa": "sede",
+        "nombre": "Facultad Integral del Chaco - Camiri",
+        "municipio": "Camiri",
+        "fuente": "https://www.openstreetmap.org/way/292900117",
+        "procedencia": "perimetro_osm",
+        "capa_complementaria": true,
+        "referencia": "Entorno de consulta de la facultad; perímetro cartográfico OSM."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -63.528099060058594,
+              -20.032749645216242
+            ],
+            [
+              -63.52802395820618,
+              -20.032749645216242
+            ],
+            [
+              -63.527991771698,
+              -20.0331326736912
+            ],
+            [
+              -63.528066873550415,
+              -20.033142753375305
+            ],
+            [
+              -63.528099060058594,
+              -20.032749645216242
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": -20200,
+        "codigo": "CHACO-E001",
+        "capa": "edificio",
+        "nombre": "Facultad Integral del Chaco - Bloque académico",
+        "sede_id": -10002,
+        "fuente": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "procedencia": "digitalizacion_aproximada_cubierta_visible",
+        "capa_complementaria": true,
+        "referencia": "Edificio de referencia de la facultad. Cubierta digitalizada de forma aproximada sobre imagen Esri World Imagery."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -62.62100890733474,
+              -16.910280205329247
+            ],
+            [
+              -62.621014522571464,
+              -16.91028836379661
+            ],
+            [
+              -62.621020917300385,
+              -16.910295926793047
+            ],
+            [
+              -62.62102802879466,
+              -16.91030282013202
+            ],
+            [
+              -62.62103578729661,
+              -16.910308976195747
+            ],
+            [
+              -62.621044116701945,
+              -16.910314334598493
+            ],
+            [
+              -62.62105293530629,
+              -16.910318842778892
+            ],
+            [
+              -62.62106215660666,
+              -16.910322456515544
+            ],
+            [
+              -62.62107169014996,
+              -16.910325140360772
+            ],
+            [
+              -62.62108144242027,
+              -16.910326867988342
+            ],
+            [
+              -62.62109131775612,
+              -16.9103276224517
+            ],
+            [
+              -62.62110121928889,
+              -16.91032739635021
+            ],
+            [
+              -62.62111104989299,
+              -16.910326191901724
+            ],
+            [
+              -62.62112071313857,
+              -16.91032402092086
+            ],
+            [
+              -62.621130114237445,
+              -16.91032090470309
+            ],
+            [
+              -62.62113916097283,
+              -16.91031687381586
+            ],
+            [
+              -62.62114776460398,
+              -16.91031196779872
+            ],
+            [
+              -62.62121213762034,
+              -16.910270908037543
+            ],
+            [
+              -62.621220071129535,
+              -16.910265287072324
+            ],
+            [
+              -62.621227421261075,
+              -16.91025892221692
+            ],
+            [
+              -62.621234118529905,
+              -16.910251873642007
+            ],
+            [
+              -62.62124009962284,
+              -16.910244207981865
+            ],
+            [
+              -62.62124530799713,
+              -16.910235997704444
+            ],
+            [
+              -62.62124969441498,
+              -16.91022732042627
+            ],
+            [
+              -62.62125321740903,
+              -16.910218258178702
+            ],
+            [
+              -62.62125584367437,
+              -16.910208896632437
+            ],
+            [
+              -62.62125754838338,
+              -16.91019932428762
+            ],
+            [
+              -62.62125831542047,
+              -16.910189631637202
+            ],
+            [
+              -62.621258137534376,
+              -16.910179910311438
+            ],
+            [
+              -62.62125701640676,
+              -16.910170252211678
+            ],
+            [
+              -62.6212549626363,
+              -16.910160748641562
+            ],
+            [
+              -62.621251995638474,
+              -16.910151489443862
+            ],
+            [
+              -62.621248143462054,
+              -16.91014256215117
+            ],
+            [
+              -62.62124344252389,
+              -16.910134051158366
+            ],
+            [
+              -62.62110396765512,
+              -16.909908222311973
+            ],
+            [
+              -62.62109835241676,
+              -16.909900063840883
+            ],
+            [
+              -62.621091957685536,
+              -16.90989250084115
+            ],
+            [
+              -62.62108484618837,
+              -16.90988560749941
+            ],
+            [
+              -62.62107708768302,
+              -16.909879451433532
+            ],
+            [
+              -62.62106875827388,
+              -16.909874093029316
+            ],
+            [
+              -62.62105993966542,
+              -16.909869584848177
+            ],
+            [
+              -62.62105071836074,
+              -16.909865971111568
+            ],
+            [
+              -62.62104118481304,
+              -16.90986328726719
+            ],
+            [
+              -62.62103143253838,
+              -16.909861559641293
+            ],
+            [
+              -62.621021557198326,
+              -16.909860805180426
+            ],
+            [
+              -62.62101165566163,
+              -16.90986103128521
+            ],
+            [
+              -62.621001825053995,
+              -16.909862235737748
+            ],
+            [
+              -62.62099216180538,
+              -16.909864406723383
+            ],
+            [
+              -62.6209827607041,
+              -16.909867522946577
+            ],
+            [
+              -62.620973713967004,
+              -16.909871553839814
+            ],
+            [
+              -62.62096511033495,
+              -16.909876459863433
+            ],
+            [
+              -62.62090073731859,
+              -16.909917519673815
+            ],
+            [
+              -62.62089280381465,
+              -16.909923140641624
+            ],
+            [
+              -62.6208854536884,
+              -16.909929505498894
+            ],
+            [
+              -62.62087875642483,
+              -16.90993655407496
+            ],
+            [
+              -62.62087277533702,
+              -16.90994421973557
+            ],
+            [
+              -62.620867566967654,
+              -16.90995243001282
+            ],
+            [
+              -62.620863180554444,
+              -16.909961107290222
+            ],
+            [
+              -62.62085965756469,
+              -16.90997016953647
+            ],
+            [
+              -62.620857031303224,
+              -16.909979531080932
+            ],
+            [
+              -62.620855326597635,
+              -16.909989103423527
+            ],
+            [
+              -62.62085455956347,
+              -16.90999879607139
+            ],
+            [
+              -62.62085473745195,
+              -16.910008517394324
+            ],
+            [
+              -62.62085585858139,
+              -16.910018175491068
+            ],
+            [
+              -62.620857912353124,
+              -16.910027679058064
+            ],
+            [
+              -62.62086087935164,
+              -16.910036938252613
+            ],
+            [
+              -62.6208647315282,
+              -16.910045865542216
+            ],
+            [
+              -62.620869432465966,
+              -16.91005437653206
+            ],
+            [
+              -62.62100890733474,
+              -16.910280205329247
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": -10003,
+        "codigo": "NORESTE",
+        "capa": "sede",
+        "nombre": "Facultad Integral del Noreste - San Julián",
+        "municipio": "San Julián",
+        "fuente": "https://www.uagrm.edu.bo/facultades/fine",
+        "procedencia": "entorno_consulta_derivado",
+        "capa_complementaria": true,
+        "referencia": "Entorno de consulta de la facultad; perímetro aproximado derivado de sus edificios, sin delimitación catastral."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -62.62101888656616,
+              -16.909960769512683
+            ],
+            [
+              -62.620954513549805,
+              -16.910001829323065
+            ],
+            [
+              -62.62109398841858,
+              -16.910227658120252
+            ],
+            [
+              -62.62115836143494,
+              -16.910186598359076
+            ],
+            [
+              -62.62101888656616,
+              -16.909960769512683
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": -20300,
+        "codigo": "NORESTE-E001",
+        "capa": "edificio",
+        "nombre": "Facultad Integral del Noreste - Bloque académico",
+        "sede_id": -10003,
+        "fuente": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "procedencia": "digitalizacion_aproximada_cubierta_visible",
+        "capa_complementaria": true,
+        "referencia": "Edificio de referencia de la facultad. Cubierta digitalizada de forma aproximada sobre imagen Esri World Imagery."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -63.8769767,
+              -17.3973261
+            ],
+            [
+              -63.8772585,
+              -17.397627
+            ],
+            [
+              -63.8776984,
+              -17.3977498
+            ],
+            [
+              -63.8781388,
+              -17.3974632
+            ],
+            [
+              -63.8785144,
+              -17.3973301
+            ],
+            [
+              -63.8791254,
+              -17.3970434
+            ],
+            [
+              -63.8795769,
+              -17.3967872
+            ],
+            [
+              -63.8800802,
+              -17.3965724
+            ],
+            [
+              -63.8801623,
+              -17.3964738
+            ],
+            [
+              -63.879899,
+              -17.3958441
+            ],
+            [
+              -63.8794956,
+              -17.3959804
+            ],
+            [
+              -63.8769767,
+              -17.3973261
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": -10004,
+        "codigo": "ICHILO",
+        "capa": "sede",
+        "nombre": "Facultad Integral de Ichilo - Yapacaní",
+        "municipio": "Yapacaní",
+        "fuente": "https://www.openstreetmap.org/way/1384432603",
+        "procedencia": "perimetro_osm",
+        "capa_complementaria": true,
+        "referencia": "Entorno de consulta de la facultad; perímetro cartográfico OSM."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -63.8796585,
+              -17.3961413
+            ],
+            [
+              -63.8796484,
+              -17.3961806
+            ],
+            [
+              -63.8796545,
+              -17.3962263
+            ],
+            [
+              -63.8796848,
+              -17.3963314
+            ],
+            [
+              -63.879726,
+              -17.396459
+            ],
+            [
+              -63.8797801,
+              -17.3964912
+            ],
+            [
+              -63.8798395,
+              -17.3965176
+            ],
+            [
+              -63.8798976,
+              -17.3965118
+            ],
+            [
+              -63.8799368,
+              -17.3964925
+            ],
+            [
+              -63.8799935,
+              -17.3964487
+            ],
+            [
+              -63.8800313,
+              -17.396383
+            ],
+            [
+              -63.8800198,
+              -17.3963159
+            ],
+            [
+              -63.8799645,
+              -17.3960955
+            ],
+            [
+              -63.8798969,
+              -17.3960491
+            ],
+            [
+              -63.8798267,
+              -17.3960117
+            ],
+            [
+              -63.8797733,
+              -17.3960201
+            ],
+            [
+              -63.8797287,
+              -17.3960394
+            ],
+            [
+              -63.8796842,
+              -17.39608
+            ],
+            [
+              -63.8796585,
+              -17.3961413
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": -20400,
+        "codigo": "ICHILO-E001",
+        "capa": "edificio",
+        "nombre": "Facultad Integral de Ichilo - Edificio 1",
+        "sede_id": -10004,
+        "fuente": "https://www.openstreetmap.org/way/1384432604",
+        "procedencia": "huella_osm",
+        "capa_complementaria": true,
+        "referencia": "Edificio de referencia de la facultad. Huella cartográfica OSM."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -63.2669818,
+              -17.3384626
+            ],
+            [
+              -63.2673227,
+              -17.337655
+            ],
+            [
+              -63.2688779,
+              -17.337978
+            ],
+            [
+              -63.2697491,
+              -17.3382825
+            ],
+            [
+              -63.2690711,
+              -17.3394302
+            ],
+            [
+              -63.2669818,
+              -17.3384626
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": -10005,
+        "codigo": "NORTE",
+        "capa": "sede",
+        "nombre": "Facultad Integral del Norte - Montero",
+        "municipio": "Montero",
+        "fuente": "https://www.openstreetmap.org/way/1428319232",
+        "procedencia": "perimetro_osm",
+        "capa_complementaria": true,
+        "referencia": "Entorno de consulta de la facultad; perímetro cartográfico OSM."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -63.2686832,
+              -17.338315
+            ],
+            [
+              -63.2686008,
+              -17.3384636
+            ],
+            [
+              -63.2690325,
+              -17.3386819
+            ],
+            [
+              -63.269115,
+              -17.3385333
+            ],
+            [
+              -63.2686832,
+              -17.338315
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": -20500,
+        "codigo": "NORTE-E001",
+        "capa": "edificio",
+        "nombre": "Facultad Integral del Norte - Edificio 1",
+        "sede_id": -10005,
+        "fuente": "https://www.openstreetmap.org/way/447327183",
+        "procedencia": "huella_osm",
+        "capa_complementaria": true,
+        "referencia": "Edificio de referencia de la facultad. Huella cartográfica OSM."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -64.1011294700695,
+              -18.486904576804204
+            ],
+            [
+              -64.10113900270053,
+              -18.486906189749046
+            ],
+            [
+              -64.10114864653876,
+              -18.48690687460634
+            ],
+            [
+              -64.1011583114407,
+              -18.48690662497454
+            ],
+            [
+              -64.10116790706594,
+              -18.48690544318702
+            ],
+            [
+              -64.10117734372164,
+              -18.48690334029026
+            ],
+            [
+              -64.10118653320087,
+              -18.486900335940597
+            ],
+            [
+              -64.10119538960716,
+              -18.486896458220478
+            ],
+            [
+              -64.1012038301573,
+              -18.486891743375978
+            ],
+            [
+              -64.10121177595526,
+              -18.486886235478
+            ],
+            [
+              -64.10121915272958,
+              -18.48687998601032
+            ],
+            [
+              -64.10122589152756,
+              -18.486873053388365
+            ],
+            [
+              -64.10123192935991,
+              -18.48686550241319
+            ],
+            [
+              -64.10123720978939,
+              -18.486857403665752
+            ],
+            [
+              -64.10124168345844,
+              -18.486848832847194
+            ],
+            [
+              -64.10124530855047,
+              -18.48683987007122
+            ],
+            [
+              -64.10124805118082,
+              -18.486830599115265
+            ],
+            [
+              -64.10134165118083,
+              -18.486446899115265
+            ],
+            [
+              -64.10134328515217,
+              -18.486438740067932
+            ],
+            [
+              -64.10134423513595,
+              -18.486430473421304
+            ],
+            [
+              -64.1013444945545,
+              -18.486422156413564
+            ],
+            [
+              -64.10134229455448,
+              -18.486211356413563
+            ],
+            [
+              -64.10134169669799,
+              -18.486201432027183
+            ],
+            [
+              -64.10134011629641,
+              -18.48619161606018
+            ],
+            [
+              -64.10133756897217,
+              -18.486182005544244
+            ],
+            [
+              -64.10133407990577,
+              -18.486172695480168
+            ],
+            [
+              -64.10132968358695,
+              -18.486163777898756
+            ],
+            [
+              -64.10132442347371,
+              -18.48615534095108
+            ],
+            [
+              -64.10131835156274,
+              -18.48614746803711
+            ],
+            [
+              -64.10131152787538,
+              -18.48614023698129
+            ],
+            [
+              -64.10106812787538,
+              -18.48590673698129
+            ],
+            [
+              -64.10106127948754,
+              -18.485900741190303
+            ],
+            [
+              -64.10105391428611,
+              -18.485895392944474
+            ],
+            [
+              -64.10104609329173,
+              -18.485890736553976
+            ],
+            [
+              -64.10103788130128,
+              -18.485886810596973
+            ],
+            [
+              -64.10102934635104,
+              -18.48588364759999
+            ],
+            [
+              -64.10102055915301,
+              -18.485881273768427
+            ],
+            [
+              -64.10083755915302,
+              -18.48584067376843
+            ],
+            [
+              -64.10082802933692,
+              -18.485839038329726
+            ],
+            [
+              -64.10081838612116,
+              -18.48583833090877
+            ],
+            [
+              -64.10080871966214,
+              -18.485838558119386
+            ],
+            [
+              -64.10079912033358,
+              -18.48583971783734
+            ],
+            [
+              -64.10078967788156,
+              -18.485841799220186
+            ],
+            [
+              -64.10078048058553,
+              -18.485844782808652
+            ],
+            [
+              -64.10077161443286,
+              -18.48584864070855
+            ],
+            [
+              -64.10076316231508,
+              -18.485853336851587
+            ],
+            [
+              -64.10075520325273,
+              -18.485858827332557
+            ],
+            [
+              -64.10074781165675,
+              -18.485865060819823
+            ],
+            [
+              -64.10074105663269,
+              -18.48587197903523
+            ],
+            [
+              -64.10073500133463,
+              -18.485879517298965
+            ],
+            [
+              -64.10072970237482,
+              -18.48588760513425
+            ],
+            [
+              -64.10072520929432,
+              -18.48589616692625
+            ],
+            [
+              -64.10072156409987,
+              -18.485905122629013
+            ],
+            [
+              -64.10071880087112,
+              -18.485914388513834
+            ],
+            [
+              -64.10070070087112,
+              -18.485987888513833
+            ],
+            [
+              -64.10069856789471,
+              -18.485999431116465
+            ],
+            [
+              -64.10069780215079,
+              -18.48601114413914
+            ],
+            [
+              -64.1006931021508,
+              -18.48672774413914
+            ],
+            [
+              -64.10069351088696,
+              -18.48673745585783
+            ],
+            [
+              -64.10069486058632,
+              -18.486747082012663
+            ],
+            [
+              -64.1006971384963,
+              -18.48675653165135
+            ],
+            [
+              -64.1007003230942,
+              -18.4867657154894
+            ],
+            [
+              -64.10070438429047,
+              -18.486774546753754
+            ],
+            [
+              -64.10070928371309,
+              -18.4867829420026
+            ],
+            [
+              -64.10071497507008,
+              -18.486790821913814
+            ],
+            [
+              -64.10072140458692,
+              -18.486798112034418
+            ],
+            [
+              -64.1007285115146,
+              -18.486804743484033
+            ],
+            [
+              -64.10073622870367,
+              -18.486810653605712
+            ],
+            [
+              -64.10074448323857,
+              -18.48681578655794
+            ],
+            [
+              -64.10075319712675,
+              -18.486820093842248
+            ],
+            [
+              -64.1007622880354,
+              -18.48682353476146
+            ],
+            [
+              -64.1007716700695,
+              -18.486826076804203
+            ],
+            [
+              -64.1011294700695,
+              -18.486904576804204
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": -10006,
+        "codigo": "VALLES",
+        "capa": "sede",
+        "nombre": "Facultad Integral de los Valles Cruceños - Vallegrande",
+        "municipio": "Vallegrande",
+        "fuente": "https://www.uagrm.edu.bo/facultades/fivc",
+        "procedencia": "entorno_consulta_derivado",
+        "capa_complementaria": true,
+        "referencia": "Entorno de consulta de la facultad; perímetro aproximado derivado de sus edificios, sin delimitación catastral."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -64.1011816,
+              -18.4863382
+            ],
+            [
+              -64.1011651,
+              -18.4864058
+            ],
+            [
+              -64.1012445,
+              -18.4864232
+            ],
+            [
+              -64.1011509,
+              -18.4868069
+            ],
+            [
+              -64.1007931,
+              -18.4867284
+            ],
+            [
+              -64.1008902,
+              -18.4863307
+            ],
+            [
+              -64.1009671,
+              -18.4863476
+            ],
+            [
+              -64.1009801,
+              -18.4862942
+            ],
+            [
+              -64.1011816,
+              -18.4863382
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": -20600,
+        "codigo": "VALLES-E001",
+        "capa": "edificio",
+        "nombre": "Facultad Integral de los Valles Cruceños - Edificio 1",
+        "sede_id": -10006,
+        "fuente": "https://www.openstreetmap.org/way/666827797",
+        "procedencia": "huella_osm",
+        "capa_complementaria": true,
+        "referencia": "Edificio de referencia de la facultad. Huella cartográfica OSM."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -64.1012115,
+              -18.4863445
+            ],
+            [
+              -64.1011816,
+              -18.4863382
+            ],
+            [
+              -64.1009801,
+              -18.4862942
+            ],
+            [
+              -64.1009602,
+              -18.4862845
+            ],
+            [
+              -64.1009894,
+              -18.4861593
+            ],
+            [
+              -64.1012423,
+              -18.4862124
+            ],
+            [
+              -64.1012115,
+              -18.4863445
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": -20601,
+        "codigo": "VALLES-E002",
+        "capa": "edificio",
+        "nombre": "Facultad Integral de los Valles Cruceños - Edificio 2",
+        "sede_id": -10006,
+        "fuente": "https://www.openstreetmap.org/way/666827798",
+        "procedencia": "huella_osm",
+        "capa_complementaria": true,
+        "referencia": "Edificio de referencia de la facultad. Huella cartográfica OSM."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -64.1009989,
+              -18.4859789
+            ],
+            [
+              -64.1009875,
+              -18.4860251
+            ],
+            [
+              -64.1009127,
+              -18.4860085
+            ],
+            [
+              -64.1008711,
+              -18.4859993
+            ],
+            [
+              -64.1008643,
+              -18.4860265
+            ],
+            [
+              -64.1007978,
+              -18.4860118
+            ],
+            [
+              -64.1008159,
+              -18.4859383
+            ],
+            [
+              -64.1009266,
+              -18.4859629
+            ],
+            [
+              -64.1009989,
+              -18.4859789
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": -20602,
+        "codigo": "VALLES-E003",
+        "capa": "edificio",
+        "nombre": "Facultad Integral de los Valles Cruceños - Edificio 3",
+        "sede_id": -10006,
+        "fuente": "https://www.openstreetmap.org/way/666827799",
+        "procedencia": "huella_osm",
+        "capa_complementaria": true,
+        "referencia": "Edificio de referencia de la facultad. Huella cartográfica OSM."
       }
     }
   ]

@@ -90,6 +90,7 @@ test('cruce por edificio: oficina de una facultad en edificio que cumple condici
   const unidad = fixture.unidades.find(u => u.codigo === 'FICCT-SIS')!
   fixture.features.push({ ...entrada, properties: { capa: 'ambiente', id: 900001, codigo: 'SOLO-FIXTURE', nombre: 'Oficina fixture', sede_id: entrada.properties.sede_id, edificio_id: edificio.properties.id, unidad_id: unidad.id, grupo_id: 10, tipo: 'OFICINA' } })
   await page.route('**/datos/campus.json', route => route.fulfill({ json: fixture }))
+  await page.route('**/datos/referencias-modulos.json', route => route.fulfill({ json: { features: [] } }))
   await page.goto('/')
   const consulta = page.getByRole('region', { name: 'Consultar información de las capas' })
   await consulta.getByLabel('Capa de resultados').selectOption('ambiente')

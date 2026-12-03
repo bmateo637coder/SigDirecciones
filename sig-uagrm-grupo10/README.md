@@ -8,6 +8,8 @@ Sigla propuesta: DIRCAR (pendiente de confirmar con Rectorado 2).
 
 ## Estado
 
+**Entrega 0.9.0 (3/12/2026):** las 98 carreras tienen ubicación en el mapa: 34 oficinas GPS conservadas y 64 referencias interiores aproximadas. Se añadieron siete entornos de sede y once edificios de facultades, sin escrituras en MapDir. Las diez sedes funcionan en búsqueda, directorio, filtros y consultas entre capas. Ver [cobertura completa y fuentes](plan/cobertura-completa-oficinas.md).
+
 **Entrega 0.8.0 (3/12/2026):** interfaz pública limpia, contador de puntos por encuadre, filtros de oficinas por edificio/piso/contacto y consultas avanzadas con rangos, selección múltiple y presencia/ausencia en otra capa. Se verificaron los 34 puntos confirmados por el usuario sin mover geometrías; las referencias documentales se muestran separadas del GPS. Ver [entrega y pendientes](plan/version-final.md) y [auditoría de ubicaciones](plan/auditoria-ubicaciones-final.json).
 
 **Consulta pública 0.5.0:** filtros de oficinas en el mapa y filtros combinados del directorio, con actualización de datos del equipo cada 30 segundos y al volver a la página. Se conservan filtros y encuadre; un fallo mantiene los últimos datos y lo informa. Ver [funcionamiento y revisión](plan/filtros-y-actualizacion-publica.md).

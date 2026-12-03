@@ -1,6 +1,9 @@
 import { describe, it, expect } from 'vitest'
+import { readFileSync } from 'node:fs'
 import { consultarCapas, consultaInicial, opcionesCampo, type Consulta } from '../src/consultas'
-import { etiquetaReferencia, referenciasDisponibles } from '../src/referencias'
+import { conCartografiaComplementaria, etiquetaReferencia, referenciasDisponibles } from '../src/referencias'
+import { preparar } from '../src/modelo'
+import { dentroSede } from '../src/ubicacion'
 import { carrerasDirectorio, filtrarOficinas, esOficinaCarrera } from '../src/directorio'
 import type { Datos, Elemento, Lugar } from '../src/modelo'
 
@@ -56,7 +59,7 @@ describe('oficinas y referencias separadas', () => {
     const [visible] = referenciasDisponibles(datos, [simulada])
     expect(visible.properties.verificado_en).toBeNull()
     expect(visible.properties.dato_simulado).toBe(true)
-    expect(etiquetaReferencia(visible.properties)).toBe('Ver ubicación simulada')
+    expect(etiquetaReferencia(visible.properties)).toBe('Ver ubicación en el mapa')
     expect(esOficinaCarrera(datos, visible)).toBe(false)
     expect(referenciasDisponibles({ ...datos, features: [edificio, f('ambiente', 1, { unidad_id: 30, tipo: 'OFICINA', grupo_id: 10 })] }, [simulada])).toHaveLength(0)
   })
@@ -71,5 +74,37 @@ describe('oficinas y referencias separadas', () => {
     const carreras = carrerasDirectorio(copia, [])
     expect(filtrarOficinas(carreras, '', '', { edificio: '10', pisoMin: '0', pisoMax: '1', contacto: 'telefono', ubicacion: 'verificada' }).map(f => f.properties.id)).toEqual([1])
     expect(filtrarOficinas(carreras, '', '', { ubicacion: 'pendiente' }).map(f => f.properties.id)).toEqual([2])
+  })
+})
+
+describe('cobertura de las facultades complementarias', () => {
+  const base = preparar(JSON.parse(readFileSync(new URL('../public/datos/campus.json', import.meta.url), 'utf8')) as Datos)
+  const archivo = JSON.parse(readFileSync(new URL('../public/datos/referencias-modulos.json', import.meta.url), 'utf8')) as { features: Elemento[]; capas_complementarias: Elemento[] }
+  it('incorpora siete sedes y ubica las 50 carreras nuevas dentro de edificios, sin modificar la base', () => {
+    const copia = JSON.stringify(base)
+    const datos = conCartografiaComplementaria(base, archivo.capas_complementarias)
+    const referencias = referenciasDisponibles(datos, archivo.features).filter(f => Number(f.properties.edificio_id) < -10000)
+    expect(datos.features.filter(f => f.properties.capa === 'sede')).toHaveLength(10)
+    expect(referencias).toHaveLength(50)
+    expect(new Set(referencias.map(f => f.properties.unidad_id)).size).toBe(50)
+    expect(JSON.stringify(base)).toBe(copia)
+    for (const f of referencias) {
+      const edificio = datos.features.find(e => e.properties.capa === 'edificio' && e.properties.id === f.properties.edificio_id)!
+      const sede = datos.features.find(e => e.properties.capa === 'sede' && e.properties.id === f.properties.sede_id)!
+      expect(f.geometry.type).toBe('Point')
+      if (f.geometry.type !== 'Point') throw new Error('Se esperaba punto')
+      expect(dentroSede(f.geometry.coordinates as [number, number], edificio)).toBe(true)
+      expect(dentroSede(f.geometry.coordinates as [number, number], sede)).toBe(true)
+      expect(f.properties.verificado_en).toBeNull()
+    }
+  })
+  it('prefiere la sede real por código, remapea sus edificios y no duplica las capas al actualizar', () => {
+    const original = archivo.capas_complementarias.find(f => f.properties.capa === 'sede')!
+    const sede = { ...original, properties: { ...original.properties, id: 99000 } }
+    const datos = conCartografiaComplementaria({ ...base, features: [...base.features, sede] }, archivo.capas_complementarias)
+    expect(datos.features.filter(f => f.properties.capa === 'sede' && f.properties.codigo === sede.properties.codigo)).toHaveLength(1)
+    const edificio = datos.features.find(f => f.properties.capa === 'edificio' && f.properties.codigo.startsWith(`${sede.properties.codigo}-`))!
+    expect(edificio.properties.sede_id).toBe(99000)
+    expect(conCartografiaComplementaria(datos, archivo.capas_complementarias).features).toHaveLength(datos.features.length)
   })
 })

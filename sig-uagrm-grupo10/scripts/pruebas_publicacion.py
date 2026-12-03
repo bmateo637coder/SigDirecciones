@@ -82,6 +82,14 @@ class Publicacion(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, 'GPS verificado'):
                     self.preparar()
 
+    def test_cartografia_complementaria_rechaza_edificios_sin_sede(self):
+        f = {'type': 'Feature', 'geometry': {'type': 'Polygon', 'coordinates': [[[-63, -17], [-63.001, -17], [-63.001, -17.001], [-63, -17]]]},
+             'properties': {'id': -20001, 'codigo': 'SEDE-E001', 'capa': 'edificio', 'sede_id': -10001, 'capa_complementaria': True}}
+        archivo = self.dist / 'datos/referencias-modulos.json'
+        archivo.write_text(json.dumps({'type': 'FeatureCollection', 'features': [], 'capas_complementarias': [f]}), encoding='utf8')
+        with self.assertRaisesRegex(RuntimeError, 'vínculos incorrectos'):
+            self.preparar()
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

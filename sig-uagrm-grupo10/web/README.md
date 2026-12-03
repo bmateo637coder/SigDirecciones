@@ -2,7 +2,7 @@
 
 Visor React + Vite + TypeScript + react-leaflet y Tailwind. Incluye mapa, fichas, búsqueda, directorio, rutas, modo de apuntar, administración con sesión y PWA. ArcMap sigue siendo la herramienta de edición cartográfica; Leaflet dibuja la información en el navegador, según el prompt adoptado.
 
-La versión **0.8.0** incorpora una interfaz limpia, contador de puntos por encuadre, filtros de oficina por edificio/piso/contacto, rangos y selección múltiple, cruces por presencia/ausencia y referencias documentales de módulos separadas del GPS real. Ver [entrega revisada](../plan/version-final.md). La captura offline permanece en **Opciones** y **Administrar**; ver [guía de campo](../plan/captura-movil-offline.md).
+La versión **0.9.0** ubica las **98 carreras**: 34 oficinas GPS conservadas y 64 ubicaciones aproximadas interiores, distribuidas en diez sedes. El mapa, el buscador, el directorio y las consultas entre capas incluyen las referencias. Las fichas distinguen la verificación en campo de una ubicación aproximada. Ver [cobertura completa y fuentes](../plan/cobertura-completa-oficinas.md). La captura offline permanece en **Opciones** y **Administrar**; ver [guía de campo](../plan/captura-movil-offline.md).
 
 ## Abrir en esta computadora
 
@@ -20,16 +20,16 @@ Abrir la dirección que imprime Vite, normalmente `http://127.0.0.1:5173`. No ha
 
 La versión 0.6.0 incorpora **Consulta de capas** en el panel del mapa. Permite filtrar atributos de cualquier capa, combinar hasta seis condiciones con Y/O y cruzar con otra capa por distancia, intersección o edificio compartido. Las coincidencias se resaltan en azul, tienen lista de fichas, encuadre y descarga GeoJSON. No requiere iniciar sesión. Guía y ejemplos: [consultas entre capas](../plan/consultas-entre-capas.md).
 
-1. El mapa inicia en Ciudad Universitaria. Cambiar a Campus y El Vallecito en el selector. En celular, abrir primero «Explorar mapa».
+1. El mapa inicia en Ciudad Universitaria. El selector incluye diez sedes, también Hábitat y las facultades provinciales. En celular, abrir primero «Explorar mapa».
 2. Activar/desactivar capas; la leyenda cambia con ellas y con la sede.
 3. Buscar `CU-E001`, elegir el resultado y revisar su ficha. También se puede pulsar una geometría del mapa; con teclado, enfocar un elemento y presionar Enter.
-4. Buscar `FAICHI-ZOO`: la carrera aparece sin coordenada y sin botón para centrarla. No se ha convertido su localidad en un punto ficticio.
+4. Buscar `FAICHI-ZOO`: abre la ubicación aproximada dentro del Módulo 3 en San Ignacio de Velasco y cambia automáticamente a la sede Chiquitana.
 5. Probar «Centrar sede», cerrar fichas con su botón o Escape y revisar en una pantalla pequeña.
-6. Abrir «Directorio», filtrar por FICCT y buscar `sistemas`. Probar después FAICHI para consultar San Ignacio de Velasco y sus responsables. No se ofrece botón de mapa para una referencia textual sin ambiente.
+6. Abrir «Directorio», filtrar por FICCT y buscar `sistemas`. Probar después FAICHI para consultar San Ignacio de Velasco y sus responsables. Las 98 carreras tienen un botón para ver su ubicación; las referencias no equivalen a GPS verificado.
 7. Abrir «Rutas». Elegir origen y destino con un clic en el mapa, el buscador o «Mi ubicación». También se puede abrir «Cómo llegar» desde la ficha de un edificio para completar el destino.
 8. Calcular un recorrido normal. La línea sólida sigue la red; las conexiones aproximadas hasta sus nodos se dibujan discontinuas. «Solo accesible» explica por qué la fuente actual no permite confirmar una ruta accesible.
 
-La ficha muestra los campos disponibles, servicios, enlaces y estado de verificación. Los pisos y la accesibilidad desconocidos se presentan como «Sin datos». Las fotos reales se leen de Storage cuando existen, con la principal primero. No se incluyen imágenes o datos de oficinas inventados. «Cómo llegar» usa la geometría del lugar; para polígonos, un vértice de su borde es una referencia, sin presentarlo como puerta u oficina verificada.
+La ficha muestra los campos disponibles, servicios, enlaces y estado de verificación. Los pisos y la accesibilidad desconocidos se presentan como «Sin datos». Las fotos reales se leen de Storage cuando existen, con la principal primero. Las posiciones aproximadas conservan su método y procedencia en los datos. «Cómo llegar» usa lugares con geometría registrada y no se ofrece como ruta exacta para una referencia interior estimada.
 
 ## Directorio y referencias
 

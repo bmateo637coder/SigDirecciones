@@ -67,6 +67,26 @@ def preparar():
                 or len(coords) != 2 or not all(isinstance(v, (float, int)) and not isinstance(v, bool) and math.isfinite(v) for v in coords)
                 or abs(coords[0]) > 180 or abs(coords[1]) > 90):
             raise RuntimeError('Una referencia aproximada tiene formato inválido o se presenta como GPS verificado.')
+    complementarias = referencias.get('capas_complementarias', [])
+    if not isinstance(complementarias, list):
+        raise RuntimeError('Cartografía complementaria inválida.')
+    claves = set()
+    sedes = {f.get('properties', {}).get('id') for f in complementarias if f.get('properties', {}).get('capa') == 'sede'}
+    def coordenadas_validas(coordenadas):
+        if not isinstance(coordenadas, (list, tuple)) or not coordenadas:
+            return False
+        if isinstance(coordenadas[0], (float, int)):
+            return len(coordenadas) == 2 and all(isinstance(v, (float, int)) and not isinstance(v, bool) and math.isfinite(v) for v in coordenadas) and abs(coordenadas[0]) <= 180 and abs(coordenadas[1]) <= 90
+        return all(coordenadas_validas(c) for c in coordenadas)
+    for f in complementarias:
+        p, g = f.get('properties', {}), f.get('geometry', {})
+        clave = (p.get('capa'), p.get('codigo'))
+        if (p.get('capa') not in ['sede', 'edificio'] or not isinstance(p.get('id'), int) or p['id'] >= 0
+                or clave in claves or not p.get('codigo') or p.get('capa_complementaria') is not True
+                or g.get('type') not in ['Polygon', 'MultiPolygon'] or not coordenadas_validas(g.get('coordinates'))
+                or (p.get('capa') == 'edificio' and p.get('sede_id') not in sedes)):
+            raise RuntimeError('Cartografía complementaria inválida o con vínculos incorrectos.')
+        claves.add(clave)
     SALIDA.mkdir(parents=True, exist_ok=True)
     destino = SALIDA / 'sig-uagrm-grupo10.zip'
     with zipfile.ZipFile(destino, 'w', compression=zipfile.ZIP_DEFLATED) as paquete:

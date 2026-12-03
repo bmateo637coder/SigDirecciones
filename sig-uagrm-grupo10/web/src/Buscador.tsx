@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Search, X, ChevronRight, Building2, MapPin } from 'lucide-react'
 import { buscar } from './datos'
-import type { Datos, Resultado } from './modelo'
+import type { Datos, Lugar, Resultado } from './modelo'
 
-export default function Buscador({ datos, elegir, id = 'buscar', label = '¿Dónde queda…?' }: { datos: Datos; elegir: (r: Resultado) => void; id?: string; label?: string }) {
+export default function Buscador({ datos, elegir, ubicaciones = [], id = 'buscar', label = '¿Dónde queda…?' }: { datos: Datos; elegir: (r: Resultado) => void; ubicaciones?: Lugar[]; id?: string; label?: string }) {
   const [query, setQuery] = useState('')
   const [results, setResults] = useState<Resultado[]>([])
   const [estado, setEstado] = useState('')
@@ -62,7 +62,7 @@ export default function Buscador({ datos, elegir, id = 'buscar', label = '¿Dón
         }
       }}>
         <span className="resultado-icono">{r.capa === 'edificio' ? <Building2 size={19} /> : <MapPin size={19} />}</span>
-        <span><strong>{r.texto_resultado}</strong><small>{r.codigo} · {r.sede || (r.capa === 'unidad' ? 'Ubicación pendiente' : r.tipo)}</small></span><ChevronRight size={17} aria-hidden="true" />
+        <span><strong>{r.texto_resultado}</strong><small>{r.codigo} · {r.sede || ubicaciones.find(u => r.capa === 'unidad' && u.unidad_id === r.id)?.sede || (r.capa === 'unidad' ? 'Ubicación pendiente' : r.tipo)}</small></span><ChevronRight size={17} aria-hidden="true" />
       </button>)}
       <button className="cerrar-resultados" onClick={() => setOpen(false)}>Cerrar resultados</button>
     </div>}

@@ -1,0 +1,17 @@
+{
+  "carreras": 98,
+  "oficinas_gps": 34,
+  "referencias": 64,
+  "sedes_complementarias": 7,
+  "edificios_complementarios": 11,
+  "referencias_dentro_edificio_y_sede": true,
+  "separacion_minima_m": 4,
+  "escrituras_mapdir": 0,
+  "carreras_sin_punto": 0,
+  "gps_originales_conservados": 34,
+  "gps_verificados": 34,
+  "pruebas_unitarias": 99,
+  "pruebas_publicacion": 7,
+  "lint": "correcto",
+  "typescript": "correcto"
+}

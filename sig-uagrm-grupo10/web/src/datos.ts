@@ -132,7 +132,8 @@ export async function buscar(datos: Datos, texto: string, signal?: AbortSignal):
   if (signal) request = request.abortSignal(signal)
   const { data, error } = await request
   if (error) throw new Error('No se pudo completar la búsqueda. Intente nuevamente.')
-  return data as Resultado[]
+  const complementarios = buscarLocal({ ...datos, features: datos.features.filter(f => f.properties.capa_complementaria === true), unidades: [] }, texto)
+  return [...new Map([...(data as Resultado[]), ...complementarios].map(r => [`${r.capa}:${r.id}`, r])).values()].sort((a, b) => b.relevancia - a.relevancia).slice(0, 100)
 }
 
 export function urlFoto(path: string): string | null {
