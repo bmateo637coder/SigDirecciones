@@ -91,7 +91,7 @@ function Encuadre({ polygon, seleccionado, selected, enfocar }: { polygon?: Elem
     if (bounds.isValid()) map.fitBounds(bounds, { padding: [60, 60], maxZoom: 19, animate: false })
   }, [map, geometriaSeleccion, enfocar])
   useEffect(() => {
-    const observer = new ResizeObserver(() => map.invalidateSize({ pan: false }))
+    const observer = new ResizeObserver(() => map.invalidateSize({ pan: true, animate: false }))
     observer.observe(map.getContainer())
     return () => observer.disconnect()
   }, [map])
@@ -165,6 +165,8 @@ export default function Mapa({ datos, sede, visibles, categorias, oficinasOculta
       {selected && [...collection.features, ...aproximadas].includes(selected) && <GeoJSON key={`seleccion:${JSON.stringify(selected)}`} data={selected}
         interactive={false} style={{ className: 'elemento-seleccionado', weight: 4, fillOpacity: 0.15 }}
         pointToLayer={(_, ll) => L.circleMarker(ll, { className: 'elemento-seleccionado', radius: 13, weight: 4, fillOpacity: 0.12 })} />}
+      {/* Suscribir el contador antes del primer encuadre evita perder sus eventos al volver del directorio. */}
+      <ContadorPuntos features={puntosContados} datos={datos} />
       <Encuadre polygon={polygon} seleccionado={seleccionado} selected={selected} enfocar={enfocar} />
       <EncuadrarConsulta encuadre={encuadreConsulta} />
       <ElegirPunto activo={eligiendo} elegir={onElegirPunto} />
@@ -174,7 +176,6 @@ export default function Mapa({ datos, sede, visibles, categorias, oficinasOculta
         {mirada.rumbo !== null && <GeoJSON key={`${mirada.posicion.lon}:${mirada.posicion.lat}:${mirada.rumbo}`} data={cono(mirada.posicion, mirada.rumbo)} interactive={false} style={{ className: 'cono-vision', weight: 2, fillOpacity: .2 }} />}
       </>}
       <Recorrido ruta={ruta} origen={origen} destino={destino} />
-      <ContadorPuntos features={puntosContados} datos={datos} />
       <ZoomControl position="bottomright" zoomInTitle="Acercar" zoomOutTitle="Alejar" />
       <ScaleControl position="bottomleft" imperial={false} />
     </MapContainer>
