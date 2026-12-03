@@ -19,3 +19,11 @@ Los puntos llevan `dato_simulado=true`, `referencia_aproximada=true` y `verifica
 Quedan 50 carreras sin punto: cuatro de Hábitat y 46 provinciales. Las capas actuales no contienen edificios identificados de esas facultades y sedes. No se inventaron edificios ni se asignaron carreras a una facultad distinta para completar el inventario. La [investigación anterior](investigacion-oficinas-pendientes.md) documenta esas limitaciones.
 
 Entrega: 34 oficinas reales, ocho referencias documentales aproximadas y seis puntos simulados. El contador muestra únicamente los puntos de la sede, filtros y área visible correspondientes.
+
+## Comprobación y publicación
+
+Versión 0.8.1 publicada en https://sig-uagrm-grupo10.pages.dev/; despliegue final https://6587a89d.sig-uagrm-grupo10.pages.dev/, código `7fa275c7599a0ab353080ba03ac0ee871701f91a`.
+
+Pasaron 97 pruebas unitarias, lint, TypeScript y la compilación/validación del paquete. Se contrastaron los seis puntos contra sus polígonos: todos distintos, estrictamente interiores y sin fecha de verificación. La generación usa una transacción de solo lectura.
+
+La comprobación HTTPS con Chromium abrió Agrimensura y Biología desde el directorio y verificó sus fichas simuladas, ausencia de ruta exacta y conteo de simulaciones. Los otros dos recorridos públicos de Pages pasaron también. La primera ejecución de la prueba nueva detectó un contador inicial obsoleto al volver del directorio; se corrigió suscribiéndolo antes del encuadre y conservando el centro al redimensionar. La repetición del recorrido pasó en la publicación final. Captura privada: `salidas/web/ubicaciones-simuladas-publicadas.png`.
