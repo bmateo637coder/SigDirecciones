@@ -1,5 +1,6 @@
 import { normalizar, titulos, type Capa, type Datos, type Elemento, type Lugar } from './modelo'
 import { relacionadas } from './geometriaConsulta'
+import { metodoVerificacion } from './verificacion'
 
 export type CapaConsulta = Capa | 'todas'
 export type Operador = 'contiene' | 'no_contiene' | 'igual' | 'distinto' | 'mayor' | 'menor' | 'entre' | 'uno_de' | 'con' | 'sin'
@@ -15,11 +16,11 @@ export const claveLugar = (p: Lugar) => `${p.capa}:${p.id}`
 const campo = (id: string, nombre: string, tipo: Campo['tipo'] = 'texto'): Campo => ({ id, nombre, tipo })
 const comunes = [campo('nombre', 'Nombre'), campo('codigo', 'Código')]
 const tipados = [campo('tipo', 'Tipo', 'opcion'), campo('categoria', 'Categoría', 'opcion')]
-const verificacion = campo('verificado_en', 'Fecha de verificación', 'fecha')
+const verificacion = campo('verificado_en', 'Fecha de verificación en campo', 'fecha')
 const propios: Record<Capa, Campo[]> = {
   sede: [campo('tipo', 'Tipo de sede', 'opcion'), campo('municipio', 'Municipio', 'opcion'), campo('direccion', 'Dirección'), campo('area_m2', 'Superficie (m²)', 'numero')],
   edificio: [campo('uso', 'Uso del edificio', 'opcion'), campo('pisos', 'Número de pisos', 'numero'), campo('ascensor', 'Tiene ascensor', 'booleano'), campo('area_m2', 'Superficie (m²)', 'numero')],
-  ambiente: [...tipados, campo('facultad', 'Facultad', 'opcion'), campo('unidad_codigo', 'Carrera o unidad', 'opcion'), campo('edificio', 'Edificio', 'opcion'), campo('piso', 'Piso', 'numero'), campo('responsable', 'Responsable'), campo('encargado', 'Encargado'), campo('telefono', 'Teléfono'), campo('referencia', 'Referencia'), campo('servicios', 'Servicios'), campo('horario', 'Horario'), verificacion],
+  ambiente: [...tipados, campo('facultad', 'Facultad', 'opcion'), campo('unidad_codigo', 'Carrera o unidad', 'opcion'), campo('edificio', 'Edificio', 'opcion'), campo('piso', 'Piso', 'numero'), campo('responsable', 'Responsable'), campo('encargado', 'Encargado'), campo('telefono', 'Teléfono'), campo('referencia', 'Referencia'), campo('servicios', 'Servicios'), campo('horario', 'Horario'), campo('metodo_verificacion', 'Método de verificación', 'opcion'), verificacion],
   punto_interes: [...tipados, campo('edificio', 'Edificio', 'opcion'), campo('piso', 'Piso', 'numero'), campo('accesible', 'Accesibilidad registrada', 'booleano'), campo('extintor_agente', 'Agente del extintor', 'opcion'), campo('extintor_kg', 'Capacidad del extintor (kg)', 'numero'), campo('extintor_vence', 'Vencimiento del extintor', 'fecha'), verificacion],
   area: [...tipados, campo('material', 'Material', 'opcion'), campo('acceso', 'Acceso', 'opcion'), campo('capacidad', 'Capacidad', 'numero'), campo('area_m2', 'Superficie (m²)', 'numero'), campo('unidad_codigo', 'Unidad responsable', 'opcion'), verificacion],
   via: [...tipados, campo('superficie', 'Superficie de la vía', 'opcion'), campo('techado', 'Tiene techo', 'booleano'), campo('accesible', 'Accesibilidad registrada', 'booleano'), campo('longitud_m', 'Longitud (m)', 'numero'), verificacion],
@@ -48,11 +49,11 @@ export function contextoConsulta(datos: Datos) {
     return undefined
   }
   return (p: Lugar, id: string): unknown => id === 'facultad' ? facultad(p.unidad_id)?.codigo
-    : id === 'unidad_codigo' ? unidades.get(Number(p.unidad_id))?.codigo : p[id]
+    : id === 'unidad_codigo' ? unidades.get(Number(p.unidad_id))?.codigo : id === 'metodo_verificacion' ? metodoVerificacion(p) : p[id]
 }
 type Leer = ReturnType<typeof contextoConsulta>
 const vacio = (valor: unknown) => valor === null || valor === undefined || valor === '' || Array.isArray(valor) && valor.length === 0
-const etiquetas: Record<string, string> = { true: 'Sí', false: 'No', publico: 'Público', restringido: 'Restringido', academico: 'Académico', administrativo: 'Administrativo', servicios: 'Servicios', deportivo: 'Deportivo', mixto: 'Mixto', cesped_natural: 'Césped natural', cesped_sintetico: 'Césped sintético' }
+const etiquetas: Record<string, string> = { true: 'Sí', false: 'No', publico: 'Público', restringido: 'Restringido', academico: 'Académico', administrativo: 'Administrativo', servicios: 'Servicios', deportivo: 'Deportivo', mixto: 'Mixto', cesped_natural: 'Césped natural', cesped_sintetico: 'Césped sintético', campo: 'Verificación en campo', cartografia: 'Verificación cartográfica', pendiente: 'Sin verificación' }
 export const etiquetaValor = (v: unknown) => vacio(v) ? 'Sin dato' : etiquetas[String(v)] || String(v).replaceAll('_', ' ')
 
 export function opcionesCampo(datos: Datos, sede: string, capa: CapaConsulta, id: string, grupo?: Grupo): Opcion[] {

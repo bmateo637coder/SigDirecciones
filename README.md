@@ -4,7 +4,7 @@ Repositorio compartido del proyecto de Sistemas de Información Geográfica para
 
 **Aplicación actual:** [Mapa UAGRM](https://sig-uagrm-grupo10.pages.dev/).
 
-La entrega **0.9.1** ubica las **98 carreras** en diez sedes: 34 oficinas GPS conservadas y 64 ubicaciones aproximadas dentro de edificios o módulos. Todas usan el mismo marcador azul y la capa común de oficinas; las fichas conservan su estado de verificación. Incluye contador por encuadre, filtros combinados y cruces entre capas, con mapa disponible desde cada carrera. Ver [cobertura completa y fuentes](sig-uagrm-grupo10/plan/cobertura-completa-oficinas.md).
+La entrega **0.9.2** ubica las **98 carreras** en diez sedes: 34 oficinas GPS verificadas en campo y 64 puntos con verificación cartográfica dentro del edificio y de la sede. La revisión cartográfica no confirma el despacho exacto. Todas usan el mismo marcador azul y la capa común de oficinas; los filtros y las fichas distinguen el método de verificación. Incluye contador por encuadre y cruces entre capas, con mapa disponible desde cada carrera. Ver [cobertura completa y fuentes](sig-uagrm-grupo10/plan/cobertura-completa-oficinas.md).
 
 La consulta pública permite filtrar oficinas en el mapa y carreras en el directorio. Con conexión, recibe los cambios del equipo automáticamente cada 30 segundos y al volver a la página. Ver [filtros y actualización de datos](sig-uagrm-grupo10/plan/filtros-y-actualizacion-publica.md).
 

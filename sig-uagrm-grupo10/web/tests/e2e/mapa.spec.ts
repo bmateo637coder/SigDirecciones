@@ -17,7 +17,7 @@ test('mapa: sede inicial, búsqueda, ficha, filtros y cambio de sede', async ({ 
   await page.getByRole('button', { name: 'Cerrar ficha' }).click()
   await page.getByLabel('¿Dónde queda…?').fill('FAICHI-ZOO')
   await page.getByRole('button', { name: /FAICHI-ZOO · CHIQ/ }).click()
-  await expect(page.getByRole('complementary', { name: 'Ficha del lugar' })).toContainText('Ubicación aproximada')
+  await expect(page.getByRole('complementary', { name: 'Ficha del lugar' })).toContainText('Verificación cartográfica')
   await expect(page.getByRole('button', { name: 'Centrar este lugar' })).toBeVisible()
   await expect(page.getByLabel('Sede universitaria')).toHaveValue('CHIQ')
   await page.getByRole('button', { name: 'Cerrar ficha' }).click()

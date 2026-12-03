@@ -1,4 +1,5 @@
 import { normalizar, texto, type Datos, type Elemento, type Lugar } from './modelo'
+import { coincideVerificacion } from './verificacion'
 
 export interface Ubicacion { unidad: string; ubicacion: string; pendiente: boolean }
 export interface Carrera { unidad: Lugar; facultad?: Lugar; referencia?: Ubicacion; ambientes: Elemento[] }
@@ -35,8 +36,7 @@ export function carrerasDirectorio(datos: Datos, referencias: Ubicacion[]): Carr
 export interface FiltrosCarreras { sede?: string; ubicacion?: string; contacto?: string; edificio?: string; pisoMin?: string; pisoMax?: string }
 export function ambientesVisibles(carrera: Carrera, filtros: FiltrosCarreras = {}): Elemento[] {
   return carrera.ambientes.filter(a => (!filtros.sede || a.properties.sede === filtros.sede) &&
-    (filtros.ubicacion !== 'verificada' || Boolean(a.properties.verificado_en)) &&
-    (filtros.ubicacion !== 'pendiente' || !a.properties.verificado_en) &&
+    coincideVerificacion(a.properties, filtros.ubicacion) &&
     (!filtros.edificio || String(a.properties.edificio_id) === filtros.edificio) &&
     (!filtros.pisoMin?.trim() || a.properties.piso != null && Number(a.properties.piso) >= Number(filtros.pisoMin)) &&
     (!filtros.pisoMax?.trim() || a.properties.piso != null && Number(a.properties.piso) <= Number(filtros.pisoMax)) &&
@@ -53,7 +53,7 @@ export function filtrarCarreras(carreras: Carrera[], query: string, facultad: st
   return carreras.filter(c => {
     const ambientes = ambientesVisibles(c, filtros)
     return (!facultad || c.facultad?.codigo === facultad) && (!filtros.sede || ambientes.length > 0) &&
-      (!filtros.ubicacion || (filtros.ubicacion === 'con' ? ambientes.length > 0 : filtros.ubicacion === 'sin' ? c.ambientes.length === 0 : filtros.ubicacion === 'verificada' ? ambientes.some(a => Boolean(a.properties.verificado_en)) : false)) &&
+      (!filtros.ubicacion || (filtros.ubicacion === 'con' ? ambientes.length > 0 : filtros.ubicacion === 'sin' ? c.ambientes.length === 0 : ['validada', 'verificada', 'cartografica', 'pendiente'].includes(filtros.ubicacion) && ambientes.length > 0)) &&
       (!filtros.contacto || (filtros.contacto === 'correo' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(texto(c.unidad.correo)))) &&
       coincideTexto(c, query, ambientes)
   })

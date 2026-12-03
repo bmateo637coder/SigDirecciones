@@ -11,6 +11,7 @@ import type { Mirada } from './PanelApuntar'
 import type { LadoRuta } from './useRutas'
 import { claveLugar, visibleEnConsulta, type Consulta, type ResultadoConsulta } from './consultas'
 import { esOficinaCarrera } from './directorio'
+import { metodoVerificacion } from './verificacion'
 
 interface Props {
   mirada?: Mirada | null;
@@ -137,7 +138,7 @@ export default function Mapa({ datos, sede, visibles, categorias, oficinasOculta
   const enlace = (feature: Feature<Geometry, Lugar>, layer: Layer) => {
     const p = feature.properties
     const label = document.createElement('span')
-    label.textContent = `${p.referencia_aproximada ? 'Ubicación aproximada · ' : ''}${p.nombre || p.tipo_nombre || p.codigo} · ${p.codigo}`
+    label.textContent = `${metodoVerificacion(p) === 'cartografia' ? 'Verificación cartográfica · ' : p.referencia_aproximada ? 'Pendiente de revisión cartográfica · ' : ''}${p.nombre || p.tipo_nombre || p.codigo} · ${p.codigo}`
     layer.bindTooltip(label, { sticky: true, direction: 'top' })
     layer.on('click', event => {
       if (eligiendo) {

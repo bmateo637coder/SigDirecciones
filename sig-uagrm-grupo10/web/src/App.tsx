@@ -3,6 +3,7 @@ import { BookOpen, Building2, ChevronDown, Layers3, Map, MapPin, PanelLeftClose,
 import { cargarDatos, cargarCopia, remoto, usaRemoto } from './datos'
 import { capas, titulos, normalizar, type Capa, type Datos, type Elemento, type Lugar, type Resultado } from './modelo'
 import { conCartografiaComplementaria, referenciasDisponibles } from './referencias'
+import { coincideVerificacion } from './verificacion'
 import { Icono } from './Icono'
 import Ficha from './Ficha'
 import Buscador from './Buscador'
@@ -79,10 +80,10 @@ function Contenido({ datos: datosBase, recargar, onDatos }: { datos: Datos; reca
   const sincronizacion = useSincronizacion(datosBase, onDatos, vista === 'admin')
   const carreras = useMemo(() => carrerasDirectorio(datos, []), [datos])
   const oficinas = useMemo(() => filtrarOficinas(carreras, filtroOficinas.texto, filtroOficinas.facultad, { ...filtroOficinas, ubicacion: filtroOficinas.verificacion }), [carreras, filtroOficinas])
-  const referenciasFiltradas = useMemo(() => filtroOficinas.verificacion === 'verificada' || filtroOficinas.pisoMin || filtroOficinas.pisoMax || filtroOficinas.contacto ? [] : referencias.filter(f => {
+  const referenciasFiltradas = useMemo(() => filtroOficinas.pisoMin || filtroOficinas.pisoMax || filtroOficinas.contacto ? [] : referencias.filter(f => {
     const c = carreras.find(c => c.unidad.id === f.properties.unidad_id)
     const texto = normalizar([c?.unidad.codigo, c?.unidad.nombre, c?.unidad.responsable, c?.facultad?.codigo, c?.facultad?.nombre, f.properties.referencia].join(' '))
-    return !categoriasOcultas.has(String(f.properties.categoria || 'sin_categoria')) && (!filtroOficinas.facultad || c?.facultad?.codigo === filtroOficinas.facultad) && (!filtroOficinas.edificio || String(f.properties.edificio_id) === filtroOficinas.edificio) && normalizar(filtroOficinas.texto.trim()).split(/\s+/).every(t => texto.includes(t))
+    return coincideVerificacion(f.properties, filtroOficinas.verificacion) && !categoriasOcultas.has(String(f.properties.categoria || 'sin_categoria')) && (!filtroOficinas.facultad || c?.facultad?.codigo === filtroOficinas.facultad) && (!filtroOficinas.edificio || String(f.properties.edificio_id) === filtroOficinas.edificio) && normalizar(filtroOficinas.texto.trim()).split(/\s+/).every(t => texto.includes(t))
   }), [referencias, categoriasOcultas, filtroOficinas, carreras])
   const oficinasOcultas = useMemo(() => {
     const permitidas = new Set(oficinas.map(f => f.properties.id))

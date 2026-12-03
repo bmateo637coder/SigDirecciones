@@ -5,6 +5,7 @@ import { conCartografiaComplementaria, etiquetaReferencia, referenciasDisponible
 import { preparar } from '../src/modelo'
 import { dentroSede } from '../src/ubicacion'
 import { carrerasDirectorio, filtrarOficinas, esOficinaCarrera } from '../src/directorio'
+import { coincideVerificacion, metodoVerificacion } from '../src/verificacion'
 import type { Datos, Elemento, Lugar } from '../src/modelo'
 
 const f = (capa: Lugar['capa'], id: number, props: Partial<Lugar> = {}, x = 0): Elemento => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [x, 0] }, properties: { id, capa, codigo: `${capa}-${id}`, sede: 'CU', ...props } })
@@ -69,6 +70,32 @@ describe('oficinas y referencias separadas', () => {
     expect(referenciasDisponibles(datos, [{ ...referencia, geometry: { type: 'Point', coordinates: [2, 2] } }])).toHaveLength(0)
     expect(esOficinaCarrera(datos, referencia)).toBe(false)
   })
+  it('verifica el interior del edificio y de la sede sin convertirlo en comprobación de campo', () => {
+    const sede = { ...edificio, properties: { ...edificio.properties, id: 100, capa: 'sede' as const, codigo: 'CU' } }
+    const bloque = { ...edificio, properties: { ...edificio.properties, sede_id: 100 } }
+    const [r] = referenciasDisponibles({ ...datos, features: [sede, bloque] }, [referencia])
+    expect(metodoVerificacion(r.properties)).toBe('cartografia')
+    expect(r.properties.verificado_en).toBeNull()
+    expect(coincideVerificacion(r.properties, 'validada')).toBe(true)
+    expect(coincideVerificacion(r.properties, 'cartografica')).toBe(true)
+    expect(coincideVerificacion(r.properties, 'verificada')).toBe(false)
+    expect(coincideVerificacion(r.properties, 'pendiente')).toBe(false)
+    const [sinSede] = referenciasDisponibles({ ...datos, features: [bloque] }, [r])
+    expect(metodoVerificacion(sinSede.properties)).toBe('pendiente')
+    expect(sinSede.properties.interior_sede_validado).toBe(false)
+    expect(metodoVerificacion({ ...r.properties, verificado_en: '2026-12-03', interior_sede_validado: false })).toBe('pendiente')
+    expect(metodoVerificacion({ ...r.properties, interior_sede_validado: 'true' })).toBe('pendiente')
+    const gps = { ...r.properties, referencia_aproximada: false, verificado_en: '2026-12-03' }
+    expect(metodoVerificacion(gps)).toBe('campo')
+    expect(coincideVerificacion(gps, 'validada')).toBe(true)
+    expect(coincideVerificacion(gps, 'cartografica')).toBe(false)
+  })
+  it('consulta el método cartográfico por atributos sin inventar una fecha de campo', () => {
+    const referenciaValidada = { ...referencia, properties: { ...referencia.properties, interior_edificio_validado: true, interior_sede_validado: true, verificado_en: null } }
+    const copia = { ...datos, features: [referenciaValidada] }
+    expect(consultar(copia, { capa: 'ambiente', condiciones: [{ campo: 'metodo_verificacion', operador: 'igual', valor: 'cartografia' }] }).resultados).toHaveLength(1)
+    expect(consultar(copia, { capa: 'ambiente', condiciones: [{ campo: 'verificado_en', operador: 'con', valor: '' }] }).resultados).toHaveLength(0)
+  })
   it('combina edificio, rango de piso, teléfono y estado sin inventar pisos desconocidos', () => {
     const copia = { ...datos, features: [f('sede', 100, { codigo: 'CU' }), edificio, f('ambiente', 1, { unidad_id: 30, tipo: 'OFICINA', grupo_id: 10, edificio_id: 10, piso: 0, telefono: '123', verificado_en: '2026-12-03' }), f('ambiente', 2, { unidad_id: 30, tipo: 'OFICINA', grupo_id: 10, piso: null })] }
     const carreras = carrerasDirectorio(copia, [])
@@ -96,6 +123,7 @@ describe('cobertura de las facultades complementarias', () => {
       expect(dentroSede(f.geometry.coordinates as [number, number], edificio)).toBe(true)
       expect(dentroSede(f.geometry.coordinates as [number, number], sede)).toBe(true)
       expect(f.properties.verificado_en).toBeNull()
+      expect(metodoVerificacion(f.properties)).toBe('cartografia')
     }
   })
   it('prefiere la sede real por código, remapea sus edificios y no duplica las capas al actualizar', () => {
