@@ -45,6 +45,8 @@ test('Pages: las 98 carreras tienen mapa y las diez sedes funcionan con las ubic
   await consulta.getByLabel('Capa de resultados').selectOption('ambiente')
   await consulta.getByLabel('Mostrar solo resultados y límite de sede').check()
   await expect(page.locator('.referencia-aproximada')).toHaveCount(11)
+  await expect(page.locator('.referencia-aproximada.resultado-consulta')).toHaveCount(11)
+  await expect(page.locator('.consulta-ocultas')).toHaveCount(0)
   await page.screenshot({ path: '../salidas/web/cobertura-98-oficinas.png', fullPage: true })
 })
 

@@ -174,7 +174,7 @@ function Contenido({ datos: datosBase, recargar, onDatos }: { datos: Datos; reca
         <Buscador datos={datos} elegir={elegir} ubicaciones={referencias.map(f => f.properties)} />
         <div className="selector-sede"><label htmlFor="sede">Sede universitaria</label><div className="select-wrap"><MapPin size={18} /><select id="sede" value={sede} onChange={e => { limpiarRuta(); setSede(e.target.value); setSeleccionado(null); setEncuadreConsulta(null); setAnuncio(`Sede seleccionada: ${e.target.selectedOptions[0].text}`) }}>{sedes.map(s => <option key={s.properties.codigo} value={s.properties.codigo}>{s.properties.nombre}</option>)}</select><ChevronDown size={17} /></div></div>
         <ConsultaCapas datos={datosConsulta} sede={sede} consulta={consulta} resultado={resultadoConsulta} cambiar={cambiarConsulta} ver={seleccionar}
-          cantidadVisible={mostradas.filter(f => clavesConsulta.has(claveLugar(f.properties))).length} mostrar={mostrarResultados}
+          cantidadVisible={[...mostradas, ...(visibles.has('ambiente') ? referenciasMostradas : [])].filter(f => clavesConsulta.has(claveLugar(f.properties))).length} mostrar={mostrarResultados}
           encuadrar={() => { setSeleccionado(null); mostrarResultados(); setEncuadreConsulta({ features: resultadoConsulta.resultados }); setPanel(false) }} />
         <FiltrosOficinas filtro={filtroOficinas} cambiar={f => { setFiltroOficinas(f); setSeleccionado(null) }}
           edificios={datos.features.filter(f => f.properties.capa === 'edificio' && f.properties.sede === sede && [...oficinasDeSede, ...referencias].some(o => o.properties.edificio_id === f.properties.id)).map(f => f.properties).sort((a, b) => a.codigo.localeCompare(b.codigo, 'es', { numeric: true }))}
