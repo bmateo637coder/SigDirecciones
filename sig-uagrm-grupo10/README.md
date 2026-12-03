@@ -8,7 +8,7 @@ Sigla propuesta: DIRCAR (pendiente de confirmar con Rectorado 2).
 
 ## Estado
 
-**Entrega 0.9.2 (3/12/2026):** validación geométrica del punto dentro de su edificio y sede, identificada como «Verificación cartográfica». Los filtros de mapa, directorio y consultas distinguen este método de la comprobación en campo. Se conservan las coordenadas, las fuentes y las fechas originales; la revisión cartográfica no confirma el despacho exacto.
+**Entrega 0.9.2 (3/12/2026):** validación geométrica del punto dentro de su edificio y sede, identificada como «Verificación cartográfica». Los filtros de mapa, directorio y consultas distinguen este método de la comprobación en campo. Se conservan las coordenadas, las fuentes y las fechas originales; la revisión cartográfica no confirma el despacho exacto. Ver [alcance y comprobaciones publicadas](plan/verificacion-cartografica.md).
 
 **Entrega 0.9.1 (3/12/2026):** oficinas con el mismo marcador azul en Ciudad Universitaria, Campus y Vallecito. La capa, las categorías, la leyenda y el contador integran las ubicaciones registradas y las aproximadas. Las fichas conservan el estado real de verificación y no se cambian coordenadas ni registros de MapDir. Ver [revisión y publicación](plan/oficinas-unificadas.md).
 
