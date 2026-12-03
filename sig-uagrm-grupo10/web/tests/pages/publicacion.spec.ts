@@ -18,6 +18,26 @@ async function abrirMapa(page: Page) {
   await expect(mapa).toBeVisible({ timeout: 25000 })
 }
 
+test('Pages: simulaciones identificadas en el directorio, ficha y contador', async ({ page }) => {
+  test.skip(process.env.SIG_REQUIERE_SUPABASE !== '1', 'Comprueba la asignación a los edificios de MapDir')
+  test.setTimeout(120000)
+  await page.goto('/')
+  await abrirMapa(page)
+  for (const codigo of ['FP-AGM', 'FCA-BIO']) {
+    await page.getByRole('button', { name: 'Directorio', exact: true }).click()
+    await page.getByLabel('Carrera o director(a)').fill(codigo)
+    const carrera = page.getByRole('article').filter({ hasText: codigo })
+    await carrera.getByRole('button', { name: /Ver ubicación simulada/ }).click()
+    const ficha = page.getByRole('complementary', { name: 'Ficha del lugar' })
+    await expect(ficha).toContainText('Ubicación simulada · solo para pruebas')
+    await expect(ficha).toContainText('UBICACIÓN SIMULADA PARA PRUEBAS')
+    await expect(ficha.getByRole('button', { name: 'Cómo llegar' })).toHaveCount(0)
+    await expect(page.getByLabel('Puntos en el mapa')).toContainText(/\d+ simuladas?/)
+    await page.getByRole('button', { name: 'Cerrar ficha' }).click()
+  }
+  await page.screenshot({ path: '../salidas/web/ubicaciones-simuladas-publicadas.png', fullPage: true })
+})
+
 test('Pages: cabeceras, búsqueda, directorio y recursos de instalación bajo CSP', async ({ page, baseURL }) => {
   if (process.env.SIG_REQUIERE_SUPABASE === '1') test.setTimeout(120000)
   const errores: string[] = [], infracciones: string[] = []

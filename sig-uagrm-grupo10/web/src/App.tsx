@@ -172,14 +172,14 @@ function Contenido({ datos, recargar, onDatos }: { datos: Datos; recargar: () =>
         <div className="separador" />
         <section className="capas"><div className="titulo-seccion"><h2><Layers3 size={18} />Capas del mapa</h2><button className="texto-boton" onClick={() => setVisibles(new Set(visibles.size ? [] : capas))}>{visibles.size ? 'Ocultar todas' : 'Mostrar todas'}</button></div>
           <p className="consulta-nota texto-suave">Cantidades registradas en esta sede. Los filtros pueden reducir los elementos visibles.</p>
-          <label className="control-capa referencia-control"><input type="checkbox" checked={mostrarReferencias} onChange={e => setMostrarReferencias(e.target.checked)} /><span>Referencias de módulos (aproximadas)</span><span className="contador">{referencias.filter(f => f.properties.sede === sede).length}</span></label>
+          <label className="control-capa referencia-control"><input type="checkbox" checked={mostrarReferencias} onChange={e => setMostrarReferencias(e.target.checked)} /><span>Referencias de módulos y puntos simulados</span><span className="contador">{referencias.filter(f => f.properties.sede === sede).length}</span></label>
           {errorReferencias && <p role="alert">{errorReferencias}</p>}
           {capas.map(c => <label className="control-capa" key={c}><input type="checkbox" checked={visibles.has(c)} onChange={() => toggle(c)} /><span>{titulos[c]}</span><span className="contador">{counts[c]}</span></label>)}
           {counts.ambiente > 0 && <details className="categorias"><summary>Categorías de ambientes</summary>{categoriasAmbiente.map(c => <label className="control-capa" key={c}><input type="checkbox" checked={categorias.has(c)} onChange={() => setCategoriasOcultas(previous => { const n = new Set(previous); if (n.has(c)) n.delete(c); else n.add(c); return n })} /><span>{c.replaceAll('_', ' ')}</span></label>)}</details>}
         </section>
         <details className="leyenda" open><summary>Leyenda de esta sede</summary><div className="leyenda-items">
           {resultadoConsulta.activa && mostradas.some(f => clavesConsulta.has(claveLugar(f.properties))) && <div className="leyenda-item"><span className="consulta-muestra" />Coincidencia de consulta</div>}
-          {visibles.has('ambiente') && (!resultadoConsulta.activa || !consulta.solo) && referenciasFiltradas.some(f => f.properties.sede === sede) && <div className="leyenda-item"><span className="muestra-aproximada" />Módulo aproximado · sin GPS de oficina</div>}
+          {visibles.has('ambiente') && (!resultadoConsulta.activa || !consulta.solo) && referenciasFiltradas.some(f => f.properties.sede === sede) && <div className="leyenda-item"><span className="muestra-aproximada" />Referencias y simulaciones · sin GPS real</div>}
           {consulta.cruce && consulta.mostrarReferencias && resultadoConsulta.referencias.length > 0 && <div className="leyenda-item"><span className="muestra-referencia" />Referencia del cruce entre capas</div>}
           {mostradas.some(f => f.properties.capa === 'sede') && <div className="leyenda-item"><span className="muestra-sede" />Límite de sede</div>}
           {mostradas.some(f => f.properties.capa === 'edificio') && <div className="leyenda-item"><span className="muestra-edificio" />Edificio</div>}

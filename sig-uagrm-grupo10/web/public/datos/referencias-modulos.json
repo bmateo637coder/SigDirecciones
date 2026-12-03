@@ -1,6 +1,6 @@
 {
   "type": "FeatureCollection",
-  "origen": "Referencias documentales de módulos, no GPS de oficinas",
+  "origen": "Referencias documentales y puntos simulados para pruebas, nunca GPS verificado de oficinas",
   "features": [
     {
       "type": "Feature",
@@ -248,6 +248,204 @@
         "icono": "map-pin",
         "modulo_documental": "M185",
         "fuente_edificio": "Código de módulo en la capa de edificios"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.19372705,
+          -17.775435995
+        ]
+      },
+      "properties": {
+        "id": -183,
+        "capa": "ambiente",
+        "codigo": "REF-FP-AGM",
+        "nombre": "Ingeniería en Agrimensura",
+        "unidad_id": 183,
+        "unidad_codigo": "FP-AGM",
+        "sede_id": 5,
+        "edificio_id": 284,
+        "edificio": "M202",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "referencia_aproximada": true,
+        "dato_simulado": true,
+        "verificado_en": null,
+        "fuente_pendiente": true,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "modulo_documental": null,
+        "referencia": "UBICACIÓN SIMULADA PARA PRUEBAS. Punto inventado dentro de un edificio de la facultad. La asignación de esta carrera a este edificio no está comprobada; no es GPS de una oficina real.",
+        "fuente_facultad": "https://www.uagrm.edu.bo/carreras/fp-cia",
+        "fuente_edificio": "Edificio de la facultad identificado en cartografía; asignación de oficina ficticia autorizada por el usuario. No sustituye la referencia documental M219 de Agrimensura/Electrónica."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.19372705,
+          -17.775489765
+        ]
+      },
+      "properties": {
+        "id": -182,
+        "capa": "ambiente",
+        "codigo": "REF-FP-ELN",
+        "nombre": "Electrónica",
+        "unidad_id": 182,
+        "unidad_codigo": "FP-ELN",
+        "sede_id": 5,
+        "edificio_id": 284,
+        "edificio": "M202",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "referencia_aproximada": true,
+        "dato_simulado": true,
+        "verificado_en": null,
+        "fuente_pendiente": true,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "modulo_documental": null,
+        "referencia": "UBICACIÓN SIMULADA PARA PRUEBAS. Punto inventado dentro de un edificio de la facultad. La asignación de esta carrera a este edificio no está comprobada; no es GPS de una oficina real.",
+        "fuente_facultad": "https://www.uagrm.edu.bo/facultades/fp",
+        "fuente_edificio": "Edificio de la facultad identificado en cartografía; asignación de oficina ficticia autorizada por el usuario. No sustituye la referencia documental M219 de Agrimensura/Electrónica."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1483575,
+          -17.69925276
+        ]
+      },
+      "properties": {
+        "id": -188,
+        "capa": "ambiente",
+        "codigo": "REF-FCA-BIO",
+        "nombre": "Biología",
+        "unidad_id": 188,
+        "unidad_codigo": "FCA-BIO",
+        "sede_id": 6,
+        "edificio_id": 373,
+        "edificio": "VALLECITO-E015",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "referencia_aproximada": true,
+        "dato_simulado": true,
+        "verificado_en": null,
+        "fuente_pendiente": true,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "modulo_documental": null,
+        "referencia": "UBICACIÓN SIMULADA PARA PRUEBAS. Punto inventado dentro de un edificio de la facultad. La asignación de esta carrera a este edificio no está comprobada; no es GPS de una oficina real.",
+        "fuente_facultad": "https://www.uagrm.edu.bo/facultades/fca",
+        "fuente_edificio": "Edificio de la facultad identificado en cartografía; asignación de oficina ficticia autorizada por el usuario. No sustituye la referencia documental M219 de Agrimensura/Electrónica."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.14839226,
+          -17.699234105
+        ]
+      },
+      "properties": {
+        "id": -189,
+        "capa": "ambiente",
+        "codigo": "REF-FCA-CAMB",
+        "nombre": "Ciencias Ambientales",
+        "unidad_id": 189,
+        "unidad_codigo": "FCA-CAMB",
+        "sede_id": 6,
+        "edificio_id": 373,
+        "edificio": "VALLECITO-E015",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "referencia_aproximada": true,
+        "dato_simulado": true,
+        "verificado_en": null,
+        "fuente_pendiente": true,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "modulo_documental": null,
+        "referencia": "UBICACIÓN SIMULADA PARA PRUEBAS. Punto inventado dentro de un edificio de la facultad. La asignación de esta carrera a este edificio no está comprobada; no es GPS de una oficina real.",
+        "fuente_facultad": "https://www.uagrm.edu.bo/facultades/fca",
+        "fuente_edificio": "Edificio de la facultad identificado en cartografía; asignación de oficina ficticia autorizada por el usuario. No sustituye la referencia documental M219 de Agrimensura/Electrónica."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.14839455,
+          -17.698925449999997
+        ]
+      },
+      "properties": {
+        "id": -190,
+        "capa": "ambiente",
+        "codigo": "REF-FCA-AGR",
+        "nombre": "Ingeniería Agronómica",
+        "unidad_id": 190,
+        "unidad_codigo": "FCA-AGR",
+        "sede_id": 6,
+        "edificio_id": 374,
+        "edificio": "VALLECITO-E016",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "referencia_aproximada": true,
+        "dato_simulado": true,
+        "verificado_en": null,
+        "fuente_pendiente": true,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "modulo_documental": null,
+        "referencia": "UBICACIÓN SIMULADA PARA PRUEBAS. Punto inventado dentro de un edificio de la facultad. La asignación de esta carrera a este edificio no está comprobada; no es GPS de una oficina real.",
+        "fuente_facultad": "https://www.uagrm.edu.bo/facultades/fca",
+        "fuente_edificio": "Edificio de la facultad identificado en cartografía; asignación de oficina ficticia autorizada por el usuario. No sustituye la referencia documental M219 de Agrimensura/Electrónica."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1484491,
+          -17.698925449999997
+        ]
+      },
+      "properties": {
+        "id": -192,
+        "capa": "ambiente",
+        "codigo": "REF-FCA-FOR",
+        "nombre": "Ingeniería Forestal",
+        "unidad_id": 192,
+        "unidad_codigo": "FCA-FOR",
+        "sede_id": 6,
+        "edificio_id": 374,
+        "edificio": "VALLECITO-E016",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "referencia_aproximada": true,
+        "dato_simulado": true,
+        "verificado_en": null,
+        "fuente_pendiente": true,
+        "color": "#b56d17",
+        "icono": "map-pin",
+        "modulo_documental": null,
+        "referencia": "UBICACIÓN SIMULADA PARA PRUEBAS. Punto inventado dentro de un edificio de la facultad. La asignación de esta carrera a este edificio no está comprobada; no es GPS de una oficina real.",
+        "fuente_facultad": "https://www.uagrm.edu.bo/facultades/fca",
+        "fuente_edificio": "Edificio de la facultad identificado en cartografía; asignación de oficina ficticia autorizada por el usuario. No sustituye la referencia documental M219 de Agrimensura/Electrónica."
       }
     }
   ]

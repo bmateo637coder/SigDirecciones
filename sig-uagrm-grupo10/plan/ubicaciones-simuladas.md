@@ -1,0 +1,21 @@
+# Puntos de prueba autorizados — 3/12/2026
+
+El usuario autorizó inventar ubicaciones para una demostración, dentro de edificios de la facultad correspondiente. Esta autorización sustituye la prohibición de datos inventados únicamente para esta capa explícitamente simulada; las oficinas reales y su verificación se conservan.
+
+Se añadieron seis puntos ficticios a la capa pública de referencias:
+
+| Carreras | Edificio de la facultad usado para la simulación |
+| --- | --- |
+| FP-AGM, FP-ELN | M202, edificio de Politécnica |
+| FCA-BIO, FCA-CAMB | VALLECITO-E015, Facultad de Ciencias Agrícolas |
+| FCA-AGR, FCA-FOR | VALLECITO-E016, Facultad de Ciencias Agrícolas |
+
+La asignación de cada carrera a ese edificio y el punto interior son inventados. **M202 no se presenta como M219**: se conserva la referencia documental original en el directorio. Las fuentes de facultad identifican la institución, no validan el dato simulado.
+
+`scripts/generar_oficinas_simuladas.py` consulta edificios, sedes, carreras y oficinas mediante una transacción de solo lectura en MapDir. Genera puntos distintos estrictamente dentro del polígono del edificio, excluye patios y huecos y comprueba que estén dentro de la sede. Rechaza edificios inválidos y omite carreras que ya tengan un registro del equipo. Es reproducible y no acumula duplicados. Si se regeneran las referencias documentales con el script anterior, ejecutar después este generador para recuperar la capa simulada.
+
+Los puntos llevan `dato_simulado=true`, `referencia_aproximada=true` y `verificado_en=null`. La ficha, el directorio, el tooltip y el contador distinguen las simulaciones. No tienen indicaciones para llegar a una oficina real. No se insertan en MapDir ni alteran las 34 oficinas del usuario. Si se registra una ubicación real para una carrera, su punto ficticio desaparece automáticamente del visor.
+
+Quedan 50 carreras sin punto: cuatro de Hábitat y 46 provinciales. Las capas actuales no contienen edificios identificados de esas facultades y sedes. No se inventaron edificios ni se asignaron carreras a una facultad distinta para completar el inventario. La [investigación anterior](investigacion-oficinas-pendientes.md) documenta esas limitaciones.
+
+Entrega: 34 oficinas reales, ocho referencias documentales aproximadas y seis puntos simulados. El contador muestra únicamente los puntos de la sede, filtros y área visible correspondientes.

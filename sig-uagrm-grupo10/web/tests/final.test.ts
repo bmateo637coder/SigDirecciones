@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { consultarCapas, consultaInicial, opcionesCampo, type Consulta } from '../src/consultas'
-import { referenciasDisponibles } from '../src/referencias'
+import { etiquetaReferencia, referenciasDisponibles } from '../src/referencias'
 import { carrerasDirectorio, filtrarOficinas, esOficinaCarrera } from '../src/directorio'
 import type { Datos, Elemento, Lugar } from '../src/modelo'
 
@@ -51,6 +51,15 @@ describe('oficinas y referencias separadas', () => {
   const datos = d([edificio])
   datos.unidades = [{ id: 30, capa: 'unidad', codigo: 'CARRERA', tipo: 'carrera', nombre: 'Carrera' }]
   const referencia = { ...f('ambiente', -30, { unidad_id: 30, unidad_codigo: 'CARRERA', edificio_id: 10, referencia_aproximada: true, tipo: 'OFICINA', grupo_id: 10 }), geometry: { type: 'Point' as const, coordinates: [.5, .5] } }
+  it('identifica la simulación, impide verificarla y la reemplaza al recibir GPS real', () => {
+    const simulada = { ...referencia, properties: { ...referencia.properties, dato_simulado: true, verificado_en: '2026-12-03' } }
+    const [visible] = referenciasDisponibles(datos, [simulada])
+    expect(visible.properties.verificado_en).toBeNull()
+    expect(visible.properties.dato_simulado).toBe(true)
+    expect(etiquetaReferencia(visible.properties)).toBe('Ver ubicación simulada')
+    expect(esOficinaCarrera(datos, visible)).toBe(false)
+    expect(referenciasDisponibles({ ...datos, features: [edificio, f('ambiente', 1, { unidad_id: 30, tipo: 'OFICINA', grupo_id: 10 })] }, [simulada])).toHaveLength(0)
+  })
   it('conserva una referencia interior y la elimina al registrar GPS real o cambiar el polígono', () => {
     expect(referenciasDisponibles(datos, [referencia])).toHaveLength(1)
     expect(referenciasDisponibles({ ...datos, features: [edificio, f('ambiente', 1, { unidad_id: 30, tipo: 'OFICINA', grupo_id: 10 })] }, [referencia])).toHaveLength(0)

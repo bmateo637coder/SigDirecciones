@@ -31,8 +31,9 @@ function ContadorPuntos({ features, datos }: { features: Elemento[]; datos: Dato
   const puntos = features.flatMap(f => f.geometry.type === 'Point' ? [{ f, p: f.geometry.coordinates }] : f.geometry.type === 'MultiPoint' ? f.geometry.coordinates.map(p => ({ f, p })) : [])
   const visibles = puntos.filter(({ p }) => limites.contains([p[1], p[0]]))
   const oficinas = visibles.filter(({ f }) => esOficinaCarrera(datos, f)).length
-  const aproximadas = visibles.filter(({ f }) => f.properties.referencia_aproximada === true).length
-  return <div className="contador-puntos" role="status" aria-label="Puntos en el mapa"><strong>{visibles.length}<span> {visibles.length === 1 ? 'punto' : 'puntos'} en vista</span></strong><small>{oficinas} {oficinas === 1 ? 'oficina' : 'oficinas'} GPS{aproximadas > 0 ? ` · ${aproximadas} ${aproximadas === 1 ? 'aproximada' : 'aproximadas'}` : ''}</small><small>{puntos.length} {puntos.length === 1 ? 'punto' : 'puntos'} en las capas activas</small></div>
+  const simuladas = visibles.filter(({ f }) => f.properties.dato_simulado === true).length
+  const aproximadas = visibles.filter(({ f }) => f.properties.referencia_aproximada === true && f.properties.dato_simulado !== true).length
+  return <div className="contador-puntos" role="status" aria-label="Puntos en el mapa"><strong>{visibles.length}<span> {visibles.length === 1 ? 'punto' : 'puntos'} en vista</span></strong><small>{oficinas} {oficinas === 1 ? 'oficina' : 'oficinas'} GPS{aproximadas > 0 ? ` · ${aproximadas} ${aproximadas === 1 ? 'aproximada' : 'aproximadas'}` : ''}{simuladas > 0 ? ` · ${simuladas} ${simuladas === 1 ? 'simulada' : 'simuladas'}` : ''}</small><small>{puntos.length} {puntos.length === 1 ? 'punto' : 'puntos'} en las capas activas</small></div>
 }
 
 function EncuadrarConsulta({ encuadre }: { encuadre: Props['encuadreConsulta'] }) {
@@ -130,7 +131,7 @@ export default function Mapa({ datos, sede, visibles, categorias, oficinasOculta
   const enlace = (feature: Feature<Geometry, Lugar>, layer: Layer) => {
     const p = feature.properties
     const label = document.createElement('span')
-    label.textContent = `${p.referencia_aproximada ? 'Referencia aproximada · ' : ''}${p.nombre || p.tipo_nombre || p.codigo} · ${p.codigo}`
+    label.textContent = `${p.dato_simulado === true ? 'Ubicación simulada · ' : p.referencia_aproximada ? 'Referencia aproximada · ' : ''}${p.nombre || p.tipo_nombre || p.codigo} · ${p.codigo}`
     layer.bindTooltip(label, { sticky: true, direction: 'top' })
     layer.on('click', event => {
       if (eligiendo) {

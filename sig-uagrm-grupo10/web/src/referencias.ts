@@ -1,7 +1,11 @@
-import type { Datos, Elemento } from './modelo'
+import type { Datos, Elemento, Lugar } from './modelo'
 import { dentroSede } from './ubicacion'
 
-// Son referencias al módulo documental, nunca oficinas GPS ni filas de MapDir.
+export function etiquetaReferencia(lugar: Lugar): string {
+  return lugar.dato_simulado === true ? 'Ver ubicación simulada' : 'Ver módulo aproximado'
+}
+
+// Referencias documentales o simuladas; nunca oficinas GPS ni filas de MapDir.
 export function referenciasDisponibles(datos: Datos, referencias: Elemento[]): Elemento[] {
   const registradas = new Set(datos.features.filter(f => f.properties.capa === 'ambiente' && f.properties.tipo === 'OFICINA' && f.properties.grupo_id === 10).map(f => f.properties.unidad_id))
   return referencias.flatMap(f => {

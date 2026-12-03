@@ -4,6 +4,7 @@ import { esUrlSegura, listaTextos, texto, type Lugar } from './modelo'
 import { urlFoto } from './datos'
 import { Icono } from './Icono'
 import { etiquetaValor } from './consultas'
+import { etiquetaReferencia } from './referencias'
 
 function Dato({ label, value }: { label: string; value: unknown }) {
   if (value === null || value === undefined || value === '') return null
@@ -28,10 +29,10 @@ export default function Ficha({ lugar, cerrar, reenfocar, comoLlegar, oficinas =
     <span className="codigo">{lugar.codigo}</span>
     <h2 ref={title} tabIndex={-1}>{lugar.nombre || texto(lugar.tipo_nombre) || lugar.codigo}</h2>
     <p className="tipo-lugar">{texto(lugar.tipo_nombre) || (office ? 'Unidad académica' : lugar.capa === 'edificio' ? 'Edificio universitario' : lugar.tipo || 'Infraestructura universitaria')}</p>
-    <div className={`estado ${verificado ? 'verificado' : ''}`}>{verificado ? <Check size={15} /> : <span className="punto" />}{aproximada ? 'Referencia aproximada · oficina exacta pendiente' : office ? oficinas.length ? `${oficinas.length} oficinas con GPS` : 'Ubicación pendiente' : verificado ? `Verificado en campo · ${lugar.verificado_en}` : 'Sin verificar en campo'}</div>
+    <div className={`estado ${verificado ? 'verificado' : ''}`}>{verificado ? <Check size={15} /> : <span className="punto" />}{lugar.dato_simulado === true ? 'Ubicación simulada · solo para pruebas' : aproximada ? 'Referencia aproximada · oficina exacta pendiente' : office ? oficinas.length ? `${oficinas.length} oficinas con GPS` : 'Ubicación pendiente' : verificado ? `Verificado en campo · ${lugar.verificado_en}` : 'Sin verificar en campo'}</div>
     {office && (oficinas.length ? <div className="carrera-mapa">{oficinas.map(o => <button key={o.id} className="boton-principal" onClick={() => verOficina?.(o)}>Ver oficina en el mapa · {o.codigo}</button>)}</div>
       : <p className="nota-ficha">Ubicación de la oficina pendiente de levantamiento. {referencias.length ? 'Puedes consultar el módulo de referencia; la oficina exacta aún no tiene GPS registrado.' : 'Esta carrera no tiene un punto en el mapa.'}</p>)}
-    {office && !oficinas.length && referencias.map(r => <button key={r.codigo} className="boton-secundario" onClick={() => verOficina?.(r)}>Ver módulo aproximado · {String(r.edificio)}</button>)}
+    {office && !oficinas.length && referencias.map(r => <button key={r.codigo} className="boton-secundario" onClick={() => verOficina?.(r)}>{etiquetaReferencia(r)} · {String(r.edificio)}</button>)}
     <dl className="datos-ficha">
       <Dato label="Sede" value={lugar.sede_nombre || lugar.sede} />
       <Dato label="Unidad" value={lugar.unidad_nombre} />
