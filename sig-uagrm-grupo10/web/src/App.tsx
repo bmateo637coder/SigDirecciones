@@ -39,7 +39,6 @@ function Contenido({ datos: datosBase, recargar, onDatos }: { datos: Datos; reca
   const [visibles, setVisibles] = useState(iniciales)
   const [categoriasOcultas, setCategoriasOcultas] = useState(() => new Set<string>())
   const [referenciasDocs, setReferenciasDocs] = useState<Elemento[]>([])
-  const [mostrarReferencias, setMostrarReferencias] = useState(true)
   const [errorReferencias, setErrorReferencias] = useState('')
   useEffect(() => {
     const cerrar = (e: PointerEvent | KeyboardEvent) => {
@@ -80,11 +79,11 @@ function Contenido({ datos: datosBase, recargar, onDatos }: { datos: Datos; reca
   const sincronizacion = useSincronizacion(datosBase, onDatos, vista === 'admin')
   const carreras = useMemo(() => carrerasDirectorio(datos, []), [datos])
   const oficinas = useMemo(() => filtrarOficinas(carreras, filtroOficinas.texto, filtroOficinas.facultad, { ...filtroOficinas, ubicacion: filtroOficinas.verificacion }), [carreras, filtroOficinas])
-  const referenciasFiltradas = useMemo(() => !mostrarReferencias || filtroOficinas.verificacion === 'verificada' || filtroOficinas.pisoMin || filtroOficinas.pisoMax || filtroOficinas.contacto ? [] : referencias.filter(f => {
+  const referenciasFiltradas = useMemo(() => filtroOficinas.verificacion === 'verificada' || filtroOficinas.pisoMin || filtroOficinas.pisoMax || filtroOficinas.contacto ? [] : referencias.filter(f => {
     const c = carreras.find(c => c.unidad.id === f.properties.unidad_id)
     const texto = normalizar([c?.unidad.codigo, c?.unidad.nombre, c?.unidad.responsable, c?.facultad?.codigo, c?.facultad?.nombre, f.properties.referencia].join(' '))
-    return (!filtroOficinas.facultad || c?.facultad?.codigo === filtroOficinas.facultad) && (!filtroOficinas.edificio || String(f.properties.edificio_id) === filtroOficinas.edificio) && normalizar(filtroOficinas.texto.trim()).split(/\s+/).every(t => texto.includes(t))
-  }), [referencias, mostrarReferencias, filtroOficinas, carreras])
+    return !categoriasOcultas.has(String(f.properties.categoria || 'sin_categoria')) && (!filtroOficinas.facultad || c?.facultad?.codigo === filtroOficinas.facultad) && (!filtroOficinas.edificio || String(f.properties.edificio_id) === filtroOficinas.edificio) && normalizar(filtroOficinas.texto.trim()).split(/\s+/).every(t => texto.includes(t))
+  }), [referencias, categoriasOcultas, filtroOficinas, carreras])
   const oficinasOcultas = useMemo(() => {
     const permitidas = new Set(oficinas.map(f => f.properties.id))
     return new Set(carreras.flatMap(c => c.ambientes).filter(f => !permitidas.has(f.properties.id)).map(f => f.properties.id))
@@ -95,15 +94,15 @@ function Contenido({ datos: datosBase, recargar, onDatos }: { datos: Datos; reca
   const panelButton = useRef<HTMLButtonElement>(null)
   const sedes = datos.features.filter(f => f.properties.capa === 'sede')
   const presentes = useMemo(() => datos.features.filter(f => f.properties.sede === sede), [datos, sede])
-  const counts = useMemo(() => Object.fromEntries(capas.map(c => [c, presentes.filter(f => f.properties.capa === c).length])) as Record<Capa, number>, [presentes])
+  const counts = useMemo(() => Object.fromEntries(capas.map(c => [c, presentes.filter(f => f.properties.capa === c).length + (c === 'ambiente' ? referencias.filter(f => f.properties.sede === sede).length : 0)])) as Record<Capa, number>, [presentes, referencias, sede])
   const categoriasAmbiente = [...new Set(datos.leyenda.filter(l => l.capa === 'ambiente').map(l => l.categoria))]
   const categorias = useMemo(() => new Set(datos.leyenda.filter(l => l.capa === 'ambiente' && !categoriasOcultas.has(l.categoria)).map(l => l.categoria)), [datos.leyenda, categoriasOcultas])
   const mostradas = useMemo(() => presentes.filter(f => visibles.has(f.properties.capa as Capa) && visibleEnConsulta(f.properties, consulta, resultadoConsulta, clavesConsulta)
     && (f.properties.capa !== 'ambiente' || categorias.has(f.properties.categoria || 'sin_categoria') && !oficinasOcultas.has(f.properties.id))), [presentes, visibles, consulta, resultadoConsulta, clavesConsulta, categorias, oficinasOcultas])
-  const catalogos = datos.leyenda.filter(l => mostradas.some(f => f.properties.capa === l.capa && f.properties.tipo === l.tipo))
   const oficinasDeSede = carreras.flatMap(c => c.ambientes).filter(f => f.properties.sede === sede)
   const oficinasMostradas = oficinas.filter(f => f.properties.sede === sede && categorias.has(f.properties.categoria || 'sin_categoria') && visibleEnConsulta(f.properties, consulta, resultadoConsulta, clavesConsulta))
   const referenciasMostradas = referenciasFiltradas.filter(f => f.properties.sede === sede && visibleEnConsulta(f.properties, consulta, resultadoConsulta, clavesConsulta))
+  const catalogos = datos.leyenda.filter(l => [...mostradas, ...referenciasMostradas].some(f => f.properties.capa === l.capa && f.properties.tipo === l.tipo))
   const mostrarResultados = () => {
     setVisibles(v => new Set([...v, ...resultadoConsulta.resultados.map(f => f.properties.capa as Capa)]))
     const categoriasResultado = new Set(resultadoConsulta.resultados.filter(f => f.properties.capa === 'ambiente').map(f => f.properties.categoria || 'sin_categoria'))
@@ -111,7 +110,6 @@ function Contenido({ datos: datosBase, recargar, onDatos }: { datos: Datos; reca
     if (resultadoConsulta.resultados.some(f => f.properties.capa === 'ambiente' && oficinasOcultas.has(f.properties.id))) setFiltroOficinas({ ...filtroInicial })
     const referenciasResultado = resultadoConsulta.resultados.filter(f => f.properties.referencia_aproximada === true)
     if (referenciasResultado.length) {
-      setMostrarReferencias(true)
       if (referenciasResultado.some(f => !referenciasFiltradas.some(r => r.properties.id === f.properties.id))) setFiltroOficinas({ ...filtroInicial })
     }
   }
@@ -124,10 +122,10 @@ function Contenido({ datos: datosBase, recargar, onDatos }: { datos: Datos; reca
     if (actual.capa !== 'unidad') setVisibles(previous => new Set([...previous, actual.capa as Capa]))
     if (actual.categoria && actual.capa === 'ambiente') setCategoriasOcultas(previous => { const next = new Set(previous); next.delete(actual.categoria!); return next })
     if (actual.capa === 'ambiente' && oficinasOcultas.has(actual.id)) setFiltroOficinas({ ...filtroInicial })
-    if (actual.referencia_aproximada && (!mostrarReferencias || !referenciasFiltradas.some(f => f.properties.id === actual.id))) { setMostrarReferencias(true); setFiltroOficinas({ ...filtroInicial }) }
+    if (actual.referencia_aproximada && !referenciasFiltradas.some(f => f.properties.id === actual.id)) setFiltroOficinas({ ...filtroInicial })
     if (actual.capa !== 'unidad' && !visibleEnConsulta(actual, consulta, resultadoConsulta, clavesConsulta)) { setConsulta(consultaInicial()); setEncuadreConsulta(null) }
     setPanel(false)
-  }, [datos, referencias, referenciasFiltradas, mostrarReferencias, sede, limpiarRuta, oficinasOcultas, consulta, resultadoConsulta, clavesConsulta, proteccion])
+  }, [datos, referencias, referenciasFiltradas, sede, limpiarRuta, oficinasOcultas, consulta, resultadoConsulta, clavesConsulta, proteccion])
   const elegir = (r: Resultado) => {
     const feature = datos.features.find(f => f.properties.capa === r.capa && f.properties.id === r.id)
     const unidad = datos.unidades.find(u => r.capa === 'unidad' && u.id === r.id)
@@ -183,15 +181,13 @@ function Contenido({ datos: datosBase, recargar, onDatos }: { datos: Datos; reca
           activar={() => { setVisibles(v => new Set([...v, 'ambiente'])); setCategoriasOcultas(new Set()) }} directorio={() => { setVista('directorio'); setPanel(false); setSeleccionado(null) }} />
         <div className="separador" />
         <section className="capas"><div className="titulo-seccion"><h2><Layers3 size={18} />Capas del mapa</h2><button className="texto-boton" onClick={() => setVisibles(new Set(visibles.size ? [] : capas))}>{visibles.size ? 'Ocultar todas' : 'Mostrar todas'}</button></div>
-          <p className="consulta-nota texto-suave">Cantidades registradas en esta sede. Los filtros pueden reducir los elementos visibles.</p>
-          <label className="control-capa referencia-control"><input type="checkbox" checked={mostrarReferencias} onChange={e => setMostrarReferencias(e.target.checked)} /><span>Ubicaciones aproximadas de oficinas</span><span className="contador">{referencias.filter(f => f.properties.sede === sede).length}</span></label>
+          <p className="consulta-nota texto-suave">Elementos disponibles en esta sede. Los filtros pueden reducir los elementos visibles.</p>
           {errorReferencias && <p role="alert">{errorReferencias}</p>}
           {capas.map(c => <label className="control-capa" key={c}><input type="checkbox" checked={visibles.has(c)} onChange={() => toggle(c)} /><span>{titulos[c]}</span><span className="contador">{counts[c]}</span></label>)}
           {counts.ambiente > 0 && <details className="categorias"><summary>Categorías de ambientes</summary>{categoriasAmbiente.map(c => <label className="control-capa" key={c}><input type="checkbox" checked={categorias.has(c)} onChange={() => setCategoriasOcultas(previous => { const n = new Set(previous); if (n.has(c)) n.delete(c); else n.add(c); return n })} /><span>{c.replaceAll('_', ' ')}</span></label>)}</details>}
         </section>
         <details className="leyenda" open><summary>Leyenda de esta sede</summary><div className="leyenda-items">
           {resultadoConsulta.activa && [...mostradas, ...referenciasMostradas].some(f => clavesConsulta.has(claveLugar(f.properties))) && <div className="leyenda-item"><span className="consulta-muestra" />Coincidencia de consulta</div>}
-          {visibles.has('ambiente') && referenciasMostradas.length > 0 && <div className="leyenda-item"><span className="muestra-aproximada" />Oficina · ubicación aproximada</div>}
           {consulta.cruce && consulta.mostrarReferencias && resultadoConsulta.referencias.length > 0 && <div className="leyenda-item"><span className="muestra-referencia" />Referencia del cruce entre capas</div>}
           {mostradas.some(f => f.properties.capa === 'sede') && <div className="leyenda-item"><span className="muestra-sede" />Límite de sede</div>}
           {mostradas.some(f => f.properties.capa === 'edificio') && <div className="leyenda-item"><span className="muestra-edificio" />Edificio</div>}

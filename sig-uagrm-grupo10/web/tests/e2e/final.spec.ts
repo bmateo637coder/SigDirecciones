@@ -4,7 +4,7 @@ import type { Datos, Elemento } from '../../src/modelo'
 
 const original = JSON.parse(readFileSync(new URL('../../public/datos/campus.json', import.meta.url), 'utf8')) as Datos
 
-test('mapa final: contador, filtros de oficinas y referencias diferenciadas, sin avisos permanentes', async ({ page }) => {
+test('mapa final: oficinas con marcador y capa comunes, filtros y estado conservado', async ({ page }) => {
   const datos = structuredClone(original)
   const entrada = datos.features.find(f => f.properties.capa === 'punto_interes' && f.geometry.type === 'Point')!
   if (entrada.geometry.type !== 'Point') throw new Error('Falta entrada para fixture')
@@ -24,7 +24,25 @@ test('mapa final: contador, filtros de oficinas y referencias diferenciadas, sin
   await expect(page.getByRole('button', { name: 'Buscar actualización', exact: true })).not.toBeVisible()
   const contador = page.getByLabel('Puntos en el mapa')
   await expect(contador).toContainText('4 puntos en las capas activas')
+  await expect(contador).toContainText('3 oficinas de carrera')
+  await expect(page.locator('.oficina-carrera')).toHaveCount(3)
   await expect(page.locator('.referencia-aproximada')).toHaveCount(1)
+  const estilos = await page.locator('.oficina-carrera').evaluateAll(nodos => nodos.map(n => ['stroke', 'fill', 'stroke-width', 'fill-opacity', 'stroke-dasharray'].map(a => n.getAttribute(a))))
+  expect(estilos[1]).toEqual(estilos[0])
+  expect(estilos[2]).toEqual(estilos[0])
+  expect(estilos[0].slice(2)).toEqual(['3', '0.9', null])
+  const capa = page.getByRole('checkbox', { name: /^Oficinas de carrera y ambientes\b/ })
+  await capa.uncheck()
+  await expect(page.locator('.oficina-carrera')).toHaveCount(0)
+  await expect(contador).toContainText('1 punto en las capas activas')
+  await capa.check()
+  await expect(page.locator('.oficina-carrera')).toHaveCount(3)
+  await page.getByText('Categorías de ambientes', { exact: true }).click()
+  const categoria = page.getByRole('checkbox', { name: 'administrativo', exact: true })
+  await categoria.uncheck()
+  await expect(page.locator('.oficina-carrera')).toHaveCount(0)
+  await categoria.check()
+  await expect(page.locator('.oficina-carrera')).toHaveCount(3)
   await page.getByRole('button', { name: /Ver ficha de Ubicación aproximada/ }).click()
   await expect(page.getByLabel('Ficha del lugar')).toContainText('Ubicación aproximada')
   await expect(page.getByRole('button', { name: 'Cómo llegar', exact: true })).toHaveCount(0)

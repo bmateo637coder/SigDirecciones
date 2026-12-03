@@ -18,6 +18,37 @@ async function abrirMapa(page: Page) {
   await expect(mapa).toBeVisible({ timeout: 25000 })
 }
 
+test('Pages: oficinas con el mismo marcador en Ciudad Universitaria, Campus y Vallecito', async ({ page }) => {
+  test.skip(process.env.SIG_REQUIERE_SUPABASE !== '1', 'Comprueba el inventario compartido real')
+  test.setTimeout(120000)
+  const errores: string[] = []
+  page.on('pageerror', e => errores.push(e.message))
+  await page.setViewportSize({ width: 1440, height: 1000 })
+  await page.goto('/')
+  await abrirMapa(page)
+  await expect(page.getByText('Conectado a Supabase', { exact: true })).toBeVisible()
+  for (const [sede, cantidad] of [['CU', 43], ['CAMPUS', 1], ['VALLECITO', 4]] as const) {
+    await page.getByLabel('Sede universitaria').selectOption(sede)
+    const puntos = page.locator('.oficina-carrera')
+    await expect(puntos).toHaveCount(cantidad)
+    await expect(page.getByLabel('Puntos en el mapa')).toContainText(`${cantidad} ${cantidad === 1 ? 'oficina de carrera' : 'oficinas de carrera'}`)
+    await expect(page.locator('.leyenda-items')).toContainText('Oficina')
+    const estilos = await puntos.evaluateAll(nodos => nodos.map(n => ['stroke', 'fill', 'stroke-width', 'fill-opacity', 'stroke-dasharray'].map(a => n.getAttribute(a))))
+    expect(new Set(estilos.map(e => JSON.stringify(e))).size).toBe(1)
+    expect(estilos[0][0]?.toLowerCase()).toBe('#1f6feb')
+    expect(estilos[0][1]?.toLowerCase()).toBe('#1f6feb')
+    expect(estilos[0].slice(2)).toEqual(['3', '0.9', null])
+    const capa = page.getByRole('checkbox', { name: /^Oficinas de carrera y ambientes\b/ })
+    await expect(capa.locator('..')).toContainText(String(cantidad))
+    await capa.uncheck()
+    await expect(puntos).toHaveCount(0)
+    await capa.check()
+    await expect(puntos).toHaveCount(cantidad)
+    await page.screenshot({ path: `../salidas/web/oficinas-unificadas-${sede}.png`, fullPage: true })
+  }
+  expect(errores).toEqual([])
+})
+
 test('Pages: las 98 carreras tienen mapa y las diez sedes funcionan con las ubicaciones aproximadas', async ({ page }) => {
   test.skip(process.env.SIG_REQUIERE_SUPABASE !== '1', 'Comprueba la asignación a los edificios de MapDir')
   test.setTimeout(240000)
@@ -38,7 +69,7 @@ test('Pages: las 98 carreras tienen mapa y las diez sedes funcionan con las ubic
     await expect(ficha).toContainText('Ubicación aproximada')
     await expect(ficha).toContainText('Ubicación aproximada dentro de')
     await expect(ficha.getByRole('button', { name: 'Cómo llegar' })).toHaveCount(0)
-    await expect(page.getByLabel('Puntos en el mapa')).toContainText(/\d+ aproximadas?/)
+    await expect(page.getByLabel('Puntos en el mapa')).toContainText(/\d+ oficinas? de carrera/)
     await page.getByRole('button', { name: 'Cerrar ficha' }).click()
   }
   const consulta = page.getByLabel('Consultar información de las capas')
@@ -98,7 +129,7 @@ test('Pages: cabeceras, búsqueda, directorio y recursos de instalación bajo CS
     await expect(page.locator('.referencia-aproximada')).not.toHaveCount(0)
     await filtrosOficinas.getByLabel('Verificación de las oficinas').selectOption('verificada')
     await expect(page.locator('.referencia-aproximada')).toHaveCount(0)
-    await expect(page.getByLabel('Puntos en el mapa')).toContainText(/[1-9]\d* oficinas? GPS/)
+    await expect(page.getByLabel('Puntos en el mapa')).toContainText(/[1-9]\d* oficinas? de carrera/)
     await filtrosOficinas.getByRole('button', { name: 'Limpiar filtros de oficinas' }).click()
     await page.screenshot({ path: '../salidas/web/version-final-publicada.png', fullPage: true })
   }

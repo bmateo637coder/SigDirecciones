@@ -32,7 +32,7 @@ function ContadorPuntos({ features, datos }: { features: Elemento[]; datos: Dato
   const visibles = puntos.filter(({ p }) => limites.contains([p[1], p[0]]))
   const oficinas = visibles.filter(({ f }) => esOficinaCarrera(datos, f)).length
   const aproximadas = visibles.filter(({ f }) => f.properties.referencia_aproximada === true).length
-  return <div className="contador-puntos" role="status" aria-label="Puntos en el mapa"><strong>{visibles.length}<span> {visibles.length === 1 ? 'punto' : 'puntos'} en vista</span></strong><small>{oficinas} {oficinas === 1 ? 'oficina' : 'oficinas'} GPS{aproximadas > 0 ? ` · ${aproximadas} ${aproximadas === 1 ? 'aproximada' : 'aproximadas'}` : ''}</small><small>{puntos.length} {puntos.length === 1 ? 'punto' : 'puntos'} en las capas activas</small></div>
+  return <div className="contador-puntos" role="status" aria-label="Puntos en el mapa"><strong>{visibles.length}<span> {visibles.length === 1 ? 'punto' : 'puntos'} en vista</span></strong><small>{oficinas + aproximadas} {oficinas + aproximadas === 1 ? 'oficina de carrera' : 'oficinas de carrera'}</small><small>{puntos.length} {puntos.length === 1 ? 'punto' : 'puntos'} en las capas activas</small></div>
 }
 
 function EncuadrarConsulta({ encuadre }: { encuadre: Props['encuadreConsulta'] }) {
@@ -101,6 +101,7 @@ function estilo(feature?: Feature<Geometry, Lugar>): PathOptions {
   const p = feature?.properties
   if (p?.capa === 'sede') return { className: 'poligono-sede', weight: 2, dashArray: '7 6', fillOpacity: 0.025 }
   if (p?.capa === 'edificio') return { className: 'poligono-edificio', weight: 1.3, fillOpacity: 0.42 }
+  if (feature?.geometry.type === 'Point') return { color: p?.color || 'currentColor', weight: 3, fillOpacity: .9 }
   return { color: p?.color || 'currentColor', weight: p?.capa === 'via' ? 3 : 1.5, fillOpacity: 0.26 }
 }
 
@@ -119,7 +120,7 @@ export default function Mapa({ datos, sede, visibles, categorias, oficinasOculta
     const p = f.properties
     return p.sede === sede && visibles.has(p.capa as Capa) && visibleEnConsulta(p, consulta, resultadoConsulta, clavesConsulta) && (p.capa !== 'ambiente' || categorias.has(p.categoria || 'sin_categoria') && !oficinasOcultas.has(p.id))
   }) }), [datos, sede, visibles, categorias, oficinasOcultas, consulta, resultadoConsulta, clavesConsulta])
-  const aproximadas = referenciasOficinas.filter(f => f.properties.sede === sede && visibles.has('ambiente') && visibleEnConsulta(f.properties, consulta, resultadoConsulta, clavesConsulta))
+  const aproximadas = referenciasOficinas.filter(f => f.properties.sede === sede && visibles.has('ambiente') && categorias.has(f.properties.categoria || 'sin_categoria') && visibleEnConsulta(f.properties, consulta, resultadoConsulta, clavesConsulta))
   const referenciasCruce = consulta.cruce && consulta.mostrarReferencias ? resultadoConsulta.referencias : []
   const puntosContados = [...new Map([...collection.features, ...aproximadas, ...referenciasCruce].map(f => [claveLugar(f.properties), f])).values()]
   // React Leaflet no vuelve a cargar data en GeoJSON. La key debe incluir también
@@ -127,6 +128,12 @@ export default function Mapa({ datos, sede, visibles, categorias, oficinasOculta
   const contenido = useMemo(() => JSON.stringify(collection), [collection])
   const key = `${eligiendo || ''}:${resultadoConsulta.activa}:${[...clavesConsulta].join(',')}:${contenido}`
   const esResultado = (p: Lugar) => resultadoConsulta.activa && clavesConsulta.has(claveLugar(p))
+  const estiloFeature = (f?: Feature<Geometry, Lugar>) => ({ ...estilo(f), ...(f && esResultado(f.properties) ? { color: '#1264b8', weight: 4 } : {}) })
+  const marcador = (f: Feature<Geometry, Lugar>, ll: L.LatLng) => L.circleMarker(ll, {
+    radius: esResultado(f.properties) ? 9 : 7,
+    className: [esResultado(f.properties) ? 'resultado-consulta' : '', esOficinaCarrera(datos, f) || f.properties.referencia_aproximada === true ? 'oficina-carrera' : '', f.properties.referencia_aproximada === true ? 'referencia-aproximada' : ''].filter(Boolean).join(' '),
+    color: esResultado(f.properties) ? '#1264b8' : f.properties.color || 'currentColor', fillOpacity: .9, weight: 3,
+  })
   const enlace = (feature: Feature<Geometry, Lugar>, layer: Layer) => {
     const p = feature.properties
     const label = document.createElement('span')
@@ -157,9 +164,9 @@ export default function Mapa({ datos, sede, visibles, categorias, oficinasOculta
       <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" maxNativeZoom={19} maxZoom={20}
         attribution={`&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">colaboradores de OpenStreetMap</a>${polygon?.properties.capa_complementaria ? ' · Referencias de edificios: OSM / Esri World Imagery' : ''}`}
         eventHandlers={{ tileerror: () => setTilesFallidos(true), loading: () => { setTilesLentos(false); setTilesCargados(false) }, load: () => setTilesCargados(true) }} />
-      <GeoJSON key={key} data={collection} style={f => ({ ...estilo(f), ...(f && esResultado(f.properties) ? { className: 'resultado-consulta', color: '#1264b8', weight: 4 } : {}) })} onEachFeature={enlace}
-        pointToLayer={(f, latlng) => L.circleMarker(latlng, { radius: esResultado(f.properties) ? 9 : 7, className: esResultado(f.properties) ? 'resultado-consulta' : '', color: esResultado(f.properties) ? '#1264b8' : f.properties.color || 'currentColor', fillOpacity: 0.9, weight: 3 })} />
-      <GeoJSON key={`aproximadas:${resultadoConsulta.activa}:${[...clavesConsulta].join(',')}:${JSON.stringify(aproximadas)}`} data={{ type: 'FeatureCollection', features: aproximadas } as FeatureCollection<Geometry, Lugar>} onEachFeature={enlace} pointToLayer={(f, ll) => L.circleMarker(ll, { radius: 8, className: `referencia-aproximada${esResultado(f.properties) ? ' resultado-consulta' : ''}`, color: esResultado(f.properties) ? '#1264b8' : '#b56d17', fillColor: '#fff8ec', fillOpacity: 1, dashArray: '3 3', weight: 3 })} />
+      <GeoJSON key={key} data={collection} style={f => ({ ...estiloFeature(f), ...(f && esResultado(f.properties) ? { className: 'resultado-consulta' } : {}) })} onEachFeature={enlace}
+        pointToLayer={marcador} />
+      <GeoJSON key={`aproximadas:${resultadoConsulta.activa}:${[...clavesConsulta].join(',')}:${JSON.stringify(aproximadas)}`} data={{ type: 'FeatureCollection', features: aproximadas } as FeatureCollection<Geometry, Lugar>} style={estiloFeature} onEachFeature={enlace} pointToLayer={marcador} />
       <GeoJSON key={`referencias:${JSON.stringify(referenciasCruce)}`} data={{ type: 'FeatureCollection', features: referenciasCruce } as FeatureCollection<Geometry, Lugar>} interactive={false} style={{ className: 'referencia-cruce', color: '#a45b18', dashArray: '6 5', weight: 3, fillOpacity: .08 }} pointToLayer={(_, ll) => L.circleMarker(ll, { interactive: false, radius: 11, className: 'referencia-cruce', color: '#a45b18', fillOpacity: .15, weight: 3 })} />
       {selected && [...collection.features, ...aproximadas].includes(selected) && <GeoJSON key={`seleccion:${JSON.stringify(selected)}`} data={selected}
         interactive={false} style={{ className: 'elemento-seleccionado', weight: 4, fillOpacity: 0.15 }}
