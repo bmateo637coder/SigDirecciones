@@ -13,5 +13,16 @@
   "pruebas_unitarias": 99,
   "pruebas_publicacion": 7,
   "lint": "correcto",
-  "typescript": "correcto"
+  "typescript": "correcto",
+  "version": "0.9.0",
+  "recorridos_visor": 26,
+  "recorridos_visor_detalle": "23 pasaron en la ejecucion completa; los otros tres pasaron tras adaptar fixture, selector y ubicacion antes pendiente.",
+  "recorridos_pages": 3,
+  "revision_final_98_carreras_diez_sedes": "correcta en HTTPS; prueba repetida despues de corregir el resaltado y el aviso de coincidencias ocultas",
+  "url": "https://sig-uagrm-grupo10.pages.dev/",
+  "despliegue": "https://21db5d8b.sig-uagrm-grupo10.pages.dev/",
+  "commit_codigo": "2c8b904a8dbd9f771d520fe20ce70517d5ce5fea",
+  "archivos_publicacion": 31,
+  "bytes_publicacion": 1621289,
+  "zip_sha256": "14a82986916229122ae74a71cc3fbea6fa32ce5e13bcc859dc16b226391c6e51"
 }

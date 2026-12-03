@@ -31,3 +31,13 @@ La cartografía complementaria se integra solo en la consulta pública. El edito
 El directorio tiene botón de mapa para cada carrera; sus filtros por sede y estado incluyen las referencias. La búsqueda principal abre directamente el punto de una carrera y también encuentra los edificios complementarios. Las consultas por atributos y relaciones entre capas incluyen las ubicaciones aproximadas; «solo resultados» las dibuja cuando coinciden. Los filtros de verificación, piso y teléfono no inventan datos faltantes.
 
 El contador distingue GPS y aproximadas, respeta filtros, capas y encuadre, y no duplica los resaltados de consulta. La leyenda y las fichas no contienen avisos de simulación. Las fuentes, los métodos y las asignaciones estimadas permanecen accesibles en los datos del proyecto.
+
+## Validación final
+
+Publicación principal: https://sig-uagrm-grupo10.pages.dev/. Despliegue comprobado: https://21db5d8b.sig-uagrm-grupo10.pages.dev/, código `2c8b904a8dbd9f771d520fe20ce70517d5ce5fea`. GitHub usa la raíz compartida y `main`; Pages conserva su proyecto existente y rama de producción `master`.
+
+Pasaron 99 pruebas unitarias, siete del empaquetado, lint, TypeScript y la compilación. Los 26 recorridos del visor quedaron comprobados: 23 pasaron en la ejecución completa y tres se adaptaron al nuevo inventario/selector y pasaron en una ejecución específica. Se comprobó además, mediante SQL de solo lectura, que las 34 geometrías del usuario siguen iguales y las 34 fechas de verificación continúan presentes.
+
+Los tres recorridos HTTPS de Pages pasaron con MapDir real. La prueba de cobertura verificó 98 tarjetas con botón de mapa y diez sedes; abrió diez carreras repartidas entre las facultades y comprobó ficha, contador, ausencia de ruta exacta y consulta de las once referencias de Montero. La inspección visual encontró y corrigió un aviso incorrecto de coincidencias ocultas y un resaltado que no se renovaba; después se repitió esa prueba en el despliegue final y se comprobaron los once puntos azules y la ausencia del aviso. La captura privada queda en `salidas/web/cobertura-98-oficinas.png`.
+
+La evidencia resumida está en [verificacion-cobertura-oficinas.json](verificacion-cobertura-oficinas.json). No se borraron respaldos ni se modificaron originales. No hubo cambios de esquema, seed ni escrituras de oficinas en MapDir.
