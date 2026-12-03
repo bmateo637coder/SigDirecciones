@@ -44,6 +44,12 @@ test('Pages: oficinas con el mismo marcador en Ciudad Universitaria, Campus y Va
     await expect(puntos).toHaveCount(0)
     await capa.check()
     await expect(puntos).toHaveCount(cantidad)
+    const tapados = await puntos.evaluateAll(nodos => nodos.flatMap(n => {
+      const r = n.getBoundingClientRect()
+      const delante = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)
+      return delante?.classList.contains('oficina-carrera') ? [] : [{ oficina: n.getAttribute('aria-label'), delante: delante?.getAttribute('class') }]
+    }))
+    expect(tapados).toEqual([])
     await page.screenshot({ path: `../salidas/web/oficinas-unificadas-${sede}.png`, fullPage: true })
   }
   expect(errores).toEqual([])
