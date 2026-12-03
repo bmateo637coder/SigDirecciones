@@ -1,0 +1,55 @@
+{
+  "fecha": "2026-12-03",
+  "version": "0.8.0",
+  "estado": "publicado_y_verificado",
+  "url_principal": "https://sig-uagrm-grupo10.pages.dev/",
+  "despliegue": "https://026dade6.sig-uagrm-grupo10.pages.dev/",
+  "commit_codigo_publicado": "ed7f51165007eb1271fe8d488ee8bc5a402616e6",
+  "ubicaciones": {
+    "oficinas_confirmadas_por_usuario": 34,
+    "oficinas_marcadas_como_verificadas": 34,
+    "fecha_de_confirmacion_registrada": "2026-12-03",
+    "geometrias_originales_conservadas": true,
+    "vinculos_a_edificios_completados_por_contencion_inequivoca": 30,
+    "puntos_originales_fuera_de_huellas_disponibles_sin_mover": 4,
+    "referencias_aproximadas_interiores": 8,
+    "carreras_sin_edificio_identificable": 56,
+    "oficinas_ficticias_insertadas_en_mapdir": 0,
+    "detalle": "auditoria-ubicaciones-final.json"
+  },
+  "pruebas": {
+    "unitarias": { "archivos": 12, "aprobadas": 96 },
+    "lint": true,
+    "typescript": true,
+    "build_produccion": true,
+    "visor_casos_distintos_aprobados": 26,
+    "visor_ejecucion": "La suite completa aprobó 25 casos. Se corrigió el selector ambiguo del checkbox Edificios en el caso restante; su repetición focalizada aprobó. También aprobaron los recorridos finales de contador/filtros/referencias y selección de una referencia oculta desde el directorio.",
+    "administracion_http_controlada_casos_distintos_aprobados": 11,
+    "administracion_ejecucion": "La suite completa aprobó 10 casos. El restante necesitaba abrir el nuevo menú Datos antes de actualizar; se corrigió el helper de la prueba y su repetición focalizada aprobó, conservando y recalculando cruces ante cambios remotos.",
+    "paquete_publicacion_aprobadas": 6,
+    "pages_https_con_mapdir_real_aprobadas": 2,
+    "pages_comprobaciones": [
+      "Versión 0.8.0 en el enlace principal",
+      "Cabeceras CSP y lectura pública de MapDir sin login",
+      "Contador visible; 34 oficinas GPS y siete referencias aproximadas en CU, más la entrada: 42 puntos activos",
+      "Referencias ocultas al filtrar por verificación; oficinas verificadas reales visibles",
+      "Búsqueda, directorio, consulta de capas, conservación de filtros y refresco real",
+      "Instalación y versión en Opciones, sin barra permanente de avisos",
+      "Cero errores de instalabilidad en Chromium CDP",
+      "Sensores controlados y recarga sin conexión con copia pública y 98 carreras"
+    ],
+    "telefono_fisico_probado": false
+  },
+  "paquete": {
+    "archivos": 30,
+    "bytes_sin_comprimir": 1511849,
+    "zip_sha256": "eac844975e5ebd6505b6a0912e08bdb458493ee20110b3d7beb17f2db0fa5484"
+  },
+  "seguridad": {
+    "escaneo_credenciales_aprobado": true,
+    "migraciones_o_seed_repetidos": false,
+    "originales_modificados": false,
+    "respaldos_eliminados": false,
+    "referencias_aproximadas_se_publican_sin_verificacion": true
+  }
+}
