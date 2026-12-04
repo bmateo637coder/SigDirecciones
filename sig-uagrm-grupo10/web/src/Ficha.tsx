@@ -36,7 +36,9 @@ export default function Ficha({ lugar, cerrar, reenfocar, comoLlegar, oficinas =
     {cartografica && <p className="nota-ficha">Punto validado dentro del edificio y de la sede. La posición exacta del despacho no está comprobada en campo.</p>}
     {office && (oficinas.length ? <div className="carrera-mapa">{oficinas.map(o => <button key={o.id} className="boton-principal" onClick={() => verOficina?.(o)}>Ver oficina en el mapa · {o.codigo}</button>)}</div>
       : <p className="nota-ficha">{referencias.length ? 'Puedes consultar el punto del edificio en el mapa. La posición exacta del despacho aún no tiene comprobación de campo.' : 'Ubicación de la oficina pendiente de levantamiento. Esta carrera no tiene un punto en el mapa.'}</p>)}
-    {office && !oficinas.length && referencias.map(r => <button key={r.codigo} className="boton-secundario" onClick={() => verOficina?.(r)}>{etiquetaReferencia(r)} · {String(r.edificio)}</button>)}
+    {office && referencias.map(r => <button key={r.codigo} className="boton-secundario" onClick={() => verOficina?.(r)}>{etiquetaReferencia(r)} · {String(r.sede)} · {String(r.edificio)}</button>)}
+    {lugar.referencia_adicional_documentada === true && <p className="nota-ficha">Referencia de la fuente institucional. Se conserva también el GPS registrado en otra ubicación; la vigencia de ambas direcciones requiere contraste.</p>}
+    {esUrlSegura(lugar.fuente_oficina) && <a className="contacto" href={lugar.fuente_oficina} target="_blank" rel="noopener noreferrer"><ExternalLink size={17} />Fuente institucional de ubicación</a>}
     <dl className="datos-ficha">
       <Dato label="Sede" value={lugar.sede_nombre || lugar.sede} />
       <Dato label="Unidad" value={lugar.unidad_nombre} />

@@ -22,6 +22,7 @@ const oficina = (id: number, unidad = carrera, verificada = true) => ({
   geojson: { type: 'Point', coordinates: [...coordenadas] },
 })
 async function servidor(page: Page) {
+  await page.route('**/datos/referencias-modulos.json', route => route.fulfill({ json: { features: [] } }))
   const estado = { oficinas: [] as ReturnType<typeof oficina>[], consultas: 0, fallar: false, escrituras: 0, pausarUna: false, liberar: () => {} }
   const jwt = `eyJhbGciOiJIUzI1NiJ9.${Buffer.from(JSON.stringify({ sub: '11111111-1111-4111-8111-111111111111', exp: Math.floor(Date.now() / 1000) + 3600, role: 'authenticated' })).toString('base64url')}.firma_solo_prueba`
   await page.route('https://fase5.supabase.test/**', async route => {
@@ -60,20 +61,20 @@ test('visitante: altas, filtros, movimientos y bajas de otro usuario sin recarga
   page.on('pageerror', e => errores.push(e.message))
   await page.goto('/')
   const filtros = page.getByRole('region', { name: 'Filtrar oficinas en el mapa' })
-  await expect(filtros).toContainText('0 de 0 oficinas GPS', { timeout: 25000 })
+  await expect(filtros).toContainText('0 de 0 ubicaciones visibles', { timeout: 25000 })
   const edificio = page.getByRole('button', { name: /Ver ficha de .*CU-E001$/ })
   await expect(edificio).toBeAttached()
   await page.getByRole('button', { name: 'Acercar' }).click()
   await expect(page.locator('.leaflet-zoom-anim')).toHaveCount(0)
   const encuadre = await edificio.getAttribute('d')
   remoto.oficinas = [oficina(900001), oficina(900002, otra, false)]
-  await expect(filtros).toContainText('2 de 2 oficinas GPS', { timeout: 40000 })
+  await expect(filtros).toContainText('2 de 2 ubicaciones visibles', { timeout: 40000 })
   const marcador = page.getByRole('button', { name: /Ver ficha de .*SOLO-PRUEBA-900001$/ })
   await expect(marcador).toBeAttached()
   expect(await edificio.getAttribute('d')).toBe(encuadre)
   expect(remoto.consultas).toBeGreaterThanOrEqual(2)
   await filtros.getByLabel('Facultad de las oficinas').selectOption('FICCT')
-  await expect(filtros).toContainText('1 de 2 oficinas GPS')
+  await expect(filtros).toContainText('1 de 2 ubicaciones visibles')
   await expect(page.getByRole('button', { name: /Ver ficha de .*SOLO-PRUEBA-900002$/ })).toHaveCount(0)
   await filtros.getByLabel('Buscar oficina').fill('SISTEMAS 777900001')
   await filtros.getByLabel('Verificación de las oficinas').selectOption('verificada')
@@ -81,7 +82,7 @@ test('visitante: altas, filtros, movimientos y bajas de otro usuario sin recarga
   await filtros.getByLabel('Buscar oficina').fill('sin coincidencia xyz')
   await expect(marcador).toHaveCount(0)
   await filtros.getByRole('button', { name: 'Limpiar filtros de oficinas' }).click()
-  await expect(filtros).toContainText('2 de 2 oficinas GPS')
+  await expect(filtros).toContainText('2 de 2 ubicaciones visibles')
   await page.getByLabel('Oficinas de carrera y ambientes', { exact: false }).uncheck()
   await expect(marcador).toHaveCount(0)
   await filtros.getByRole('button', { name: 'Mostrar oficinas' }).click()
@@ -117,7 +118,7 @@ test('visitante: altas, filtros, movimientos y bajas de otro usuario sin recarga
   await expect(page.getByLabel('Carrera o director(a)')).toHaveValue('sistemas')
   await page.getByRole('button', { name: 'Mapa', exact: true }).click()
   await expect(marcador).toHaveCount(0)
-  await expect(filtros).toContainText('0 de 0 oficinas GPS')
+  await expect(filtros).toContainText('0 de 0 ubicaciones visibles')
   await page.setViewportSize({ width: 390, height: 844 })
   await page.getByRole('button', { name: 'Explorar mapa' }).click()
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)

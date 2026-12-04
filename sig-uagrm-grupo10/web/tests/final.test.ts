@@ -96,6 +96,18 @@ describe('oficinas y referencias separadas', () => {
     expect(consultar(copia, { capa: 'ambiente', condiciones: [{ campo: 'metodo_verificacion', operador: 'igual', valor: 'cartografia' }] }).resultados).toHaveLength(1)
     expect(consultar(copia, { capa: 'ambiente', condiciones: [{ campo: 'verificado_en', operador: 'con', valor: '' }] }).resultados).toHaveLength(0)
   })
+  it('conserva una referencia documentada en otra sede sin sustituir el GPS y la retira al registrar esa ubicación', () => {
+    const gps = f('ambiente', 501, { unidad_id: 30, tipo: 'OFICINA', grupo_id: 10, edificio_id: 99 }, 2)
+    const adicional = { ...referencia, properties: { ...referencia.properties, id: -900000, referencia_adicional_documentada: true } }
+    const copia = { ...datos, features: [edificio, gps] }
+    const antes = JSON.stringify(copia)
+    const [r] = referenciasDisponibles(copia, [adicional])
+    expect(r.properties.id).toBe(-900000)
+    expect(JSON.stringify(copia)).toBe(antes)
+    expect(referenciasDisponibles(copia, [referencia])).toHaveLength(0)
+    expect(referenciasDisponibles({ ...copia, features: [...copia.features, { ...gps, geometry: referencia.geometry, properties: { ...gps.properties, id: 502, edificio_id: 10 } }] }, [adicional])).toHaveLength(0)
+    expect(referenciasDisponibles(datos, [adicional, adicional])).toHaveLength(1)
+  })
   it('combina edificio, rango de piso, teléfono y estado sin inventar pisos desconocidos', () => {
     const copia = { ...datos, features: [f('sede', 100, { codigo: 'CU' }), edificio, f('ambiente', 1, { unidad_id: 30, tipo: 'OFICINA', grupo_id: 10, edificio_id: 10, piso: 0, telefono: '123', verificado_en: '2026-12-03' }), f('ambiente', 2, { unidad_id: 30, tipo: 'OFICINA', grupo_id: 10, piso: null })] }
     const carreras = carrerasDirectorio(copia, [])

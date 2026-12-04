@@ -27,7 +27,7 @@ async function servidor(page: Page, conAula = false) {
     let rows: unknown[] = []
     if (tabla === 'unidad') rows = raw.unidades
     else if (tabla === 'v_leyenda') rows = raw.leyenda
-    else if (tabla === 'v_ambiente' && conAula) rows = [{ id: 900001, codigo: 'AULA-SOLO-FIXTURE', nombre: 'Aula de prueba', grupo_id: 10, unidad_id: carrera.id, sede_id: entrada.properties.sede_id, tipo_ambiente_id: raw.tipos.find(t => t.capa === 'ambiente' && t.codigo === 'AULA')!.id, geojson: entrada.geometry }]
+    else if (tabla === 'v_ambiente' && conAula) rows = [{ id: 900001, codigo: 'AULA-SOLO-FIXTURE', nombre: 'Aula de prueba', actualizado_en: '2026-11-29T12:00:00Z', grupo_id: 10, unidad_id: carrera.id, sede_id: entrada.properties.sede_id, tipo_ambiente_id: raw.tipos.find(t => t.capa === 'ambiente' && t.codigo === 'AULA')!.id, geojson: entrada.geometry }]
     else if (tabla.startsWith('tipo_')) rows = raw.tipos.filter(t => `tipo_${t.capa === 'punto_interes' ? 'punto' : t.capa}` === tabla)
     else rows = raw.features.filter(f => f.properties.capa === tabla.replace(/^v_/, '')).map(f => ({ ...f.properties, geojson: f.geometry }))
     const offset = Number(url.searchParams.get('offset') || 0)
@@ -100,6 +100,31 @@ test('no permite salir ni recargar durante un guardado y conserva el borrador an
   await expect(page.getByRole('button', { name: 'Mapa', exact: true })).toBeEnabled()
   await expect(form.getByLabel('Latitud GPS')).toHaveValue(String(entrada.geometry.coordinates[1]))
   await expect(form.locator('.leaflet-marker-draggable')).toHaveCount(1)
+})
+
+test('el editor avanzado conserva el punto movido cuando la base rechaza guardar', async ({ page }) => {
+  const estado = await servidor(page, true)
+  await entrar(page)
+  await page.getByRole('button', { name: 'Datos de carreras', exact: true }).click()
+  await page.getByLabel('Tabla', { exact: true }).selectOption('ambiente')
+  await page.getByLabel('Registro', { exact: true }).selectOption('900001')
+  const coordenadas = page.locator('.mapa-editor + p')
+  const antes = await coordenadas.textContent()
+  const mapa = page.locator('.mapa-editor')
+  const caja = (await mapa.boundingBox())!
+  if (entrada.geometry.type !== 'Point') throw new Error('Falta entrada fixture')
+  const sede = raw.features.find(f => f.properties.capa === 'sede' && f.properties.id === entrada.properties.sede_id)!
+  if (sede.geometry.type !== 'Polygon' && sede.geometry.type !== 'MultiPolygon') throw new Error('Falta polígono fixture')
+  const anillo = sede.geometry.type === 'Polygon' ? sede.geometry.coordinates[0] : sede.geometry.coordinates[0][0]
+  const lon = anillo.reduce((s, p) => s + p[0], 0) / anillo.length
+  const lat = anillo.reduce((s, p) => s + p[1], 0) / anillo.length
+  await mapa.click({ position: { x: caja.width / 2 + Math.sign(lon - entrada.geometry.coordinates[0]) * 12, y: caja.height / 2 - Math.sign(lat - entrada.geometry.coordinates[1]) * 12 } })
+  await expect(coordenadas).not.toHaveText(antes!)
+  const propuesta = await coordenadas.textContent()
+  await page.getByRole('button', { name: 'Guardar cambios', exact: true }).click()
+  await expect(page.getByRole('alert')).toContainText('Rechazo controlado')
+  await expect(coordenadas).toHaveText(propuesta!)
+  expect(estado.escrituras).toBe(1)
 })
 
 test('una búsqueda agotada ofrece reintento y descarta la respuesta tardía', async ({ page }) => {

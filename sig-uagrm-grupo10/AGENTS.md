@@ -1,5 +1,9 @@
 # Instrucciones del proyecto
 
+La evidencia y el alcance de la revisión vigente se documentan en `plan/revision-campus-y-sistema.md`. La búsqueda adicional de carreras se habilita solo en el buscador principal del mapa; conservar el contrato de selección de extremos de rutas.
+
+Revisión 0.10.0: el usuario confirmó de nuevo que los GPS de Psicología y Turismo en CU son sus oficinas actuales. Las menciones documentales a M145/M151 quedan registradas en `plan/campus-fuentes.json`; no agregar esos puntos a producción. La capa pública conserva sus 64 referencias originales. Los ejemplos de dos sedes están exclusivamente en fixtures. Se corrigieron filtros dependientes al cambiar sede, botones del directorio, metadatos de búsqueda, consultas locales al perder red, progreso al cancelar refresco y conservación del punto ante un guardado fallido. La auditoría SQL `scripts/auditar_sedes_oficinas.py` es de solo lectura y guarda sus instantáneas en salidas/.
+
 Entrega 0.9.2: «Verificación cartográfica» indica únicamente que el punto está dentro del edificio y de la sede. Los dos indicadores interiores se recalculan en `referenciasDisponibles` a partir de las geometrías vigentes; nunca confiar en indicadores heredados del JSON. `verificado_en` continúa reservado a comprobación de campo. No convertir una revisión cartográfica en prueba de existencia o posición exacta del despacho. Los filtros de oficinas, directorio y consultas distinguen ambos métodos. Mantener la aclaración visible en la ficha y la procedencia en los datos.
 
 Entrega 0.9.1: las oficinas registradas y las referencias interiores usan el mismo marcador azul y el control común «Oficinas de carrera y ambientes». El contador suma ambas; capas, categorías y filtros actúan sobre ambas. Esto solo unifica la presentación: conservar la procedencia y el estado de verificación en la ficha y los datos; no modificar coordenadas ni escribir referencias en MapDir.

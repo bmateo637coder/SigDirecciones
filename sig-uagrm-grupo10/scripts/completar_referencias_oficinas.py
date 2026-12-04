@@ -27,7 +27,8 @@ def generar():
     fuentes = json.loads((BASE / 'plan/cartografia-complementaria.json').read_text(encoding='utf8'))
     archivo = BASE / 'web/public/datos/referencias-modulos.json'
     anteriores = json.loads(archivo.read_text(encoding='utf8'))
-    originales = {f['properties']['unidad_codigo']: f for f in anteriores['features'] if not f['properties'].get('dato_simulado') and not f['properties'].get('asignacion_estimada')}
+    adicionales = [f for f in anteriores['features'] if f['properties'].get('referencia_adicional_documentada')]
+    originales = {f['properties']['unidad_codigo']: f for f in anteriores['features'] if not f['properties'].get('referencia_adicional_documentada') and not f['properties'].get('dato_simulado') and not f['properties'].get('asignacion_estimada')}
     ocupadas = {a['unidad_id'] for a in oficinas}
     complementarias = []
     por_facultad = {}
@@ -112,6 +113,13 @@ def generar():
             # Se conserva la procedencia técnica; la interfaz usa "aproximada".
             props.pop('dato_simulado', None)
             referencias.append({'type':'Feature','geometry':mapping(punto),'properties':props})
+    # Las referencias de otra sede no sustituyen el GPS aportado por el equipo.
+    for f in adicionales:
+        e = por_edificio[f['properties']['edificio']]
+        punto = shape(f['geometry'])
+        if not shape(e['geometry']).contains(punto) or not por_sede[e['sede_id']].covers(punto):
+            raise ValueError('Referencia adicional fuera de edificio/sede: ' + f['properties']['codigo'])
+        referencias.append(f)
     if len(ocupadas | {f['properties']['unidad_id'] for f in referencias}) != len(unidades):
         raise ValueError('El inventario no cubre todas las carreras.')
     resultado = {'type':'FeatureCollection','origen':'Ubicaciones aproximadas de oficinas y cartografía complementaria de facultades',

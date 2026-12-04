@@ -130,7 +130,8 @@ function Contenido({ datos: datosBase, recargar, onDatos }: { datos: Datos; reca
   const elegir = (r: Resultado) => {
     const feature = datos.features.find(f => f.properties.capa === r.capa && f.properties.id === r.id)
     const unidad = datos.unidades.find(u => r.capa === 'unidad' && u.id === r.id)
-    const lugar = feature?.properties || referencias.find(f => f.properties.unidad_id === unidad?.id)?.properties || unidad
+    const conGPS = carreras.some(c => c.unidad.id === unidad?.id && c.ambientes.length > 0)
+    const lugar = feature?.properties || (conGPS ? unidad : referencias.find(f => f.properties.unidad_id === unidad?.id)?.properties || unidad)
     if (lugar) { seleccionar(lugar); setAnuncio(`Seleccionado: ${r.texto_resultado}`) }
     else setAnuncio('El resultado cambió desde la última carga. Actualiza los datos para abrir su ficha.')
   }
@@ -170,8 +171,8 @@ function Contenido({ datos: datosBase, recargar, onDatos }: { datos: Datos; reca
       <aside key={panelTipo} className={`panel-explorar ${panel ? 'abierto' : ''}`} id="panel-capas" aria-label={panelTipo === 'rutas' ? 'Planificar recorrido' : 'Explorar el mapa'}>
         {panelTipo === 'apuntar' && vista === 'mapa' ? <Suspense fallback={<p>Cargando sensores…</p>}><Apuntar datos={datos} ver={seleccionar} cambiar={setMirada} /></Suspense> : panelTipo === 'rutas' ? <Suspense fallback={<p role="status">Preparando rutas…</p>}><Rutas datos={datos} control={rutas} elegirMapa={elegirMapa} ubicar={e => { if (e.sede) setSede(e.sede) }} verPunto={seleccionar} /></Suspense> : <>
         <div className="panel-intro"><span className="eyebrow">Universidad Autónoma Gabriel René Moreno</span><h1>Encuentra tu lugar<br />en la UAGRM<span>.</span></h1><p>Explora las sedes y conoce sus espacios.</p></div>
-        <Buscador datos={datos} elegir={elegir} ubicaciones={referencias.map(f => f.properties)} />
-        <div className="selector-sede"><label htmlFor="sede">Sede universitaria</label><div className="select-wrap"><MapPin size={18} /><select id="sede" value={sede} onChange={e => { limpiarRuta(); setSede(e.target.value); setSeleccionado(null); setEncuadreConsulta(null); setAnuncio(`Sede seleccionada: ${e.target.selectedOptions[0].text}`) }}>{sedes.map(s => <option key={s.properties.codigo} value={s.properties.codigo}>{s.properties.nombre}</option>)}</select><ChevronDown size={17} /></div></div>
+        <Buscador datos={datos} elegir={elegir} incluirCarreras ubicaciones={[...carreras.flatMap(c => c.ambientes), ...referencias].map(f => f.properties)} />
+        <div className="selector-sede"><label htmlFor="sede">Sede universitaria</label><div className="select-wrap"><MapPin size={18} /><select id="sede" value={sede} onChange={e => { limpiarRuta(); setSede(e.target.value); setFiltroOficinas(f => ({ ...f, edificio: '' })); setSeleccionado(null); setEncuadreConsulta(null); setAnuncio(`Sede seleccionada: ${e.target.selectedOptions[0].text}`) }}>{sedes.map(s => <option key={s.properties.codigo} value={s.properties.codigo}>{s.properties.nombre}</option>)}</select><ChevronDown size={17} /></div></div>
         <ConsultaCapas datos={datosConsulta} sede={sede} consulta={consulta} resultado={resultadoConsulta} cambiar={cambiarConsulta} ver={seleccionar}
           cantidadVisible={[...mostradas, ...(visibles.has('ambiente') ? referenciasMostradas : [])].filter(f => clavesConsulta.has(claveLugar(f.properties))).length} mostrar={mostrarResultados}
           encuadrar={() => { setSeleccionado(null); mostrarResultados(); setEncuadreConsulta({ features: resultadoConsulta.resultados }); setPanel(false) }} />

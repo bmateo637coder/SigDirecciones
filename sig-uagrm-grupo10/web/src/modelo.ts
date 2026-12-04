@@ -57,7 +57,7 @@ export function preparar(datos: Datos): Datos {
 }
 
 // La copia local respeta búsqueda sin tildes y devuelve unidades sin coordenada.
-// Con Supabase se llama siempre a buscar(texto); no se simula su respuesta.
+// Con conexión, Supabase consulta buscar(texto); los errores siguen siendo explícitos.
 export function buscarLocal(datos: Datos, query: string): Resultado[] {
   const q = normalizar(query.trim()).slice(0, 200)
   if (!q) return []
@@ -76,6 +76,11 @@ export function buscarLocal(datos: Datos, query: string): Resultado[] {
       edificio: texto(p.edificio) || null, sede: p.sede || null, lon: point?.[0] ?? null, lat: point?.[1] ?? null,
       relevancia: normalizar(p.codigo) === q ? 100 : normalizar(name) === q ? 95 : normalizar(name).startsWith(q) ? 80 : 50 }]
   }).sort((a, b) => b.relevancia - a.relevancia || a.texto_resultado.localeCompare(b.texto_resultado, 'es')).slice(0, 100)
+}
+
+// La búsqueda del mapa también permite abrir la ficha de una carrera con GPS.
+export function buscarCarreras(datos: Datos, query: string): Resultado[] {
+  return buscarLocal({ ...datos, features: [], unidades: datos.unidades.filter(u => u.tipo === 'carrera') }, query)
 }
 
 export function esUrlSegura(value: unknown): value is string {

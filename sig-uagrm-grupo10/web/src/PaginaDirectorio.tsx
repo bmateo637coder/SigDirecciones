@@ -22,7 +22,7 @@ export default function PaginaDirectorio({ datos, verMapa, referenciasModulos = 
   const carreras = useMemo(() => carrerasDirectorio(datos, referencias), [datos, referencias])
   const carrerasConReferencia = useMemo(() => carreras.map(c => ({ ...c, ambientes: [...c.ambientes, ...referenciasModulos.filter(f => f.properties.unidad_id === c.unidad.id)] })), [carreras, referenciasModulos])
   const idsFiltradas = new Set(filtrarCarreras(carrerasConReferencia, query, facultad, { sede, ubicacion, contacto }).map(c => c.unidad.id))
-  const filtradas = carreras.filter(c => idsFiltradas.has(c.unidad.id))
+  const filtradas = carrerasConReferencia.filter(c => idsFiltradas.has(c.unidad.id))
   const sedes = datos.features.filter(f => f.properties.capa === 'sede')
   const facultades = datos.unidades.filter(u => u.tipo === 'facultad').sort((a, b) => texto(a.nombre).localeCompare(texto(b.nombre), 'es'))
   return <main className="pagina-directorio" aria-label="Directorio de direcciones de carrera">
@@ -39,8 +39,7 @@ export default function PaginaDirectorio({ datos, verMapa, referenciasModulos = 
       <dl><div><dt>Director(a) / responsable</dt><dd>{texto(c.unidad.responsable) || 'Sin responsable registrado'}</dd></div><div><dt>Cargo</dt><dd>{texto(c.unidad.cargo_responsable) || 'Sin cargo registrado'}</dd></div><div><dt>Referencia documental</dt><dd><MapPin size={15} />{c.referencia?.ubicacion || 'Sin referencia disponible'}</dd></div></dl>
       {c.referencia?.pendiente && <p className="pendiente-directorio">Dato marcado como pendiente en la fuente</p>}
       {texto(c.unidad.correo) && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(texto(c.unidad.correo)) && <a className="contacto" href={`mailto:${c.unidad.correo}`}><Mail size={16} />{texto(c.unidad.correo)}</a>}
-      {c.ambientes.length ? <div className="carrera-mapa">{ambientesVisibles(c, { sede, ubicacion }).map(a => <button className="boton-principal" key={a.properties.codigo} onClick={() => verMapa(a.properties)}><MapPin size={17} />Ver en el mapa · {a.properties.codigo}</button>)}</div> : !referenciasModulos.some(f => f.properties.unidad_id === c.unidad.id) && <p className="carrera-sin-punto">Ubicación de oficina pendiente de levantamiento</p>}
-      {!c.ambientes.length && referenciasModulos.filter(f => f.properties.unidad_id === c.unidad.id).map(f => <button key={f.properties.codigo} className="boton-secundario" onClick={() => verMapa(f.properties)}>{etiquetaReferencia(f.properties)} · {String(f.properties.edificio)}</button>)}
+      {c.ambientes.length ? <div className="carrera-mapa">{ambientesVisibles(c, { sede, ubicacion }).map(a => <button className={a.properties.referencia_aproximada ? 'boton-secundario' : 'boton-principal'} key={a.properties.codigo} onClick={() => verMapa(a.properties)}><MapPin size={17} />{a.properties.referencia_aproximada ? etiquetaReferencia(a.properties) : 'Ver en el mapa'} · {String(a.properties.sede)} · {String(a.properties.referencia_aproximada ? a.properties.edificio || a.properties.codigo : a.properties.codigo)}</button>)}</div> : <p className="carrera-sin-punto">Ubicación de oficina pendiente de levantamiento</p>}
     </article>)}</div>
   </main>
 }

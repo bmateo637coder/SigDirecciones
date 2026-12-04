@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Search, X, ChevronRight, Building2, MapPin } from 'lucide-react'
 import { buscar } from './datos'
-import type { Datos, Lugar, Resultado } from './modelo'
+import { buscarCarreras, type Datos, type Lugar, type Resultado } from './modelo'
 
-export default function Buscador({ datos, elegir, ubicaciones = [], id = 'buscar', label = '¿Dónde queda…?' }: { datos: Datos; elegir: (r: Resultado) => void; ubicaciones?: Lugar[]; id?: string; label?: string }) {
+export default function Buscador({ datos, elegir, ubicaciones = [], incluirCarreras = false, id = 'buscar', label = '¿Dónde queda…?' }: { datos: Datos; elegir: (r: Resultado) => void; ubicaciones?: Lugar[]; incluirCarreras?: boolean; id?: string; label?: string }) {
   const [query, setQuery] = useState('')
   const [results, setResults] = useState<Resultado[]>([])
   const [estado, setEstado] = useState('')
@@ -29,14 +29,16 @@ export default function Buscador({ datos, elegir, ubicaciones = [], id = 'buscar
         setEstado('La búsqueda tardó demasiado. Revisa tu conexión y vuelve a intentar.')
       }, 20000)
       buscar(datos, query, controller.signal).then(rows => {
-        if (seq.current === requestId && !controller.signal.aborted) { setOrigen({ datos, query }); setResults(rows); setEstado(rows.length ? '' : 'No se encontraron resultados. Prueba con el código o el nombre.') }
+        const resultados = incluirCarreras ? [...new Map([...rows, ...buscarCarreras(datos, query)].map(r => [`${r.capa}:${r.id}`, r])).values()].sort((a, b) => b.relevancia - a.relevancia).slice(0, 100) : rows
+        if (seq.current === requestId && !controller.signal.aborted) { setOrigen({ datos, query }); setResults(resultados); setEstado(resultados.length ? '' : 'No se encontraron resultados. Prueba con el código o el nombre.') }
       }).catch(() => {
         if (!controller.signal.aborted && seq.current === requestId) { setResults([]); setFallo(true); setEstado('No se pudo completar la búsqueda. Vuelve a intentar.') }
       }).finally(() => { clearTimeout(limite); if (!controller.signal.aborted && seq.current === requestId) setBusy(false) })
     }, 300)
     return () => { controller.abort(); clearTimeout(timer); clearTimeout(limite) }
-  }, [datos, query, revision])
+  }, [datos, query, revision, incluirCarreras])
   const seleccionar = (r: Resultado) => { elegir(r); setOpen(false) }
+  const sedesResultado = (r: Resultado) => r.capa === 'unidad' ? [...new Set([r.sede, ...ubicaciones.filter(u => u.unidad_id === r.id).map(u => u.sede)].filter(Boolean))].join(' / ') || 'Ubicación pendiente' : r.sede || r.tipo
   return <div className="buscador">
     <label htmlFor={id}>{label}</label>
     <div className="campo-busqueda"><Search size={20} aria-hidden="true" /><input ref={input} id={id} type="search" autoComplete="off" maxLength={200}
@@ -62,7 +64,7 @@ export default function Buscador({ datos, elegir, ubicaciones = [], id = 'buscar
         }
       }}>
         <span className="resultado-icono">{r.capa === 'edificio' ? <Building2 size={19} /> : <MapPin size={19} />}</span>
-        <span><strong>{r.texto_resultado}</strong><small>{r.codigo} · {r.sede || ubicaciones.find(u => r.capa === 'unidad' && u.unidad_id === r.id)?.sede || (r.capa === 'unidad' ? 'Ubicación pendiente' : r.tipo)}</small></span><ChevronRight size={17} aria-hidden="true" />
+        <span><strong>{r.texto_resultado}</strong><small>{r.codigo} · {sedesResultado(r)}</small></span><ChevronRight size={17} aria-hidden="true" />
       </button>)}
       <button className="cerrar-resultados" onClick={() => setOpen(false)}>Cerrar resultados</button>
     </div>}

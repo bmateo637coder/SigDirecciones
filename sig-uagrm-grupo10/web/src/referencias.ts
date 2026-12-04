@@ -29,13 +29,19 @@ export function conCartografiaComplementaria(datos: Datos, capas: Elemento[]): D
 export function referenciasDisponibles(datos: Datos, referencias: Elemento[]): Elemento[] {
   const catalogo = datos.leyenda.find(l => l.capa === 'ambiente' && l.tipo === 'OFICINA')
   const registradas = new Set(datos.features.filter(f => f.properties.capa === 'ambiente' && f.properties.tipo === 'OFICINA' && f.properties.grupo_id === 10).map(f => f.properties.unidad_id))
+  const ids = new Set<number>()
   return referencias.flatMap(f => {
     const codigo = typeof f.properties.unidad_codigo === 'string' ? f.properties.unidad_codigo : f.properties.codigo.replace(/^REF-/, '')
     const u = datos.unidades.find(u => u.codigo === codigo && u.tipo === 'carrera')
     const edificio = datos.features.find(e => e.properties.capa === 'edificio' && (f.properties.edificio ? e.properties.codigo === f.properties.edificio : e.properties.id === f.properties.edificio_id))
-    if (!u || registradas.has(u.id) || !edificio || f.geometry.type !== 'Point' || !dentroSede(f.geometry.coordinates as [number, number], edificio)) return []
+    const adicional = f.properties.referencia_adicional_documentada === true
+    if (!u || !edificio || f.geometry.type !== 'Point' || !dentroSede(f.geometry.coordinates as [number, number], edificio)) return []
+    if (registradas.has(u.id) && (!adicional || datos.features.some(a => a.properties.capa === 'ambiente' && a.properties.tipo === 'OFICINA' && a.properties.grupo_id === 10 && a.properties.unidad_id === u.id && (a.properties.edificio_id === edificio.properties.id || a.geometry.type === 'Point' && dentroSede(a.geometry.coordinates as [number, number], edificio))))) return []
+    const id = adicional ? f.properties.id : -u.id
+    if (!Number.isSafeInteger(id) || id >= 0 || ids.has(id)) return []
+    ids.add(id)
     const sede = datos.features.find(s => s.properties.capa === 'sede' && s.properties.id === edificio.properties.sede_id)
     const interiorSede = Boolean(sede && dentroSede(f.geometry.coordinates as [number, number], sede))
-    return [{ ...f, properties: { ...f.properties, id: -u.id, unidad_id: u.id, edificio_id: edificio.properties.id, sede_id: edificio.properties.sede_id, nombre: u.nombre, unidad_nombre: u.nombre, sede: edificio.properties.sede, sede_nombre: edificio.properties.sede_nombre, edificio: edificio.properties.codigo, edificio_nombre: edificio.properties.nombre, responsable: u.responsable, color: catalogo?.color ?? f.properties.color, categoria: catalogo?.categoria ?? f.properties.categoria, icono: catalogo?.icono ?? f.properties.icono, tipo_nombre: catalogo?.nombre ?? f.properties.tipo_nombre, interior_edificio_validado: true, interior_sede_validado: interiorSede, referencia_aproximada: true, verificado_en: null } }]
+    return [{ ...f, properties: { ...f.properties, id, unidad_id: u.id, edificio_id: edificio.properties.id, sede_id: edificio.properties.sede_id, nombre: u.nombre, unidad_nombre: u.nombre, sede: edificio.properties.sede, sede_nombre: edificio.properties.sede_nombre, edificio: edificio.properties.codigo, edificio_nombre: edificio.properties.nombre, responsable: u.responsable, color: catalogo?.color ?? f.properties.color, categoria: catalogo?.categoria ?? f.properties.categoria, icono: catalogo?.icono ?? f.properties.icono, tipo_nombre: catalogo?.nombre ?? f.properties.tipo_nombre, interior_edificio_validado: true, interior_sede_validado: interiorSede, referencia_aproximada: true, verificado_en: null } }]
   })
 }

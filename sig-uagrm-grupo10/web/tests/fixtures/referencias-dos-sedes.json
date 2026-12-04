@@ -1,0 +1,71 @@
+{
+  "uso": "Solo fixtures de prueba; no publicar como oficinas actuales. El usuario confirmó sus GPS de Ciudad Universitaria.",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.19050386479697,
+          -17.778770700000003
+        ]
+      },
+      "properties": {
+        "id": -900000,
+        "codigo": "REF-FH-PSI-CAMPUS",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Psicología",
+        "unidad_id": 227,
+        "unidad_codigo": "FH-PSI",
+        "sede_id": 4,
+        "edificio_id": 315,
+        "edificio": "M145",
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "referencia_adicional_documentada": true,
+        "asignacion_estimada": false,
+        "fuente_oficina": "https://www.uagrm.edu.bo/carreras/fh-cps",
+        "fuente_pendiente": true,
+        "modulo_documental": "M145",
+        "conflicto_ubicacion": "El GPS registrado por el usuario esta en Ciudad Universitaria, dentro de M254; se conserva sin cambios. La pagina oficial tambien menciona Av. Busch; se requiere contrastar la ubicacion vigente del despacho.",
+        "procedencia_oficina": "Referencia documental adicional del modulo; despacho exacto y vigencia pendientes de contraste.",
+        "referencia": "Referencia documental de M145. El GPS registrado por el usuario esta en Ciudad Universitaria, dentro de M254; se conserva sin cambios. La pagina oficial tambien menciona Av. Busch; se requiere contrastar la ubicacion vigente del despacho."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1914889245956,
+          -17.77781345
+        ]
+      },
+      "properties": {
+        "id": -900001,
+        "codigo": "REF-FH-TUR-CAMPUS",
+        "capa": "ambiente",
+        "tipo": "OFICINA",
+        "grupo_id": 10,
+        "nombre": "Gestión del Turismo",
+        "unidad_id": 225,
+        "unidad_codigo": "FH-TUR",
+        "sede_id": 4,
+        "edificio_id": 332,
+        "edificio": "M151",
+        "referencia_aproximada": true,
+        "verificado_en": null,
+        "referencia_adicional_documentada": true,
+        "asignacion_estimada": false,
+        "fuente_oficina": "https://www.uagrm.edu.bo/carreras/fh-cgt",
+        "fuente_pendiente": true,
+        "modulo_documental": "M151",
+        "conflicto_ubicacion": "El texto institucional dice Ciudad Universitaria y su mapa incrustado apunta a M254, mientras M151 pertenece geometricamente a Campus. El GPS registrado por el usuario esta en M262 de Ciudad Universitaria y se conserva. No se afirma que existan dos oficinas actuales.",
+        "procedencia_oficina": "Referencia documental adicional del modulo; despacho exacto y vigencia pendientes de contraste.",
+        "referencia": "Referencia documental de M151. El texto institucional dice Ciudad Universitaria y su mapa incrustado apunta a M254, mientras M151 pertenece geometricamente a Campus. El GPS registrado por el usuario esta en M262 de Ciudad Universitaria y se conserva. No se afirma que existan dos oficinas actuales."
+      }
+    }
+  ]
+}

@@ -1,11 +1,38 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { readFileSync } from 'node:fs'
-import type { Datos } from '../src/modelo'
+import type { Datos, Elemento } from '../src/modelo'
+import { preparar } from '../src/modelo'
+import type { SolicitudRuta, RutaCalculada } from '../src/rutas'
 
 const raw = JSON.parse(readFileSync(new URL('../public/datos/campus.json', import.meta.url), 'utf8')) as Datos
 afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); vi.resetModules() })
 
 describe('adaptador de datos', () => {
+  it('calcula una ruta contrastada con PostGIS al perder red sin recargar la aplicación', async () => {
+    vi.stubEnv('VITE_SUPABASE_URL', 'https://prueba.supabase.co'); vi.stubEnv('VITE_SUPABASE_ANON_KEY', 'sb_publishable_prueba')
+    vi.stubGlobal('navigator', { onLine: false })
+    const fetcher = vi.fn(); vi.stubGlobal('fetch', fetcher)
+    const fixture = JSON.parse(readFileSync(new URL('./fixtures/rutas-postgis.json', import.meta.url), 'utf8')) as { casos: (SolicitudRuta & { extra_features: Elemento[]; resultado?: RutaCalculada })[] }
+    const caso = fixture.casos.find(c => c.resultado && !c.soloAccesible && !c.extra_features.length)!
+    const { calcularRuta } = await import('../src/datos')
+    const resultado = await calcularRuta(preparar({ ...raw, meta: { ...raw.meta, origen: 'Supabase' } }), caso)
+    expect(resultado.longitud_m).toBeCloseTo(caso.resultado!.longitud_m, 3)
+    expect(resultado.geojson.type).toBe('LineString')
+    expect(fetcher).not.toHaveBeenCalled()
+  })
+  it('busca y consulta proximidad con los datos ya cargados al perder internet, sin llamar RPC', async () => {
+    vi.stubEnv('VITE_SUPABASE_URL', 'https://prueba.supabase.co'); vi.stubEnv('VITE_SUPABASE_ANON_KEY', 'sb_publishable_prueba')
+    vi.stubGlobal('navigator', { onLine: false })
+    const fetcher = vi.fn(); vi.stubGlobal('fetch', fetcher)
+    const { buscar, consultarDireccion } = await import('../src/datos')
+    const datos = preparar({ ...raw, meta: { ...raw.meta, origen: 'Supabase' } })
+    expect((await buscar(datos, 'FICCT-SIS')).some(r => r.codigo === 'FICCT-SIS')).toBe(true)
+    const entrada = datos.features.find(f => f.properties.capa === 'punto_interes')!
+    if (entrada.geometry.type !== 'Point') throw new Error('Falta punto de referencia')
+    const cercanos = await consultarDireccion(datos, { lon: entrada.geometry.coordinates[0], lat: entrada.geometry.coordinates[1], precision: 5 }, null)
+    expect(cercanos.some(r => r.codigo === entrada.properties.codigo)).toBe(true)
+    expect(fetcher).not.toHaveBeenCalled()
+  })
   it('abre la copia incluida aunque el navegador bloquee Cache Storage', async () => {
     vi.stubEnv('VITE_SUPABASE_URL', 'https://prueba.supabase.co'); vi.stubEnv('VITE_SUPABASE_ANON_KEY', 'sb_publishable_prueba')
     vi.stubGlobal('caches', { open: async () => { throw new DOMException('Acceso bloqueado', 'SecurityError') } })

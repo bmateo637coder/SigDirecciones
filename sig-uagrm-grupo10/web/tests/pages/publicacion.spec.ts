@@ -31,7 +31,7 @@ test('Pages: oficinas con el mismo marcador en Ciudad Universitaria, Campus y Va
     await page.getByLabel('Sede universitaria').selectOption(sede)
     const puntos = page.locator('.oficina-carrera')
     await expect(puntos).toHaveCount(cantidad)
-    await expect(page.getByLabel('Puntos en el mapa')).toContainText(`${cantidad} ${cantidad === 1 ? 'oficina de carrera' : 'oficinas de carrera'}`)
+    await expect(page.getByLabel('Puntos en el mapa')).toContainText(`${cantidad} ${cantidad === 1 ? 'ubicación de carrera' : 'ubicaciones de carrera'}`)
     await expect(page.locator('.leyenda-items')).toContainText('Oficina')
     const estilos = await puntos.evaluateAll(nodos => nodos.map(n => ['stroke', 'fill', 'stroke-width', 'fill-opacity', 'stroke-dasharray'].map(a => n.getAttribute(a))))
     expect(new Set(estilos.map(e => JSON.stringify(e))).size).toBe(1)
@@ -88,7 +88,7 @@ test('Pages: las 98 carreras tienen mapa y verificación de campo o cartográfic
     await expect(ficha.locator('.estado')).not.toContainText('Verificado en campo')
     if (codigo === 'FCA-BIO') await page.screenshot({ path: '../salidas/web/verificacion-cartografica-vallecito.png', fullPage: true })
     await expect(ficha.getByRole('button', { name: 'Cómo llegar' })).toHaveCount(0)
-    await expect(page.getByLabel('Puntos en el mapa')).toContainText(/\d+ oficinas? de carrera/)
+    await expect(page.getByLabel('Puntos en el mapa')).toContainText(/\d+ ubicaci(?:ón|ones) de carrera/)
     await page.getByRole('button', { name: 'Cerrar ficha' }).click()
   }
   const consulta = page.getByLabel('Consultar información de las capas')
@@ -148,7 +148,7 @@ test('Pages: cabeceras, búsqueda, directorio y recursos de instalación bajo CS
     await expect(page.locator('.referencia-aproximada')).not.toHaveCount(0)
     await filtrosOficinas.getByLabel('Verificación de las oficinas').selectOption('verificada')
     await expect(page.locator('.referencia-aproximada')).toHaveCount(0)
-    await expect(page.getByLabel('Puntos en el mapa')).toContainText(/[1-9]\d* oficinas? de carrera/)
+    await expect(page.getByLabel('Puntos en el mapa')).toContainText(/[1-9]\d* ubicaci(?:ón|ones) de carrera/)
     await filtrosOficinas.getByRole('button', { name: 'Limpiar filtros de oficinas' }).click()
     await page.screenshot({ path: '../salidas/web/version-final-publicada.png', fullPage: true })
   }

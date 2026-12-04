@@ -18,7 +18,7 @@ export function useSincronizacion(datos: Datos, onDatos: (d: Datos) => void, pau
       controller.abort(); pendiente.current = null
       setEstado(e => ({ ...e, ocupado: false, error: 'No se pudieron actualizar los datos. Se conserva la última consulta; volveremos a intentarlo.' }))
     }, 20000)
-    controller.signal.addEventListener('abort', () => clearTimeout(limite), { once: true })
+    controller.signal.addEventListener('abort', () => { clearTimeout(limite); setEstado(e => ({ ...e, ocupado: false })) }, { once: true })
     try {
       const nuevos = await cargarDatos(controller.signal)
       if (controller.signal.aborted) return

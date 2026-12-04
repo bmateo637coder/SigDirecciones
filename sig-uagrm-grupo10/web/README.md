@@ -2,6 +2,8 @@
 
 Visor React + Vite + TypeScript + react-leaflet y Tailwind. Incluye mapa, fichas, búsqueda, directorio, rutas, modo de apuntar, administración con sesión y PWA. ArcMap sigue siendo la herramienta de edición cartográfica; Leaflet dibuja la información en el navegador, según el prompt adoptado.
 
+La revisión **0.10.0** conserva las ubicaciones y mejora filtros por sede, selección de ubicaciones, consulta sin conexión y recuperación ante fallos de guardado. Los GPS de Psicología y Turismo continúan en Ciudad Universitaria por confirmación del usuario. Las fuentes que mencionan otros módulos se conservan como discrepancias documentales, sin añadir puntos de oficinas a producción.
+
 La versión **0.9.2** ubica las **98 carreras**: 34 oficinas GPS verificadas en campo y 64 puntos con verificación cartográfica dentro del edificio y de la sede, distribuidos en diez sedes. La ficha aclara que el método cartográfico no confirma el despacho exacto. Todas usan el mismo marcador azul y el control «Oficinas de carrera y ambientes»; categorías, filtros, leyenda y contador incluyen ambos tipos de ubicación. El mapa, el buscador, el directorio y las consultas entre capas incluyen las referencias y permiten filtrar el método de verificación. Ver [cobertura completa y fuentes](../plan/cobertura-completa-oficinas.md). La captura offline permanece en **Opciones** y **Administrar**; ver [guía de campo](../plan/captura-movil-offline.md).
 
 ## Abrir en esta computadora

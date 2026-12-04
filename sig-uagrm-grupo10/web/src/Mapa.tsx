@@ -33,7 +33,7 @@ function ContadorPuntos({ features, datos }: { features: Elemento[]; datos: Dato
   const visibles = puntos.filter(({ p }) => limites.contains([p[1], p[0]]))
   const oficinas = visibles.filter(({ f }) => esOficinaCarrera(datos, f)).length
   const aproximadas = visibles.filter(({ f }) => f.properties.referencia_aproximada === true).length
-  return <div className="contador-puntos" role="status" aria-label="Puntos en el mapa"><strong>{visibles.length}<span> {visibles.length === 1 ? 'punto' : 'puntos'} en vista</span></strong><small>{oficinas + aproximadas} {oficinas + aproximadas === 1 ? 'oficina de carrera' : 'oficinas de carrera'}</small><small>{puntos.length} {puntos.length === 1 ? 'punto' : 'puntos'} en las capas activas</small></div>
+  return <div className="contador-puntos" role="status" aria-label="Puntos en el mapa"><strong>{visibles.length}<span> {visibles.length === 1 ? 'punto' : 'puntos'} en vista</span></strong><small>{oficinas + aproximadas} {oficinas + aproximadas === 1 ? 'ubicación de carrera' : 'ubicaciones de carrera'}</small><small>{puntos.length} {puntos.length === 1 ? 'punto' : 'puntos'} en las capas activas</small></div>
 }
 
 function EncuadrarConsulta({ encuadre }: { encuadre: Props['encuadreConsulta'] }) {

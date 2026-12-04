@@ -40,7 +40,7 @@ function Editor({ tabla, registro, datos, actualizado }: { tabla: TablaEditable;
       await guardarAtributos(tabla, registro, valores)
       setSucio(false)
       await actualizado()
-    } catch (error) { setMensaje(textoError(error)); if (original) setPunto(original) }
+    } catch (error) { setMensaje(textoError(error)) }
     finally { setOcupado(false) }
   }
   const opciones = (campo: string): { id: string; nombre: string }[] | null => {

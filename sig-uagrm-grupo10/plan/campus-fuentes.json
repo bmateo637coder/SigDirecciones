@@ -1,0 +1,27 @@
+{
+  "estado": "Discrepancias documentales: no incorporar referencias alternativas al mapa actual; el usuario confirmó los GPS de Ciudad Universitaria.",
+  "revisado_en": "2026-12-03",
+  "metodo": "Referencia documental del modulo, vinculada por codigo y huella cartografica; no GPS de despacho",
+  "referencias": [
+    {
+      "unidad": "FH-PSI",
+      "modulo": "M145",
+      "sede_geometrica": "CAMPUS",
+      "fuente": "https://www.uagrm.edu.bo/carreras/fh-cps",
+      "evidencia": "Contacto de la carrera y entrega de documentos en Pabellon 145, Campus UAGRM.",
+      "osm": "way/309334805",
+      "conflicto": "El GPS registrado por el usuario esta en Ciudad Universitaria, dentro de M254; se conserva sin cambios. La pagina oficial tambien menciona Av. Busch; se requiere contrastar la ubicacion vigente del despacho."
+    },
+    {
+      "unidad": "FH-TUR",
+      "modulo": "M151",
+      "sede_geometrica": "CAMPUS",
+      "fuente": "https://www.uagrm.edu.bo/carreras/fh-cgt",
+      "evidencia": "El contacto de Gestion del Turismo identifica el Modulo 151.",
+      "osm": "way/310183811",
+      "conflicto": "El texto institucional dice Ciudad Universitaria y su mapa incrustado apunta a M254, mientras M151 pertenece geometricamente a Campus. El GPS registrado por el usuario esta en M262 de Ciudad Universitaria y se conserva. No se afirma que existan dos oficinas actuales."
+    }
+  ],
+  "confirmacion_usuario": "El usuario confirma que los GPS de Psicologia y Turismo en Ciudad Universitaria corresponden a oficinas actuales. Se conservan y no se publican puntos alternativos de Campus.",
+  "puntos_nuevos_publicados": 0
+}

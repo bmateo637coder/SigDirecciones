@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { buscarLocal, preparar, esUrlSegura, type Datos } from '../src/modelo'
+import { buscarLocal, buscarCarreras, preparar, esUrlSegura, type Datos } from '../src/modelo'
 
 const datos = preparar(JSON.parse(readFileSync(new URL('../public/datos/campus.json', import.meta.url), 'utf8')) as Datos)
 describe('datos espaciales del proyecto', () => {
@@ -34,6 +34,15 @@ describe('datos espaciales del proyecto', () => {
     expect(buscarLocal(datos, 'CU-E001')[0].codigo).toBe('CU-E001')
     expect(buscarLocal(datos, '')).toEqual([])
     expect(buscarLocal(datos, 'sin-coincidencias-xyz')).toEqual([])
+  })
+  it('encuentra la carrera por su código aunque la oficina vinculada use otro código', () => {
+    const copia = structuredClone(datos)
+    const unidad = copia.unidades.find(u => u.codigo === 'FICCT-SIS')!
+    const punto = copia.features.find(f => f.geometry.type === 'Point')!
+    copia.features.push({ ...punto, properties: { capa: 'ambiente', id: 950001, codigo: 'OFICINA-FIXTURE', tipo: 'OFICINA', unidad_id: unidad.id } })
+    const resultado = buscarCarreras(copia, 'FICCT-SIS')[0]
+    expect(resultado).toMatchObject({ capa: 'unidad', id: unidad.id, codigo: unidad.codigo, lon: null, lat: null })
+    expect(copia.features.at(-1)!.geometry).toEqual(punto.geometry)
   })
   it('rechaza esquemas ejecutables en enlaces', () => {
     expect(esUrlSegura('javascript:alert(1)')).toBe(false)

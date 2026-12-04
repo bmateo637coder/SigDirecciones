@@ -8,6 +8,7 @@ const url = import.meta.env.VITE_SUPABASE_URL?.trim()
 const key = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim()
 export const remoto = Boolean(url && key)
 export const usaRemoto = (datos: Datos) => remoto && datos.meta.origen === 'Supabase'
+const sinConexion = () => typeof navigator !== 'undefined' && navigator.onLine === false
 const incompleto = Boolean(url) !== Boolean(key)
 const claveCopia = `/datos/supabase-publico.json?proyecto=${encodeURIComponent(url || '')}`
 
@@ -38,7 +39,7 @@ export function clienteEditor() {
 }
 
 export async function consultarDireccion(datos: Datos, p: Posicion, rumbo: number | null, signal?: AbortSignal): Promise<Cercano[]> {
-  if (!usaRemoto(datos)) return cercanosLocal(datos, p, rumbo)
+  if (!usaRemoto(datos) || sinConexion()) return cercanosLocal(datos, p, rumbo)
   let request = supabase()!.rpc('cercanos_en_direccion', { lon: p.lon, lat: p.lat, rumbo_grados: rumbo, apertura_grados: 30, radio_m: 80 })
   if (signal) request = request.abortSignal(signal)
   const { data, error } = await request
@@ -127,7 +128,7 @@ export async function cargarCopia(): Promise<Datos> {
 }
 
 export async function buscar(datos: Datos, texto: string, signal?: AbortSignal): Promise<Resultado[]> {
-  if (!usaRemoto(datos)) return buscarLocal(datos, texto)
+  if (!usaRemoto(datos) || sinConexion()) return buscarLocal(datos, texto)
   let request = supabase()!.rpc('buscar', { texto: texto.trim().slice(0, 200) })
   if (signal) request = request.abortSignal(signal)
   const { data, error } = await request
@@ -145,7 +146,7 @@ export async function calcularRuta(datos: Datos, solicitud: SolicitudRuta, signa
   const { validarSolicitud, rutaLocal } = await import('./rutas')
   validarSolicitud(solicitud)
   if (signal?.aborted) throw new DOMException('Consulta cancelada', 'AbortError')
-  if (!usaRemoto(datos)) return rutaLocal(datos, solicitud)
+  if (!usaRemoto(datos) || sinConexion()) return rutaLocal(datos, solicitud)
   const { origen: o, destino: d, soloAccesible, radio } = solicitud
   let request = supabase()!.rpc('ruta', { o_lon: o.lon, o_lat: o.lat, d_lon: d.lon, d_lat: d.lat, solo_accesible: soloAccesible, radio_m: radio })
   if (signal) request = request.abortSignal(signal)

@@ -44,6 +44,7 @@ test('registra oficina: rechaza fuera de sede, GPS, error sin perder borrador y 
     const offset = Number(url.searchParams.get('offset') || 0)
     return responder(rows.slice(offset, offset + 1000))
   })
+  await page.route('**/datos/referencias-modulos.json', route => route.fulfill({ json: { features: [] } }))
   await page.goto('/')
   await page.getByRole('button', { name: 'Administrar', exact: true }).click()
   await page.getByLabel('Correo electrónico').fill('editor@prueba.invalid')

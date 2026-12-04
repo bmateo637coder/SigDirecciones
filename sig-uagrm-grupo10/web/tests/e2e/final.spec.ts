@@ -24,7 +24,7 @@ test('mapa final: oficinas con marcador y capa comunes, filtros y estado conserv
   await expect(page.getByRole('button', { name: 'Buscar actualización', exact: true })).not.toBeVisible()
   const contador = page.getByLabel('Puntos en el mapa')
   await expect(contador).toContainText('4 puntos en las capas activas')
-  await expect(contador).toContainText('3 oficinas de carrera')
+  await expect(contador).toContainText('3 ubicaciones de carrera')
   await expect(page.locator('.oficina-carrera')).toHaveCount(3)
   await expect(page.locator('.referencia-aproximada')).toHaveCount(1)
   const estilos = await page.locator('.oficina-carrera').evaluateAll(nodos => nodos.map(n => ['stroke', 'fill', 'stroke-width', 'fill-opacity', 'stroke-dasharray'].map(a => n.getAttribute(a))))

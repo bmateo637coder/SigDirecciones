@@ -11,6 +11,9 @@ function Condiciones({ datos, sede, capa, grupo, cambiar, nombre }: { datos: Dat
     </select></label>}
     {grupo.condiciones.map((c, i) => {
       const field = campos.find(f => f.id === c.campo)!, opciones = field.tipo === 'opcion' ? opcionesCampo(datos, sede, capa, c.campo, { ...grupo, condiciones: grupo.condiciones.filter((_, j) => j !== i) }) : []
+      if (c.operador === 'uno_de') for (const valor of seleccionMultiple(c.valor)) {
+        if (!opciones.some(o => o.valor === valor)) opciones.push({ valor, nombre: etiquetaValor(valor), cantidad: 0 })
+      }
       const editar = (valores: Partial<typeof c>) => cambiar({ ...grupo, condiciones: grupo.condiciones.map((v, j) => j === i ? { ...v, ...valores } : v) })
       return <div className="consulta-regla" key={`${id}-${i}`}>
         <div className="consulta-regla-cabecera"><span>Condición {i + 1}</span><button aria-label={`Quitar condición ${i + 1} de ${nombre}`} onClick={() => cambiar({ ...grupo, condiciones: grupo.condiciones.filter((_, j) => j !== i) })}><X size={16} /></button></div>
