@@ -35,4 +35,15 @@ Cuatro GPS del equipo no quedan dentro de las huellas de edificios disponibles: 
 - Compilación y paquete de publicación aprobados: 32 archivos. Las credenciales y las bases locales no forman parte del paquete.
 - La auditoría SQL de solo lectura conservó los 34 GPS originales y no encontró puntos asociados a una sede geométricamente incompatible.
 
-La primera publicación `8450308f` aprobó los cuatro casos HTTPS contra MapDir: las tres sedes principales, cobertura de las 98 carreras y métodos de verificación, cabeceras y búsqueda, y lectura sin internet. La revisión visual posterior ajustó únicamente el rótulo del resumen inferior. Su publicación definitiva y la repetición del caso de las tres sedes se documentarán al concluir.
+La primera publicación `8450308f` aprobó los cuatro casos HTTPS contra MapDir: las tres sedes principales, cobertura de las 98 carreras y métodos de verificación, cabeceras y búsqueda, y lectura sin internet. La revisión visual posterior ajustó únicamente el rótulo del resumen inferior.
+
+## Publicación definitiva
+
+- Fecha: 4 de diciembre de 2026; versión 0.10.0.
+- Sitio principal: https://sig-uagrm-grupo10.pages.dev/.
+- Despliegue: https://065662b1.sig-uagrm-grupo10.pages.dev/.
+- Código publicado: `11b7d09d23a34cc06f5bd76a0f6ce1649fba132d`, sincronizado en `origin/main` desde la raíz compartida.
+- Paquete final: 32 archivos, 1.624.810 bytes sin comprimir; recompilación aprobada.
+- La repetición HTTPS del caso de Ciudad Universitaria, Campus y El Vallecito pasó sobre el sitio principal después del último ajuste. Se inspeccionó además la captura publicada de Campus, con el contador y el resumen coherentes.
+
+No se cambiaron coordenadas ni registros de MapDir, no se repitió SQL de instalación y no se eliminaron respaldos ni se modificaron los documentos o datos originales.
