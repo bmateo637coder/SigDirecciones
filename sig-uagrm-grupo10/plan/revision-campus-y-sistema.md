@@ -24,6 +24,7 @@ Cuatro GPS del equipo no quedan dentro de las huellas de edificios disponibles: 
 - Un error al guardar en el editor avanzado conserva el punto propuesto y sus atributos para volver a intentarlo.
 - Cancelar la actualización de datos libera el indicador de actividad.
 - El contador del mapa identifica ubicaciones de carrera, ya que cuenta puntos visibles y no necesariamente carreras únicas.
+- El resumen inferior también usa la etiqueta «Ubicaciones de carrera», coherente con el contador principal y válida para una o varias ubicaciones.
 
 ## Validación
 
@@ -31,7 +32,7 @@ Cuatro GPS del equipo no quedan dentro de las huellas de edificios disponibles: 
 - 28 casos públicos del visor comprobados mediante la suite completa y repeticiones dirigidas. Tres casos extensos agotaron inicialmente el límite de 45 segundos y pasaron al repetirse con más margen. El caso nuevo de búsqueda detectó la omisión de carreras con GPS y pasó después de corregirla. La última repetición de búsqueda, directorio, selección múltiple y rutas aprobó sus cinco casos.
 - 12 casos de administración comprobados entre la suite y las repeticiones dirigidas: sesión, permisos de edición, rechazo de puntos exteriores, borradores, fallo de guardado, actualización automática y cruces entre capas. Se corrigieron fixtures que no contemplaban las referencias públicas y un registro de prueba sin versión de actualización. Las escrituras se interceptan en un servidor simulado, sin escribir en MapDir.
 - TypeScript y ESLint aprobados. Auditoría de dependencias de producción: cero vulnerabilidades reportadas por npm.
-- Compilación y paquete de publicación aprobados: 32 archivos y 1.624.809 bytes sin comprimir. Las credenciales y las bases locales no forman parte del paquete.
+- Compilación y paquete de publicación aprobados: 32 archivos. Las credenciales y las bases locales no forman parte del paquete.
 - La auditoría SQL de solo lectura conservó los 34 GPS originales y no encontró puntos asociados a una sede geométricamente incompatible.
 
-La publicación y sus comprobaciones HTTPS se documentarán al finalizar el despliegue.
+La primera publicación `8450308f` aprobó los cuatro casos HTTPS contra MapDir: las tres sedes principales, cobertura de las 98 carreras y métodos de verificación, cabeceras y búsqueda, y lectura sin internet. La revisión visual posterior ajustó únicamente el rótulo del resumen inferior. Su publicación definitiva y la repetición del caso de las tres sedes se documentarán al concluir.

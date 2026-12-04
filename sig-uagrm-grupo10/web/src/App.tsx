@@ -208,7 +208,7 @@ function Contenido({ datos: datosBase, recargar, onDatos }: { datos: Datos; reca
         }} /></Suspense>
         {rutas.estado.eligiendo && <div className="instruccion-mapa" role="status">Selecciona el {rutas.estado.eligiendo} con un clic en el mapa.<button className="icon-button" aria-label="Cancelar selección de punto" onClick={() => { rutas.editar({ eligiendo: null }); setPanel(true) }}><X size={18} /></button></div>}
         <button className="centrar-sede" onClick={() => { setSeleccionado(null); setEnfocar(n => n + 1); setAnuncio('Mapa centrado en la sede') }}><MapPin size={17} />Centrar sede</button>
-        <div className="resumen-mapa"><span><Building2 size={17} /><strong>{mostradas.filter(f => f.properties.capa === 'edificio').length}</strong> edificios visibles</span><span><MapPin size={17} /><strong>{visibles.has('ambiente') ? oficinasMostradas.length + referenciasMostradas.length : 0}</strong> direcciones de carrera</span><span className="resumen-detalle">Selecciona un lugar para ver su ficha</span></div>
+        <div className="resumen-mapa"><span><Building2 size={17} /><strong>{mostradas.filter(f => f.properties.capa === 'edificio').length}</strong> edificios visibles</span><span><MapPin size={17} />Ubicaciones de carrera: <strong>{visibles.has('ambiente') ? oficinasMostradas.length + referenciasMostradas.length : 0}</strong></span><span className="resumen-detalle">Selecciona un lugar para ver su ficha</span></div>
       </div>
       {seleccionado && <Ficha key={`${seleccionado.capa}:${seleccionado.id}`} lugar={seleccionado} cerrar={() => {
         setSeleccionado(null)
